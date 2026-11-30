@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAC Learn | GCEST103 Engineering Mechanics</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       STICKY GLASSMORPHIC HEADER (TOP-LEFT KSU CET FIRST, SAC LEARN SECOND)
+       ========================================================================= -->
+  <header class="top-header">
+    <div class="container">
+      <div class="header-row">
+        <!-- Top-Left Dual Brand Emblems: 1. KSU CET Emblem, 2. SAC Learn Emblem -->
+        <button type="button" class="brand-cluster" onclick="navigateTo('home')" title="SAC Learn | GCEST103 Home">
+          <div class="brand-logos">
+            <!-- 1. KSU CET Emblem (Light & Dark Variants) -->
+            <svg class="logo-light" width="52" height="29" viewBox="0 0 110 60" aria-label="KSU CET Light Emblem">
+              <path d="M12 24 C10 12, 24 5, 42 4 C32 10, 26 14, 24 20 C30 16, 36 15, 40 16 C31 19, 27 22, 26 25 Z" fill="#0284c7"/>
+              <path d="M14 27 L27 27 L22 55 L19 55 Z" fill="#0f172a"/>
+              <text x="33" y="42" font-family="Georgia, serif" font-weight="900" font-size="31" fill="#0f172a" letter-spacing="1">KSU</text>
+              <text x="72" y="55" font-family="Arial, sans-serif" font-weight="800" font-size="11.5" fill="#0284c7" letter-spacing="1.5">CET</text>
+            </svg>
+            <svg class="logo-dark" width="52" height="29" viewBox="0 0 110 60" aria-label="KSU CET Dark Emblem">
+              <path d="M12 24 C10 12, 24 5, 42 4 C32 10, 26 14, 24 20 C30 16, 36 15, 40 16 C31 19, 27 22, 26 25 Z" fill="#38bdf8"/>
+              <path d="M14 27 L27 27 L22 55 L19 55 Z" fill="#f8fafc"/>
+              <text x="33" y="42" font-family="Georgia, serif" font-weight="900" font-size="31" fill="#f8fafc" letter-spacing="1">KSU</text>
+              <text x="72" y="55" font-family="Arial, sans-serif" font-weight="800" font-size="11.5" fill="#38bdf8" letter-spacing="1.5">CET</text>
+            </svg>
+
+            <span class="brand-divider"></span>
+
+            <!-- 2. SAC Learn Emblem (Light & Dark Variants) -->
+            <svg class="logo-light" width="32" height="30" viewBox="0 0 80 76" aria-label="SAC Learn Light Emblem">
+              <polygon points="40,2 42.5,7.5 48.5,8 44,12 45.5,18 40,14.8 34.5,18 36,12 31.5,8 37.5,7.5" fill="#0284c7"/>
+              <rect x="11" y="18" width="58" height="38" rx="5" fill="none" stroke="#0f172a" stroke-width="4.2"/>
+              <path d="M17 48 A24 24 0 0 1 63 48" fill="none" stroke="#0284c7" stroke-width="4.5"/>
+              <circle cx="44" cy="24" r="4.2" fill="#0f172a"/>
+              <path d="M37 15 C34 28, 35 42, 40 52 C44 40, 51 31, 60 25 C49 26, 43 30, 40 34 C38 28, 37 21, 37 15 Z" fill="#0f172a"/>
+              <path d="M6 67 Q24 58 40 65 Q56 58 74 67 L70 73 Q55 65 40 72 Q25 65 10 73 Z" fill="#0f172a"/>
+            </svg>
+            <svg class="logo-dark" width="32" height="30" viewBox="0 0 80 76" aria-label="SAC Learn Dark Emblem">
+              <polygon points="40,2 42.5,7.5 48.5,8 44,12 45.5,18 40,14.8 34.5,18 36,12 31.5,8 37.5,7.5" fill="#38bdf8"/>
+              <rect x="11" y="18" width="58" height="38" rx="5" fill="none" stroke="#f8fafc" stroke-width="4.2"/>
+              <path d="M17 48 A24 24 0 0 1 63 48" fill="none" stroke="#38bdf8" stroke-width="4.5"/>
+              <circle cx="44" cy="24" r="4.2" fill="#f8fafc"/>
+              <path d="M37 15 C34 28, 35 42, 40 52 C44 40, 51 31, 60 25 C49 26, 43 30, 40 34 C38 28, 37 21, 37 15 Z" fill="#f8fafc"/>
+              <path d="M6 67 Q24 58 40 65 Q56 58 74 67 L70 73 Q55 65 40 72 Q25 65 10 73 Z" fill="#f8fafc"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:700; letter-spacing:0.2px;">SAC LEARN <span style="color:var(--accent-blue); font-weight:600;">• GCEST103</span></div>
+            <div style="font-size:0.68rem; color:var(--text-muted); font-weight:500;">Engineering Mechanics • KSU CET</div>
+          </div>
+        </button>
+
+        <!-- Minimal Borderless Utility Icons (No Ctrl+K text) -->
+        <div class="util-cluster">
+          <button type="button" class="bare-icon-btn" onclick="toggleSearchModal(true)" title="Search notes, formulas & PYQs" aria-label="Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.35" y2="16.35"/></svg>
+          </button>
+          <button type="button" class="bare-icon-btn" onclick="adjustZoom(-0.07)" title="Decrease text size" aria-label="Zoom Out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.35" y2="16.35"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button type="button" class="bare-icon-btn" onclick="adjustZoom(0.07)" title="Increase text size" aria-label="Zoom In">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.35" y2="16.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button type="button" class="bare-icon-btn" onclick="toggleShortcutModal(true)" title="Keyboard navigation guide" aria-label="Keyboard Shortcuts">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="bare-icon-btn" onclick="toggleTheme()" title="Switch Light / Dark theme" aria-label="Toggle Theme">
+            <!-- Sun Icon shown in Dark Mode -->
+            <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="21.5"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="21.5" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+            <!-- Moon Icon shown in Light Mode -->
+            <svg id="icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Strip -->
+      <nav class="nav-strip" aria-label="Main Course Navigation">
+        <button type="button" class="nav-pill active" data-nav="home" onclick="navigateTo('home')">Overview</button>
+        <button type="button" class="nav-pill" data-nav="module-1" onclick="navigateTo('module-1')">Mod 1: Statics</button>
+        <button type="button" class="nav-pill" data-nav="module-2" onclick="navigateTo('module-2')">Mod 2: Friction &amp; MOI</button>
+        <button type="button" class="nav-pill" data-nav="module-3" onclick="navigateTo('module-3')">Mod 3: Kinetics</button>
+        <button type="button" class="nav-pill" data-nav="module-4" onclick="navigateTo('module-4')">Mod 4: Rotation</button>
+        <button type="button" class="nav-pill" data-nav="labs" onclick="navigateTo('labs')">Mech Labs (18)</button>
+        <button type="button" class="nav-pill" data-nav="pyq" onclick="navigateTo('pyq')">PYQ Bank</button>
+        <button type="button" class="nav-pill" data-nav="formulas" onclick="navigateTo('formulas')">Formula Map</button>
+        <button type="button" class="nav-pill" data-nav="quiz" onclick="navigateTo('quiz')">Practice Quiz</button>
+        <button type="button" class="nav-pill" data-nav="flashcards" onclick="navigateTo('flashcards')">Flashcards (48)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN APPLICATION VIEWS
+       ========================================================================= -->
+  <main class="container" style="padding-top:18px; padding-bottom:42px;">
+
+    <!-- =======================================================================
+         VIEW 1: HOME OVERVIEW (HERO + MODULES + CO LINEAR GRAPH & MARKS CHART)
+         ======================================================================= -->
+    <section id="view-home" class="view-animate" style="display:flex; flex-direction:column; gap:16px;">
+      <!-- Clean Glassmorphic Hero Box (No extra stat boxes) -->
+      <div class="glass-card">
+        <span class="badge">KTU B.Tech 2024 Curriculum • Semester 1 (Group C)</span>
+        <h1 style="margin:10px 0 6px 0; font-size:1.5rem; font-weight:800; line-height:1.25; letter-spacing:-0.01em;">
+          GCEST103 — <span style="color:var(--accent-blue);">Engineering Mechanics</span>
+        </h1>
+        <p style="margin:0 0 15px 0; font-size:0.88rem; color:var(--text-secondary); max-width:740px;">
+          Student Assist Cell (KSU CET) study portal covering 2D &amp; 3D Force Vectors, Equilibrium, Coulomb Friction, Centroid &amp; Moment of Inertia, Rectilinear &amp; Pulley Kinetics, Curvilinear Motion, Projectile Subcases, and Rigid Body Rotation.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="primary-btn" onclick="navigateTo('module-1')">Start Module 1 &rarr;</button>
+          <button type="button" class="secondary-btn" onclick="navigateTo('labs')">Launch Mech Labs (18)</button>
+          <button type="button" class="secondary-btn" onclick="navigateTo('pyq')">PYQ Question Bank</button>
+          <button type="button" class="secondary-btn" onclick="navigateTo('formulas')">Formula Map</button>
+          <button type="button" class="secondary-btn" onclick="navigateTo('quiz')">Practice Quiz</button>
+          <button type="button" class="secondary-btn" onclick="navigateTo('flashcards')">48 Flashcards</button>
+        </div>
+      </div>
+
+      <!-- Course Modules 1 to 4 Selection Grid -->
+      <div class="glass-card">
+        <div style="margin-bottom:12px;">
+          <span class="badge">SYLLABUS MODULES</span>
+          <h2 style="margin:5px 0 0 0; font-size:1.08rem; font-weight:700;">Select Module to Study Notes &amp; Simulators</h2>
+        </div>
+
+        <div class="grid-2">
+          <button type="button" class="glass-subcard" onclick="navigateTo('module-1')" style="text-align:left; cursor:pointer; color:inherit;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge">MODULE 1 • 9 HRS</span>
+              <span style="font-size:0.75rem; font-weight:600; color:var(--accent-blue);">5 Labs &rarr;</span>
+            </div>
+            <div style="font-size:0.96rem; font-weight:700;">Statics, Force Vectors &amp; Equilibrium</div>
+            <p style="margin:5px 0 0 0; font-size:0.8rem; color:var(--text-secondary);">
+              3D unit vectors, directional cosines, parallelogram law, Varignon's theorem, couples, FBD, Lami's theorem &amp; beam reactions.
+            </p>
+          </button>
+
+          <button type="button" class="glass-subcard" onclick="navigateTo('module-2')" style="text-align:left; cursor:pointer; color:inherit;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge badge-emerald">MODULE 2 • 9 HRS</span>
+              <span style="font-size:0.75rem; font-weight:600; color:var(--accent-emerald);">5 Labs &rarr;</span>
+            </div>
+            <div style="font-size:0.96rem; font-weight:700;">Coulomb Friction, Centroid &amp; Moment of Inertia</div>
+            <p style="margin:5px 0 0 0; font-size:0.8rem; color:var(--text-secondary);">
+              Inclined blocks, wedge &amp; ladder friction, composite centroids, Parallel &amp; Perpendicular Axis Theorems, and Ring vs. Disc rolling.
+            </p>
+          </button>
+
+          <button type="button" class="glass-subcard" onclick="navigateTo('module-3')" style="text-align:left; cursor:pointer; color:inherit;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge">MODULE 3 • 9 HRS</span>
+              <span style="font-size:0.75rem; font-weight:600; color:var(--accent-blue);">4 Labs &rarr;</span>
+            </div>
+            <div style="font-size:0.96rem; font-weight:700;">Dynamics: Rectilinear Kinematics &amp; Kinetics</div>
+            <p style="margin:5px 0 0 0; font-size:0.8rem; color:var(--text-secondary);">
+              Variable acceleration, s-t / v-t / a-t motion graphs, Newton's 2nd law, D'Alembert's principle, and complex pulley constraints.
+            </p>
+          </button>
+
+          <button type="button" class="glass-subcard" onclick="navigateTo('module-4')" style="text-align:left; cursor:pointer; color:inherit;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="badge badge-emerald">MODULE 4 • 9 HRS</span>
+              <span style="font-size:0.75rem; font-weight:600; color:var(--accent-emerald);">4 Labs &rarr;</span>
+            </div>
+            <div style="font-size:0.96rem; font-weight:700;">Curvilinear Motion &amp; Rigid Body Rotation</div>
+            <p style="margin:5px 0 0 0; font-size:0.8rem; color:var(--text-secondary);">
+              Normal-tangential (n-t) acceleration, radius of curvature, 4 projectile subcases, fixed-axis rotation &amp; constant torque drums.
+            </p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Outcomes (CO1–CO5) Linear Progression Graph -->
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <div>
+            <span class="badge">COURSE OUTCOMES &amp; BLOOM TAXONOMY</span>
+            <h2 style="margin:5px 0 0 0; font-size:1.05rem; font-weight:700;">Course Outcomes (CO1–CO5) Linear Progression Graph</h2>
+          </div>
+          <span class="badge badge-emerald">K2 Understand &rarr; K3 Apply &rarr; K4 Analyze</span>
+        </div>
+
+        <div class="grid-2" style="align-items:center;">
+          <div class="glass-subcard" style="padding:12px;">
+            <svg viewBox="0 0 440 205" style="width:100%; height:auto; display:block;" aria-label="Course Outcomes Linear Progression Graph">
+              <!-- Horizontal Reference Grid Lines -->
+              <line x1="48" y1="30" x2="415" y2="30" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="4 4"/>
+              <line x1="48" y1="78" x2="415" y2="78" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="4 4"/>
+              <line x1="48" y1="126" x2="415" y2="126" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="4 4"/>
+              <line x1="48" y1="168" x2="415" y2="168" stroke="currentColor" stroke-opacity="0.22"/>
+              <line x1="48" y1="22" x2="48" y2="168" stroke="currentColor" stroke-opacity="0.22"/>
+
+              <!-- Y-Axis Bloom Levels -->
+              <text x="40" y="34" text-anchor="end" font-size="10" font-weight="700" fill="currentColor" opacity="0.72">K4</text>
+              <text x="40" y="82" text-anchor="end" font-size="10" font-weight="700" fill="currentColor" opacity="0.72">K3</text>
+              <text x="40" y="130" text-anchor="end" font-size="10" font-weight="700" fill="currentColor" opacity="0.72">K2</text>
+
+              <!-- Subtle Area Under Linear Curve -->
+              <polygon points="75,126 152,86 230,76 308,46 388,30 388,168 75,168" fill="#3b82f6" fill-opacity="0.10"/>
+
+              <!-- Linear Progression Polyline -->
+              <polyline points="75,126 152,86 230,76 308,46 388,30" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- CO1 to CO5 Nodes -->
+              <circle cx="75" cy="126" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="75" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">CO1 (20%)</text>
+              <text x="75" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity="0.8">CO1</text>
+
+              <circle cx="152" cy="86" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="152" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">CO2 (20%)</text>
+              <text x="152" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity="0.8">CO2</text>
+
+              <circle cx="230" cy="76" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="230" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">CO3 (20%)</text>
+              <text x="230" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity="0.8">CO3</text>
+
+              <circle cx="308" cy="46" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="308" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">CO4 (22%)</text>
+              <text x="308" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity="0.8">CO4</text>
+
+              <circle cx="388" cy="30" r="5.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="388" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">CO5 (18%)</text>
+              <text x="388" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity="0.8">CO5</text>
+            </svg>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:7px; font-size:0.79rem;">
+            <div class="glass-subcard" style="padding:8px 12px;"><strong>CO1 (K2/K3):</strong> Resolve 2D &amp; 3D force systems and establish static equilibrium of particles and beams.</div>
+            <div class="glass-subcard" style="padding:8px 12px;"><strong>CO2 (K3):</strong> Analyze dry Coulomb friction on blocks, wedges, and ladders under impending motion.</div>
+            <div class="glass-subcard" style="padding:8px 12px;"><strong>CO3 (K3):</strong> Compute centroids and area/mass moments of inertia using Parallel &amp; Perpendicular Axis Theorems.</div>
+            <div class="glass-subcard" style="padding:8px 12px;"><strong>CO4 (K4):</strong> Formulate rectilinear and pulley equations of motion using Newton's laws &amp; D'Alembert's principle.</div>
+            <div class="glass-subcard" style="padding:8px 12px;"><strong>CO5 (K4):</strong> Evaluate curvilinear normal-tangential acceleration, projectiles, and rigid body rotation.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Marks Distribution & Evaluation Bar Chart -->
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <div>
+            <span class="badge">KTU 2024 ASSESSMENT PATTERN</span>
+            <h2 style="margin:5px 0 0 0; font-size:1.05rem; font-weight:700;">Marks Distribution &amp; Evaluation Breakdown (100 Marks)</h2>
+          </div>
+          <span class="badge badge-emerald">CIE 40M + ESE 60M = 100M</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-subcard">
+            <div style="font-size:0.82rem; font-weight:700; color:var(--accent-blue); margin-bottom:10px;">Continuous Internal Evaluation (CIE — 40 Marks)</div>
+            <div style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600;"><span>Attendance</span><span>5 Marks (5%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:12.5%; background:#0284c7;"></div></div>
+            </div>
+            <div style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600;"><span>Assignment / Micro-Project</span><span>10 Marks (10%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:25%; background:#059669;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600;"><span>2 Internal Series Exams (12.5 + 12.5)</span><span>25 Marks (25%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:62.5%; background:#1d4ed8;"></div></div>
+            </div>
+          </div>
+
+          <div class="glass-subcard">
+            <div style="font-size:0.82rem; font-weight:700; color:var(--accent-emerald); margin-bottom:10px;">End Semester Examination (ESE — 60 Marks, 2.5 Hrs)</div>
+            <div style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600;"><span>Part A: 8 Short Questions (8 &times; 3M)</span><span>24 Marks (24%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:40%; background:#0d9488;"></div></div>
+            </div>
+            <div style="margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600;"><span>Part B: 4 Module Choices (4 &times; 9M)</span><span>36 Marks (36%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:60%; background:#1d4ed8;"></div></div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:6px;">
+              Minimum 40% in ESE (24/60) and 50% aggregate (50/100) required for pass grade.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: MODULE DETAIL PAGE (TOP TOPIC SELECTOR -> NOTES -> LABS -> CARDS)
+         ======================================================================= -->
+    <section id="view-module" class="hidden view-animate" style="display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <button type="button" class="secondary-btn" onclick="navigateTo('home')">&larr; Back to Overview</button>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" id="mod-tab-1" class="secondary-btn" onclick="navigateTo('module-1')">Module 1</button>
+          <button type="button" id="mod-tab-2" class="secondary-btn" onclick="navigateTo('module-2')">Module 2</button>
+          <button type="button" id="mod-tab-3" class="secondary-btn" onclick="navigateTo('module-3')">Module 3</button>
+          <button type="button" id="mod-tab-4" class="secondary-btn" onclick="navigateTo('module-4')">Module 4</button>
+        </div>
+      </div>
+      <div id="module-content-root" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: ALL 18 ANIMATED HD MECH LABS
+         ======================================================================= -->
+    <section id="view-labs" class="hidden view-animate" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <span class="badge">INTERACTIVE PHYSICS ENGINE • HD RETINA</span>
+            <h2 style="margin:5px 0 0 0; font-size:1.18rem; font-weight:800;">GCEST103 Mech Labs (All 18 Simulators)</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="secondary-btn" onclick="renderLabsGrid('all')">All (18)</button>
+            <button type="button" class="secondary-btn" onclick="renderLabsGrid(1)">Mod 1</button>
+            <button type="button" class="secondary-btn" onclick="renderLabsGrid(2)">Mod 2</button>
+            <button type="button" class="secondary-btn" onclick="renderLabsGrid(3)">Mod 3</button>
+            <button type="button" class="secondary-btn" onclick="renderLabsGrid(4)">Mod 4</button>
+          </div>
+        </div>
+
+        <!-- Active Simulation Stage -->
+        <div id="lab-stage" class="lab-stage">
+          <div style="padding:10px 14px; border-bottom:1px solid var(--subcard-border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="stage-badge" class="badge">LAB #1 • MOD 1</span>
+              <h3 id="stage-title" style="margin:0; font-size:0.95rem; font-weight:700;">3D Forces in Space &amp; Vectors</h3>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="secondary-btn" onclick="stepLab(-1)" title="Previous Lab">&larr;</button>
+              <button type="button" class="primary-btn" onclick="togglePlay()"><span id="play-label">Pause</span></button>
+              <button type="button" class="secondary-btn" onclick="resetSim()">Reset</button>
+              <button type="button" class="secondary-btn" onclick="stepLab(1)" title="Next Lab">&rarr;</button>
+            </div>
+          </div>
+
+          <!-- Subcase Selector Bar (Labs 10, 14, 16) -->
+          <div id="lab-subcase-bar" class="hidden" style="padding:8px 14px; border-bottom:1px solid var(--subcard-border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; background:var(--pill-bg);">
+            <span id="lab-subcase-label" style="font-size:0.75rem; font-weight:700; color:var(--pill-text);">Subcase:</span>
+            <div id="lab-subcase-buttons" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+
+          <div class="lab-grid">
+            <div style="padding:12px;">
+              <canvas id="sim-canvas"></canvas>
+            </div>
+            <div style="padding:14px; border-left:1px solid var(--subcard-border); display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--accent-blue); margin-bottom:8px;">Live Input Parameters</div>
+                <div id="sim-sliders" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+              <div>
+                <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--accent-emerald); margin-bottom:8px;">Calculated Readouts</div>
+                <div id="sim-readouts" style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin-bottom:8px;"></div>
+                <div id="sim-eq" class="eq-panel"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uniform 18-Lab Selector Grid -->
+        <div id="labs-grid" class="grid-3" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 4: PYQ QUESTION BANK (2024–2026 WITH SOLUTIONS + LIGHT-MODE PDF)
+         ======================================================================= -->
+    <section id="view-pyq" class="hidden view-animate" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <div>
+            <span class="badge">KTU S1 UNIVERSITY ARCHIVE (2024–2026)</span>
+            <h2 style="margin:5px 0 0 0; font-size:1.18rem; font-weight:800;">Previous Year Questions &amp; Step-by-Step FBD Solutions</h2>
+          </div>
+          <button type="button" class="primary-btn" onclick="downloadPyqPdf()">Download PYQ Bank (PDF)</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <input type="text" id="pyq-search-input" oninput="renderPyqCards()" placeholder="Filter PYQs by topic, exam year (2024, 2025, 2026)..." style="flex:1; min-width:210px; padding:8px 14px; border-radius:999px; border:1px solid var(--subcard-border); background:var(--subcard-bg); color:var(--text-primary); font-size:0.82rem;" />
+          <button type="button" class="secondary-btn" onclick="setPyqModFilter('all')">All Modules</button>
+          <button type="button" class="secondary-btn" onclick="setPyqModFilter(1)">Mod 1</button>
+          <button type="button" class="secondary-btn" onclick="setPyqModFilter(2)">Mod 2</button>
+          <button type="button" class="secondary-btn" onclick="setPyqModFilter(3)">Mod 3</button>
+          <button type="button" class="secondary-btn" onclick="setPyqModFilter(4)">Mod 4</button>
+        </div>
+
+        <div id="pyq-cards-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 5: 2x2 FORMULA & CONCEPT MAP + LIGHT-MODE 1-MODULE/PAGE PDF EXPORT
+         ======================================================================= -->
+    <section id="view-formulas" class="hidden view-animate" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <span class="badge">ALL 4 MODULES • STACKED FRACTIONS</span>
+            <h2 style="margin:5px 0 0 0; font-size:1.18rem; font-weight:800;">GCEST103 Formula &amp; Concept Map</h2>
+          </div>
+          <button type="button" class="primary-btn" onclick="downloadFormulaPdf()">Download Formula Map (PDF)</button>
+        </div>
+        <div id="formula-map-root" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 6: INTERACTIVE PRACTICE QUIZ
+         ======================================================================= -->
+    <section id="view-quiz" class="hidden view-animate" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+          <div>
+            <span class="badge">SELF-ASSESSMENT MCQ ENGINE</span>
+            <h2 style="margin:5px 0 0 0; font-size:1.18rem; font-weight:800;">Engineering Mechanics Practice Quiz</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="secondary-btn" onclick="startQuiz('all')">All Modules</button>
+            <button type="button" class="secondary-btn" onclick="startQuiz(1)">Mod 1</button>
+            <button type="button" class="secondary-btn" onclick="startQuiz(2)">Mod 2</button>
+            <button type="button" class="secondary-btn" onclick="startQuiz(3)">Mod 3</button>
+            <button type="button" class="secondary-btn" onclick="startQuiz(4)">Mod 4</button>
+          </div>
+        </div>
+        <div id="quiz-root" class="glass-subcard"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 7: 48-CARD ACTIVE RECALL FLASHCARD DECK
+         ======================================================================= -->
+    <section id="view-flashcards" class="hidden view-animate" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="glass-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+          <div>
+            <span class="badge">48 REVISION CARDS • TAP OR SPACE TO FLIP</span>
+            <h2 style="margin:5px 0 0 0; font-size:1.18rem; font-weight:800;">Interactive Flashcard Deck</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="secondary-btn" onclick="filterFlashcards('all')">All (48)</button>
+            <button type="button" class="secondary-btn" onclick="filterFlashcards(1)">Mod 1 (12)</button>
+            <button type="button" class="secondary-btn" onclick="filterFlashcards(2)">Mod 2 (12)</button>
+            <button type="button" class="secondary-btn" onclick="filterFlashcards(3)">Mod 3 (12)</button>
+            <button type="button" class="secondary-btn" onclick="filterFlashcards(4)">Mod 4 (12)</button>
+          </div>
+        </div>
+        <div id="flashcards-root"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       GLOBAL KEYWORD SEARCH MODAL
+       ========================================================================= -->
+  <div id="search-modal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleSearchModal(false)">
+    <div class="glass-card view-animate" style="width:100%; max-width:540px; padding:18px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <input type="text" id="global-search-input" oninput="runGlobalSearch(this.value)" onkeydown="handleSearchKeys(event)" placeholder="Search any formula, note, lab, PYQ, or flashcard..." style="flex:1; padding:9px 14px; border-radius:999px; border:1px solid var(--accent-blue); background:var(--subcard-bg); color:var(--text-primary); font-size:0.85rem;" />
+        <button type="button" class="secondary-btn" onclick="toggleSearchModal(false)">Close</button>
+      </div>
+      <div id="global-search-results" style="max-height:310px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       KEYBOARD SHORTCUTS GUIDE MODAL (?)
+       ========================================================================= -->
+  <div id="shortcut-modal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleShortcutModal(false)">
+    <div class="glass-card view-animate" style="width:100%; max-width:450px; padding:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--subcard-border); margin-bottom:10px;">
+        <h3 style="margin:0; font-size:0.96rem; font-weight:700;">Keyboard Navigation Shortcuts</h3>
+        <button type="button" class="secondary-btn" onclick="toggleShortcutModal(false)">Close</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; font-size:0.79rem;">
+        <div class="glass-subcard" style="display:flex; justify-content:space-between; padding:8px 12px;"><span>Global Keyword Search</span><kbd style="color:var(--accent-blue); font-weight:700;">Ctrl + K  or  /</kbd></div>
+        <div class="glass-subcard" style="display:flex; justify-content:space-between; padding:8px 12px;"><span>Zoom In / Zoom Out</span><kbd style="color:var(--accent-blue); font-weight:700;">Ctrl + / -  or  ] / [</kbd></div>
+        <div class="glass-subcard" style="display:flex; justify-content:space-between; padding:8px 12px;"><span>Go to Home Overview</span><kbd style="color:var(--accent-blue); font-weight:700;">Alt + 0  or  Alt + H</kbd></div>
+        <div class="glass-subcard" style="display:flex; justify-content:space-between; padding:8px 12px;"><span>Jump to Modules 1–4</span><kbd style="color:var(--accent-blue); font-weight:700;">Alt + 1 .. Alt + 4</kbd></div>
+        <div class="glass-subcard" style="display:flex; justify-content:space-between; padding:8px 12px;"><span>Labs / PYQ / Formulas / Quiz</span><kbd style="color:var(--accent-blue); font-weight:700;">Alt + L / P / F / Q</kbd></div>
+        <div class="glass-subcard" style="display:flex; justify-content:space-between; padding:8px 12px;"><span>Prev / Next Lab or Flashcard</span><kbd style="color:var(--accent-emerald); font-weight:700;">&larr;  /  &rarr; Arrows</kbd></div>
+        <div class="glass-subcard" style="display:flex; justify-content:space-between; padding:8px 12px;"><span>Flip Flashcard / Play-Pause</span><kbd style="color:var(--accent-emerald); font-weight:700;">Space  or  Enter</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       TINY MINIMALIST FOOTER WITH KSU CET & SAC LEARN EMBLEMS
+       ========================================================================= -->
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <svg class="logo-light" width="28" height="16" viewBox="0 0 110 60" aria-hidden="true">
+        <path d="M12 24 C10 12, 24 5, 42 4 C32 10, 26 14, 24 20 C30 16, 36 15, 40 16 C31 19, 27 22, 26 25 Z" fill="#0284c7"/>
+        <path d="M14 27 L27 27 L22 55 L19 55 Z" fill="#0f172a"/>
+        <text x="33" y="42" font-family="Georgia, serif" font-weight="900" font-size="31" fill="#0f172a" letter-spacing="1">KSU</text>
+        <text x="72" y="55" font-family="Arial, sans-serif" font-weight="800" font-size="11.5" fill="#0284c7" letter-spacing="1.5">CET</text>
+      </svg>
+      <svg class="logo-dark" width="28" height="16" viewBox="0 0 110 60" aria-hidden="true">
+        <path d="M12 24 C10 12, 24 5, 42 4 C32 10, 26 14, 24 20 C30 16, 36 15, 40 16 C31 19, 27 22, 26 25 Z" fill="#38bdf8"/>
+        <path d="M14 27 L27 27 L22 55 L19 55 Z" fill="#f8fafc"/>
+        <text x="33" y="42" font-family="Georgia, serif" font-weight="900" font-size="31" fill="#f8fafc" letter-spacing="1">KSU</text>
+        <text x="72" y="55" font-family="Arial, sans-serif" font-weight="800" font-size="11.5" fill="#38bdf8" letter-spacing="1.5">CET</text>
+      </svg>
+      <svg class="logo-light" width="17" height="16" viewBox="0 0 80 76" aria-hidden="true">
+        <polygon points="40,2 42.5,7.5 48.5,8 44,12 45.5,18 40,14.8 34.5,18 36,12 31.5,8 37.5,7.5" fill="#0284c7"/>
+        <rect x="11" y="18" width="58" height="38" rx="5" fill="none" stroke="#0f172a" stroke-width="4.2"/>
+        <path d="M17 48 A24 24 0 0 1 63 48" fill="none" stroke="#0284c7" stroke-width="4.5"/>
+        <circle cx="44" cy="24" r="4.2" fill="#0f172a"/>
+        <path d="M37 15 C34 28, 35 42, 40 52 C44 40, 51 31, 60 25 C49 26, 43 30, 40 34 C38 28, 37 21, 37 15 Z" fill="#0f172a"/>
+        <path d="M6 67 Q24 58 40 65 Q56 58 74 67 L70 73 Q55 65 40 72 Q25 65 10 73 Z" fill="#0f172a"/>
+      </svg>
+      <svg class="logo-dark" width="17" height="16" viewBox="0 0 80 76" aria-hidden="true">
+        <polygon points="40,2 42.5,7.5 48.5,8 44,12 45.5,18 40,14.8 34.5,18 36,12 31.5,8 37.5,7.5" fill="#38bdf8"/>
+        <rect x="11" y="18" width="58" height="38" rx="5" fill="none" stroke="#f8fafc" stroke-width="4.2"/>
+        <path d="M17 48 A24 24 0 0 1 63 48" fill="none" stroke="#38bdf8" stroke-width="4.5"/>
+        <circle cx="44" cy="24" r="4.2" fill="#f8fafc"/>
+        <path d="M37 15 C34 28, 35 42, 40 52 C44 40, 51 31, 60 25 C49 26, 43 30, 40 34 C38 28, 37 21, 37 15 Z" fill="#f8fafc"/>
+        <path d="M6 67 Q24 58 40 65 Q56 58 74 67 L70 73 Q55 65 40 72 Q25 65 10 73 Z" fill="#f8fafc"/>
+      </svg>
+      <span>An initiative by Student Assist Cell &mdash; KSU CET Unit &bull; Created by Aashish David Abraham, CSE 2030 Batch</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       COMPLETE SELF-CONTAINED APPLICATION DATA & PHYSICS ENGINE
+       ========================================================================= -->
+  <script src="js/engine.js"></script>
+</body>
+</html>
