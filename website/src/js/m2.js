@@ -51,7 +51,7 @@ createPhysicsBench("b-2-2", {
     const reqFA = (s.W * 0.5 * Math.cos(r) - s.muB * maxRA * Math.cos(r)) / Math.sin(r);
     const stable = maxFA >= reqFA;
     return [
-      { t: 0, cap: `Ladder at θ = ${s.th}° with weight W = ${s.W} N at mid-length <span class="frac"><span class="num">L</span><span class="den">2</span></span> = ${(s.L / 2).toFixed(1)} m.`, challenge: `What is the minimum θ for a smooth wall (μ<sub>B</sub>=0)? tanθ = <span class="frac"><span class="num">1</span><span class="den">2μ<sub>A</sub></span></span>.`, readouts: [{ k: "L", v: s.L + " m" }, { k: "W", v: s.W + " N" }] },
+      { t: 0, cap: `Ladder at θ = ${s.th}° with weight W = ${s.W} N at mid-length <span class='frac'><span class='num'>L</span><span class='den'>2</span></span> = ${(s.L / 2).toFixed(1)} m.`, challenge: `What is the minimum θ for a smooth wall (μ<sub>B</sub>=0)? tanθ = <span class='frac'><span class='num'>1</span><span class='den'>2μ<sub>A</sub></span></span>.`, readouts: [{ k: "L", v: s.L + " m" }, { k: "W", v: s.W + " N" }] },
       { t: 1, cap: `Available F<sub>A</sub>,max = ${maxFA.toFixed(1)} N vs required F<sub>A</sub> = ${Math.max(0, reqFA).toFixed(1)} N ⇒ <b>${stable ? "EQUILIBRIUM HOLDS" : "LADDER SLIPS!"}</b>`, readouts: [{ k: "F<sub>A</sub> max", v: maxFA.toFixed(1) + " N" }, { k: "Req F<sub>A</sub>", v: Math.max(0, reqFA).toFixed(1) + " N" }, { k: "Status", v: stable ? "SAFE" : "SLIPS" }] }
     ];
   },
@@ -82,7 +82,7 @@ createPhysicsBench("b-2-3", {
     const A2 = s.b2 * s.h2, y2 = s.h2 / 2;
     const ybar = (A1 * y1 + A2 * y2) / (A1 + A2);
     return [
-      { t: 0, cap: `Split T-section: Flange A<sub>1</sub> = ${A1} mm² (y<sub>1</sub> = ${y1.toFixed(1)} mm), Web A<sub>2</sub> = ${A2} mm² (y<sub>2</sub> = ${y2.toFixed(1)} mm).`, challenge: `Compute ȳ = <span class="frac"><span class="num">A<sub>1</sub>y<sub>1</sub> + A<sub>2</sub>y<sub>2</sub></span><span class="den">A<sub>1</sub> + A<sub>2</sub></span></span>.`, readouts: [{ k: "A<sub>1</sub>", v: A1 + " mm²" }, { k: "A<sub>2</sub>", v: A2 + " mm²" }] },
+      { t: 0, cap: `Split T-section: Flange A<sub>1</sub> = ${A1} mm² (y<sub>1</sub> = ${y1.toFixed(1)} mm), Web A<sub>2</sub> = ${A2} mm² (y<sub>2</sub> = ${y2.toFixed(1)} mm).`, challenge: `Compute ȳ = <span class='frac'><span class='num'>A<sub>1</sub>y<sub>1</sub> + A<sub>2</sub>y<sub>2</sub></span><span class='den'>A<sub>1</sub> + A<sub>2</sub></span></span>.`, readouts: [{ k: "A<sub>1</sub>", v: A1 + " mm²" }, { k: "A<sub>2</sub>", v: A2 + " mm²" }] },
       { t: 1, cap: `Centroid from bottom: <b>ȳ = ${ybar.toFixed(2)} mm</b> (x̄ = 0 by vertical symmetry).`, readouts: [{ k: "Total Area", v: (A1 + A2) + " mm²" }, { k: "ȳ", v: ybar.toFixed(2) + " mm" }] }
     ];
   },
@@ -114,8 +114,8 @@ createPhysicsBench("b-2-4", {
     const Iab = Ig + A * s.d * s.d;
     const k = Math.sqrt(Iab / A);
     return [
-      { t: 0, cap: `Centroidal MOI I<sub>G</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span> = <b>${(Ig / 1e4).toFixed(2)} × 10⁴ mm⁴</b>, Area A = ${A} mm².`, challenge: `Apply I<sub>AB</sub> = I<sub>G</sub> + A d² for d = ${s.d} mm.`, readouts: [{ k: "I<sub>G</sub>", v: (Ig / 1e4).toFixed(2) + "×10⁴ mm⁴" }, { k: "Area A", v: A + " mm²" }] },
-      { t: 1, cap: `Shifted MOI <b>I<sub>AB</sub> = ${(Iab / 1e4).toFixed(2)} × 10⁴ mm⁴</b>, Radius of Gyration <b>k = ${k.toFixed(2)} mm</b>.`, readouts: [{ k: "I<sub>AB</sub>", v: (Iab / 1e4).toFixed(2) + "×10⁴ mm⁴" }, { k: "k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>)", v: k.toFixed(2) + " mm" }] }
+      { t: 0, cap: `Centroidal MOI I<sub>G</sub> = <span class='frac'><span class='num'>bh³</span><span class='den'>12</span></span> = <b>${(Ig / 1e4).toFixed(2)} × 10⁴ mm⁴</b>, Area A = ${A} mm².`, challenge: `Apply I<sub>AB</sub> = I<sub>G</sub> + A d² for d = ${s.d} mm.`, readouts: [{ k: "I<sub>G</sub>", v: (Ig / 1e4).toFixed(2) + "×10⁴ mm⁴" }, { k: "Area A", v: A + " mm²" }] },
+      { t: 1, cap: `Shifted MOI <b>I<sub>AB</sub> = ${(Iab / 1e4).toFixed(2)} × 10⁴ mm⁴</b>, Radius of Gyration <b>k = ${k.toFixed(2)} mm</b>.`, readouts: [{ k: "I<sub>AB</sub>", v: (Iab / 1e4).toFixed(2) + "×10⁴ mm⁴" }, { k: "k = √(<span class='frac'><span class='num'>I</span><span class='den'>A</span></span>)", v: k.toFixed(2) + " mm" }] }
     ];
   },
   draw: (ctx, W, H, s) => {
@@ -150,7 +150,7 @@ createPhysicsBench("b-2-5", {
     const k = Math.sqrt(c) * s.R;
     const a = (9.81 * Math.sin(s.th * Math.PI / 180)) / (1 + c);
     return [
-      { t: 0, cap: `Inertia coefficient c = ${c} ⇒ <b>I = ${I.toFixed(3)} kg·m²</b>, gyration <b>k = ${k.toFixed(3)} m</b>.`, challenge: `Compute rolling acceleration a = <span class="frac"><span class="num">g sinθ</span><span class="den">1 + c</span></span>.`, readouts: [{ k: "Mass MOI I", v: I.toFixed(3) + " kg·m²" }, { k: "k", v: k.toFixed(3) + " m" }] },
+      { t: 0, cap: `Inertia coefficient c = ${c} ⇒ <b>I = ${I.toFixed(3)} kg·m²</b>, gyration <b>k = ${k.toFixed(3)} m</b>.`, challenge: `Compute rolling acceleration a = <span class='frac'><span class='num'>g sinθ</span><span class='den'>1 + c</span></span>.`, readouts: [{ k: "Mass MOI I", v: I.toFixed(3) + " kg·m²" }, { k: "k", v: k.toFixed(3) + " m" }] },
       { t: 1, cap: `Rolling down ${s.th}° incline without slipping: <b>a = ${a.toFixed(2)} m/s²</b>.`, readouts: [{ k: "Accel a", v: a.toFixed(2) + " m/s²" }] }
     ];
   },

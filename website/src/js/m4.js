@@ -12,7 +12,7 @@ createPhysicsBench("b-4-1", {
     const vmax = Math.sqrt(s.mu * 9.81 * s.rho);
     const skids = s.v > vmax;
     return [
-      { t: 0, cap: `Normal acceleration a<sub>n</sub> = <span class="frac"><span class="num">v²</span><span class="den">ρ</span></span> = ${s.v}²/${s.rho} = <b>${an.toFixed(2)} m/s²</b> inward.`, challenge: `What is total acceleration |a| = √(a<sub>t</sub>² + a<sub>n</sub>²)?`, readouts: [{ k: "a<sub>n</sub>", v: an.toFixed(2) + " m/s²" }, { k: "a<sub>t</sub>", v: s.at.toFixed(2) + " m/s²" }] },
+      { t: 0, cap: `Normal acceleration a<sub>n</sub> = <span class='frac'><span class='num'>v²</span><span class='den'>ρ</span></span> = ${s.v}²/${s.rho} = <b>${an.toFixed(2)} m/s²</b> inward.`, challenge: `What is total acceleration |a| = √(a<sub>t</sub>² + a<sub>n</sub>²)?`, readouts: [{ k: "a<sub>n</sub>", v: an.toFixed(2) + " m/s²" }, { k: "a<sub>t</sub>", v: s.at.toFixed(2) + " m/s²" }] },
       { t: 1, cap: `Total |a| = <b>${atot.toFixed(2)} m/s²</b>. Max safe speed v<sub>max</sub> = √(μ<sub>s</sub> g ρ) = <b>${vmax.toFixed(1)} m/s</b> ⇒ <b>${skids ? "SKIDS OUTWARD!" : "SAFE GRIP"}</b>.`, readouts: [{ k: "Total |a|", v: atot.toFixed(2) + " m/s²" }, { k: "v<sub>max</sub>", v: vmax.toFixed(1) + " m/s" }, { k: "Status", v: skids ? "SKIDS" : "SAFE" }] }
     ];
   },

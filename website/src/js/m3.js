@@ -52,7 +52,7 @@ createPhysicsBench("b-3-2", {
     const Fnet = s.P > 0 ? (s.P - Wsin - Fk) : (Wsin - Fk);
     const a = Fnet / s.m;
     return [
-      { t: 0, cap: `Normal N = mg cos(${s.th}°) = <b>${N.toFixed(1)} N</b>, Kinetic friction F<sub>k</sub> = μ<sub>k</sub> N = <b>${Fk.toFixed(1)} N</b>.`, challenge: `Compute net force ΣF<sub>∥</sub> and acceleration a = <span class="frac"><span class="num">ΣF<sub>∥</sub></span><span class="den">m</span></span>.`, readouts: [{ k: "N", v: N.toFixed(1) + " N" }, { k: "F<sub>k</sub>", v: Fk.toFixed(1) + " N" }] },
+      { t: 0, cap: `Normal N = mg cos(${s.th}°) = <b>${N.toFixed(1)} N</b>, Kinetic friction F<sub>k</sub> = μ<sub>k</sub> N = <b>${Fk.toFixed(1)} N</b>.`, challenge: `Compute net force ΣF<sub>∥</sub> and acceleration a = <span class='frac'><span class='num'>ΣF<sub>∥</sub></span><span class='den'>m</span></span>.`, readouts: [{ k: "N", v: N.toFixed(1) + " N" }, { k: "F<sub>k</sub>", v: Fk.toFixed(1) + " N" }] },
       { t: 1, cap: `ΣF<sub>∥</sub> = ${Fnet.toFixed(1)} N ⇒ Acceleration <b>a = ${a.toFixed(2)} m/s²</b>.`, readouts: [{ k: "ΣF<sub>∥</sub>", v: Fnet.toFixed(1) + " N" }, { k: "Accel a", v: a.toFixed(2) + " m/s²" }] }
     ];
   },

@@ -170,7 +170,7 @@ createPhysicsBench("b-1-6", {
     const Rb = (s.P * a + totalW * (s.L / 2)) / s.L;
     const Ra = s.P + totalW - Rb;
     return [
-      { t: 0, cap: `Total UDL load = ${s.w} × ${s.L} = <b>${totalW.toFixed(1)} kN</b> acting at <span class="frac"><span class="num">L</span><span class="den">2</span></span> = ${(s.L / 2).toFixed(1)} m.`, challenge: `Take ΣM<sub>A</sub> = 0 to solve R<sub>B</sub>.`, readouts: [{ k: "UDL Total", v: totalW.toFixed(1) + " kN" }] },
+      { t: 0, cap: `Total UDL load = ${s.w} × ${s.L} = <b>${totalW.toFixed(1)} kN</b> acting at <span class='frac'><span class='num'>L</span><span class='den'>2</span></span> = ${(s.L / 2).toFixed(1)} m.`, challenge: `Take ΣM<sub>A</sub> = 0 to solve R<sub>B</sub>.`, readouts: [{ k: "UDL Total", v: totalW.toFixed(1) + " kN" }] },
       { t: 1, cap: `Reactions: <b>R<sub>A</sub> = ${Ra.toFixed(2)} kN</b>, <b>R<sub>B</sub> = ${Rb.toFixed(2)} kN</b>.`, readouts: [{ k: "R<sub>A</sub>", v: Ra.toFixed(2) + " kN" }, { k: "R<sub>B</sub>", v: Rb.toFixed(2) + " kN" }] }
     ];
   },
