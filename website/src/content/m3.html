@@ -1,0 +1,247 @@
+<!-- MODULE 3: RECTILINEAR & CONNECTED DYNAMICS (4 SUBTOPICS) -->
+
+<section class="topic" id="t-3-1" data-mod="3" data-title="3.1 Rectilinear Kinematics &amp; Motion Curves">
+  <header>
+    <div class="eyebrow">Module 3 · Subtopic 3.1</div>
+    <h1>Rectilinear Kinematics (Uniform &amp; Variable Acceleration)</h1>
+    <p class="lede">Connect displacement s(t), velocity v(t) = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span>, and acceleration a(t) = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = v <span class="frac"><span class="num">dv</span><span class="den">ds</span></span> — both for constant-acceleration SUVAT and calculus-based polynomial motion.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Calculus Chain of Kinematics</div><span class="bd-sub">Click a quantity</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Displacement s(t):</strong> Integrate velocity v(t) dt. Area under the v–t curve gives Δs."><b>Displacement s(t)</b><span>s = ∫ v dt (Area of v–t)</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Velocity v(t):</strong> Rate of change v = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span> (slope of s–t). Also v = u + ∫ a dt."><b>Velocity v = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span></b><span>Slope of s–t</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Acceleration a(t):</strong> a = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = <span class="frac"><span class="num">d²s</span><span class="den">dt²</span></span> = v(<span class="frac"><span class="num">dv</span><span class="den">ds</span></span>). Slope of v–t curve."><b>Acceleration a = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span></b><span>Also a = v(<span class="frac"><span class="num">dv</span><span class="den">ds</span></span>)</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Constant-a SUVAT:</strong> v = u + at; s = ut + ½at²; v² = u² + 2as; s_n = u + a(n − ½)."><b>SUVAT Equations</b><span>Valid ONLY if a = const</span></button>
+    </div>
+    <div class="bd-detail"><strong>Displacement s(t):</strong> Integrate velocity v(t) dt. Area under the v–t curve gives Δs.</div>
+  </div>
+
+  <div class="bench" data-bench="b-3-1">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Rectilinear Kinematics &amp; Live Motion Curves</h3></div>
+    <p class="bench-note">Enter initial velocity u, acceleration a, and time t to plot s(t), v(t), and animate particle motion.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"u":10,"a":4,"t":5}'>Accelerating Car</button>
+      <button type="button" class="chip" data-fill='{"u":30,"a":-5,"t":6}'>Braking to Stop</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="1">
+      <p>1. A particle moves with s = 18t + 3t² − 2t³. At t = 2 s, its velocity v is:</p>
+      <div class="opts"><button>12 m/s</button><button>6 m/s</button><button>18 m/s</button><button>0 m/s</button></div>
+      <p class="why">v = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span> = 18 + 6t − 6t². At t = 2: 18 + 12 − 24 = 6 m/s.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-3-2" data-mod="3" data-title="3.2 Kinetics: Newton's 2nd Law">
+  <header>
+    <div class="eyebrow">Module 3 · Subtopic 3.2</div>
+    <h1>Kinetics — Newton's 2nd Law on Horizontal &amp; Inclined Planes</h1>
+    <p class="lede">Relate net unbalanced force ΣF to mass and acceleration (ΣF = ma) while accounting for normal reaction N and kinetic friction F<sub>k</sub> = μ<sub>k</sub> N.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Kinetics Solution Sequence</div><span class="bd-sub">Click step</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Normal Reaction N:</strong> Sum forces perpendicular to surface: ΣF_⊥ = 0 ⇒ N = mg cosθ − P sinα."><b>1. Find Normal N</b><span>ΣF<sub>⊥</sub> = 0</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>2. Kinetic Friction F_k:</strong> Always opposes velocity: F_k = μ_k N."><b>2. Friction F<sub>k</sub> = μ<sub>k</sub> N</b><span>Opposes motion</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>3. Acceleration a:</strong> Along motion axis: ΣF_∥ = m·a ⇒ a = (P cosα − mg sinθ − F_k) / m."><b>3. Solve a = <span class="frac"><span class="num">ΣF<sub>∥</sub></span><span class="den">m</span></span></b><span>Newton's 2nd Law</span></button>
+    </div>
+    <div class="bd-detail"><strong>1. Normal Reaction N:</strong> Sum forces perpendicular to surface: ΣF<sub>⊥</sub> = 0 ⇒ N = mg cosθ − P sinα.</div>
+  </div>
+
+  <div class="bench" data-bench="b-3-2">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Inclined Kinetics &amp; Braking Distance Lab</h3></div>
+    <p class="bench-note">Enter mass m, pulling force P, incline angle θ, and kinetic friction μ<sub>k</sub> to compute N, F<sub>k</sub>, and acceleration a.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"m":50,"P":450,"th":20,"mu":0.2}'>Pull Up 20°</button>
+      <button type="button" class="chip" data-fill='{"m":50,"P":0,"th":30,"mu":0.15}'>Free Slide Down</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="0">
+      <p>1. A car traveling at 20 m/s locks its brakes on a flat road (μ<sub>k</sub> = 0.5, g = 10 m/s²). Stopping distance is:</p>
+      <div class="opts"><button>40 m</button><button>20 m</button><button>80 m</button><button>10 m</button></div>
+      <p class="why">Deceleration a = −μ<sub>k</sub> g = −5 m/s². s = <span class="frac"><span class="num">u²</span><span class="den">2|a|</span></span> = 400 / 10 = 40 m.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-3-3" data-mod="3" data-title="3.3 D'Alembert's Principle &amp; Lifts">
+  <header>
+    <div class="eyebrow">Module 3 · Subtopic 3.3</div>
+    <h1>D'Alembert's Principle &amp; Lift / Elevator Motion</h1>
+    <p class="lede">Convert any dynamic problem into an equivalent static equilibrium problem by adding a fictitious inertia force (−ma) opposite to acceleration.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Elevator Apparent Weight Cases</div><span class="bd-sub">Click lift state</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Accelerating Upward (+a ↑):</strong> Inertia force ma acts DOWNWARD ⇒ Tension/Reaction R = m(g + a) (feels heavier!)."><b>Upward Accel (a ↑)</b><span>R = m(g + a)</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Accelerating Downward (a ↓):</strong> Inertia force ma acts UPWARD ⇒ R = m(g − a) (feels lighter!)."><b>Downward Accel (a ↓)</b><span>R = m(g − a)</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Constant Velocity (a = 0):</strong> Zero inertia force ⇒ R = mg."><b>Constant Speed (a = 0)</b><span>R = mg</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Free Fall (a = g ↓):</strong> R = m(g − g) = 0 (weightlessness!)."><b>Free Fall (a = g ↓)</b><span>R = 0</span></button>
+    </div>
+    <div class="bd-detail"><strong>Accelerating Upward (+a ↑):</strong> Inertia force ma acts DOWNWARD ⇒ Tension/Reaction R = m(g + a) (feels heavier!).</div>
+  </div>
+
+  <div class="bench" data-bench="b-3-3">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>D'Alembert Elevator &amp; Inertia Force Studio</h3></div>
+    <p class="bench-note">Select lift direction, enter passenger/cage mass m and acceleration a to see real weight mg, inertia force ma, and cable tension / floor reaction R.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"subcase":"up","m":800,"a":2.5}'>800 kg Lift Up 2.5 m/s²</button>
+      <button type="button" class="chip" data-fill='{"subcase":"down","m":800,"a":2.5}'>800 kg Lift Down 2.5 m/s²</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="1">
+      <p>1. In D'Alembert's Principle, the inertia force (−ma) is drawn:</p>
+      <div class="opts"><button>In the same direction as acceleration</button><button>Opposite to the direction of acceleration</button><button>Perpendicular to velocity</button><button>Always vertically downward</button></div>
+      <p class="why">ΣF − ma = 0 treats −ma as a reversing inertia force opposing acceleration.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-3-4" data-mod="3" data-title="3.4 Connected Bodies &amp; Pulleys">
+  <header>
+    <div class="eyebrow">Module 3 · Subtopic 3.4</div>
+    <h1>Motion of Connected Bodies &amp; Pulley Constraints</h1>
+    <p class="lede">Analyze Atwood machines, table–pulley blocks, and 2:1 movable pulley systems using inextensible string constraints and separate D'Alembert FBDs.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Connected-Body Configurations</div><span class="bd-sub">Click system</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Atwood Machine (m<sub>1</sub> &gt; m<sub>2</sub>):</strong> a = <span class='frac'><span class='num'>(m<sub>1</sub> − m<sub>2</sub>)g</span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span>, Tension T = <span class='frac'><span class='num'>2m<sub>1</sub>m<sub>2</sub>g</span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span>."><b>Atwood Pulley</b><span>a = <span class="frac"><span class="num">(m<sub>1</sub> − m<sub>2</sub>)g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span></span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Horizontal Table + Hanging Mass:</strong> m<sub>1</sub> on table (friction μ), m<sub>2</sub> hanging: a = <span class='frac'><span class='num'>(m<sub>2</sub> − μm<sub>1</sub>)g</span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span>."><b>Table + Hanging</b><span>a = <span class="frac"><span class="num">(m<sub>2</sub> − μm<sub>1</sub>)g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span></span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Back-to-Back Inclines (θ<sub>1</sub>, θ<sub>2</sub>):</strong> m<sub>1</sub> slides down θ<sub>1</sub> pulling m<sub>2</sub> up θ<sub>2</sub>. Net drive = m<sub>1</sub>g sinθ<sub>1</sub> − m<sub>2</sub>g sinθ<sub>2</sub> − μg(m<sub>1</sub>cosθ<sub>1</sub> + m<sub>2</sub>cosθ<sub>2</sub>)."><b>Inclined Up / Down</b><span>Double-incline coupled</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>2-Pulley Movable (2:1):</strong> Movable pulley carries m<sub>1</sub> (2T upward), m<sub>2</sub> hangs (T upward). String constraint: a<sub>1</sub> = <span class='frac'><span class='num'>a<sub>2</sub></span><span class='den'>2</span></span>."><b>2-Pulley System (2:1)</b><span>a<sub>1</sub> = <span class="frac"><span class="num">a<sub>2</sub></span><span class="den">2</span></span>, 2T on m<sub>1</sub></span></button>
+      <button type="button" class="bd-node bd-c5" data-detail="<strong>3-Pulley Compound Tackle (3:1):</strong> Three rope segments support m<sub>1</sub> (3T upward), while m<sub>2</sub> pulls one segment. Constraint: a<sub>1</sub> = <span class='frac'><span class='num'>a<sub>2</sub></span><span class='den'>3</span></span>."><b>3-Pulley System (3:1)</b><span>a<sub>1</sub> = <span class="frac"><span class="num">a<sub>2</sub></span><span class="den">3</span></span>, 3T on m<sub>1</sub></span></button>
+    </div>
+    <div class="bd-detail"><strong>Atwood Machine (m<sub>1</sub> &gt; m<sub>2</sub>):</strong> a = <span class="frac"><span class="num">(m<sub>1</sub> − m<sub>2</sub>)g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span>, Tension T = <span class="frac"><span class="num">2m<sub>1</sub>m<sub>2</sub>g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span>.</div>
+  </div>
+
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Multi-Pulley &amp; Inclined Connected Systems</div><span class="sd-badge">PPTX Deck · Module 3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Back-to-Back Inclined Planes (Up &amp; Down)</h4>
+          <ul>
+            <li>Mass <i>m<sub>1</sub></i> on incline <i>θ<sub>1</sub></i> moves <b>down</b>; mass <i>m<sub>2</sub></i> on incline <i>θ<sub>2</sub></i> moves <b>up</b>.</li>
+            <li><b>FBD of m<sub>1</sub>:</b> <i>m<sub>1</sub>g</i> sin<i>θ<sub>1</sub></i> − <i>T</i> − <i>μm<sub>1</sub>g</i> cos<i>θ<sub>1</sub></i> = <i>m<sub>1</sub>a</i>.</li>
+            <li><b>FBD of m<sub>2</sub>:</b> <i>T</i> − <i>m<sub>2</sub>g</i> sin<i>θ<sub>2</sub></i> − <i>μm<sub>2</sub>g</i> cos<i>θ<sub>2</sub></i> = <i>m<sub>2</sub>a</i>.</li>
+            <li><b>Solved Example:</b> 10 kg on 30° &amp; 5 kg on 20° (smooth): <i>a</i> = <b>2.16 m/s²</b>, <i>T</i> = <b>27.5 N</b>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="20,145 140,45 260,145" fill="rgba(56,189,248,0.12)" stroke="#64748B" stroke-width="2"/>
+            <circle cx="140" cy="40" r="9" fill="#1E293B" stroke="#FBBF24" stroke-width="2"/>
+            <g transform="translate(82,92) rotate(-40)"><rect x="-18" y="-18" width="36" height="18" fill="#38BDF8"/><text x="0" y="-5" text-anchor="middle" font-size="9" fill="#0B1120" font-weight="700">m₁</text></g>
+            <g transform="translate(198,92) rotate(40)"><rect x="-18" y="-18" width="36" height="18" fill="#A78BFA"/><text x="0" y="-5" text-anchor="middle" font-size="9" fill="#0B1120" font-weight="700">m₂</text></g>
+            <text x="45" y="138" font-size="10" fill="#34D399">30° (↓)</text>
+            <text x="205" y="138" font-size="10" fill="#FB7185">20° (↑)</text>
+          </svg>
+          <small>Fig 3.1 — Back-to-Back Inclined Pulley System</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: 2-Pulley Movable System (2:1 Constraint)</h4>
+          <ul>
+            <li>Two rope segments hold the movable pulley carrying <i>m<sub>1</sub></i> (300 kg), while <i>m<sub>2</sub></i> (100 kg) hangs from one segment.</li>
+            <li><b>String Constraint:</b> 2<i>y<sub>1</sub></i> + <i>y<sub>2</sub></i> = <i>L</i> ⇒ <b><i>a<sub>1</sub></i> = <span class="frac"><span class="num">a<sub>2</sub></span><span class='den'>2</span></span></b> (<i>a<sub>2</sub></i> = 2<i>a<sub>1</sub></i>).</li>
+            <li><b>Body 1:</b> <i>m<sub>1</sub>g</i> − 2<i>T</i> = <i>m<sub>1</sub>a<sub>1</sub></i>. <b>Body 2:</b> <i>T</i> − <i>m<sub>2</sub>g</i> = <i>m<sub>2</sub></i>(2<i>a<sub>1</sub></i>).</li>
+            <li><b>Result:</b> <i>a<sub>1</sub></i> = <b>1.40 m/s²</b>, <i>a<sub>2</sub></i> = <b>2.80 m/s²</b>, <i>T</i> = <b>1261 N</b>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="20" y1="18" x2="260" y2="18" stroke="#64748B" stroke-width="4"/>
+            <circle cx="95" cy="82" r="20" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+            <circle cx="175" cy="42" r="18" fill="none" stroke="#FBBF24" stroke-width="2.5"/>
+            <line x1="75" y1="18" x2="75" y2="82" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="115" y1="82" x2="157" y2="42" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="193" y1="42" x2="193" y2="105" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="70" y="112" width="50" height="32" fill="#38BDF8" rx="4"/>
+            <text x="95" y="132" text-anchor="middle" font-size="10" fill="#0B1120" font-weight="700">300kg</text>
+            <rect x="168" y="105" width="50" height="32" fill="#A78BFA" rx="4"/>
+            <text x="193" y="125" text-anchor="middle" font-size="10" fill="#0B1120" font-weight="700">100kg</text>
+          </svg>
+          <small>Fig 3.2 — 2-Pulley Movable System (2:1)</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 3: 3-Pulley Compound System (3:1 Advantage)</h4>
+          <ul>
+            <li>Three vertical rope strands support the lower block <i>m<sub>1</sub></i>, giving <b>3<i>T</i></b> upward force on <i>m<sub>1</sub></i>.</li>
+            <li><b>Constraint:</b> 3<i>y<sub>1</sub></i> + <i>y<sub>2</sub></i> = <i>L</i> ⇒ <b><i>a<sub>1</sub></i> = <span class="frac"><span class="num">a<sub>2</sub></span><span class="den">3</span></span></b> (<i>a<sub>2</sub></i> = 3<i>a<sub>1</sub></i>).</li>
+            <li><b>Equations:</b> <i>m<sub>1</sub>g</i> − 3<i>T</i> = <i>m<sub>1</sub>a<sub>1</sub></i> and <i>T</i> − <i>m<sub>2</sub>g</i> = <i>m<sub>2</sub></i>(3<i>a<sub>1</sub></i>).</li>
+            <li><b>Closed Form:</b> <i>a<sub>1</sub></i> = <span class="frac"><span class="num">(m<sub>1</sub> − 3m<sub>2</sub>)g</span><span class="den">m<sub>1</sub> + 9m<sub>2</sub></span></span>, <i>T</i> = <span class="frac"><span class="num">4m<sub>1</sub>m<sub>2</sub>g</span><span class="den">m<sub>1</sub> + 9m<sub>2</sub></span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="20" y1="16" x2="260" y2="16" stroke="#64748B" stroke-width="4"/>
+            <circle cx="80" cy="40" r="14" fill="none" stroke="#FBBF24" stroke-width="2"/>
+            <circle cx="105" cy="92" r="16" fill="none" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="165" cy="40" r="14" fill="none" stroke="#FBBF24" stroke-width="2"/>
+            <line x1="66" y1="40" x2="66" y2="110" stroke="#CBD5E1" stroke-width="1.8"/>
+            <line x1="94" y1="40" x2="89" y2="92" stroke="#CBD5E1" stroke-width="1.8"/>
+            <line x1="121" y1="92" x2="151" y2="40" stroke="#CBD5E1" stroke-width="1.8"/>
+            <line x1="179" y1="40" x2="179" y2="108" stroke="#CBD5E1" stroke-width="1.8"/>
+            <rect x="65" y="114" width="60" height="30" fill="#38BDF8" rx="4"/>
+            <text x="95" y="133" text-anchor="middle" font-size="10" fill="#0B1120" font-weight="700">m₁ (3T ↑)</text>
+            <rect x="157" y="108" width="44" height="30" fill="#34D399" rx="4"/>
+            <text x="179" y="127" text-anchor="middle" font-size="10" fill="#0B1120" font-weight="700">m₂ (T ↑)</text>
+          </svg>
+          <small>Fig 3.3 — 3-Pulley Compound System (3:1)</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot">
+      <button type="button" class="btn sd-prev">◀ Prev Slide</button>
+      <div class="sd-dots"></div>
+      <span class="sd-cnt">Slide 1 / 3</span>
+      <button type="button" class="btn pri sd-next">Next Slide ▶</button>
+    </div>
+  </div>
+
+  <div class="bench" data-bench="b-3-4">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Multi-Pulley &amp; Inclined Connected Bodies Studio</h3></div>
+    <p class="bench-note">Switch between Atwood, Table+Hanging, Back-to-Back Inclined Planes, 2-Pulley (2:1), and 3-Pulley Compound (3:1) systems with exact numeric inputs.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"subcase":"atwood","m1":50,"m2":30,"mu":0,"th1":30,"th2":20}'>Atwood (50 vs 30 kg)</button>
+      <button type="button" class="chip" data-fill='{"subcase":"incline_back","m1":10,"m2":5,"mu":0,"th1":30,"th2":20}'>Back-to-Back Inclines (30°/20°)</button>
+      <button type="button" class="chip" data-fill='{"subcase":"movable_2","m1":300,"m2":100,"mu":0,"th1":30,"th2":20}'>2-Pulley 2:1 (300/100 kg)</button>
+      <button type="button" class="chip" data-fill='{"subcase":"three_pulley","m1":450,"m2":100,"mu":0,"th1":30,"th2":20}'>3-Pulley 3:1 (450/100 kg)</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="2">
+      <p>1. In a frictionless Atwood machine with m<sub>1</sub> = 6 kg and m<sub>2</sub> = 4 kg (g = 10 m/s²), acceleration is:</p>
+      <div class="opts"><button>5 m/s²</button><button>4 m/s²</button><button>2 m/s²</button><button>1 m/s²</button></div>
+      <p class="why">a = (6 − 4) × 10 / (6 + 4) = 20 / 10 = 2 m/s².</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+
+    </div><!-- /.page -->
+  </main>
+</div><!-- /.shell -->
+
+<dialog class="cmd-dialog" id="search-dialog">
+  <div class="cmd-box">
+    <div class="cmd-input-wrap">
+      <span class="cmd-icon">🔍</span>
+      <input type="text" id="cmd-input" placeholder="Search topics, formulas, PYQs, flashcards..." autocomplete="off">
+      <kbd id="cmd-esc">ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+  </div>
+</dialog>
+
+<dialog class="sync-modal" id="sync-dialog">
+  <div class="sync-modal-box">
+    <div class="sync-modal-head">
+      <h3>☁️ Backup &amp; Sync Progress</h3>
+      <button class="btn" id="close-sync-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="sync-modal-body">
+      <div class="sync-sec">
+        <label>Shareable Sync Link (encode progress in URL)</label>
+        <div class="sync-input-row">
+          <input type="text" id="sync-url-out" readonly>
+          <button class="btn pri" id="copy-sync-btn">Copy Link</button>
+        </div>
+        <small>Open this link on any browser or device to restore your completed topics &amp; quiz scores.</small>
+      </div>
+      <div class="sync-sec">
+        <label>Export / Import JSON Backup</label>
+        <div class="sync-btn-row">
+          <button class="btn" id="export-json-btn">⬇ Download JSON</button>
+          <label class="btn file-btn">⬆ Import JSON<input type="file" id="import-json-input" accept=".json" hidden></label>
+          <button class="btn" id="reset-prog-btn" style="color:var(--red);border-color:var(--red);">Reset Progress</button>
+        </div>
+      </div>
+      <div class="sync-status" id="sync-status"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>

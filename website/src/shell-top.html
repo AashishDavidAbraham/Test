@@ -1,0 +1,110 @@
+</style>
+</head>
+<body>
+
+<header class="atlas-nav">
+  <div class="nav-left">
+    <button class="nav-icon-btn nav-menu-trigger" id="menu-btn" title="Open navigation" aria-label="Open navigation">☰</button>
+    <a class="nav-brand" href="#home">
+      <img class="brand-ksu theme-dark-only" src="assets/ksucet-dark.png" alt="KSU CET">
+      <img class="brand-ksu theme-light-only" src="assets/ksucet-light.png" alt="KSU CET">
+      <span class="nav-sep"></span>
+      <img class="brand-logo theme-dark-only" src="assets/logo-dark.png" alt="SAC Learn">
+      <img class="brand-logo theme-light-only" src="assets/logo-light.png" alt="SAC Learn">
+      <div class="brand-meta">
+        <span class="brand-name">GCEST103 · Mechanics</span>
+        <span class="brand-sub">KTU 2024 Scheme · Interactive Atlas</span>
+      </div>
+    </a>
+  </div>
+  <div class="nav-right">
+    <a class="nav-link" href="#home">Overview</a>
+    <a class="nav-link" href="#cheatsheet">Cheat Sheet</a>
+    <a class="nav-link" href="#pyq-bank">Solved PYQs</a>
+    <a class="nav-link" href="#flashcards">Flashcards</a>
+    <a class="nav-link" href="#mock-test">Mock Test</a>
+    <button class="nav-search-trigger" id="nav-search-btn" title="Search syllabus, formulas & PYQs (Ctrl+K)">
+      <span>🔍</span>
+      <span class="search-label">Search</span>
+      <kbd>Ctrl+K</kbd>
+    </button>
+    <button class="nav-icon-btn" id="theme-toggle-btn" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+      <span class="theme-icon-sun">☀️</span>
+      <span class="theme-icon-moon">🌙</span>
+    </button>
+  </div>
+</header>
+
+<div class="shell" id="shell">
+  <div class="rail-backdrop" id="rail-backdrop"></div>
+  <aside class="rail" id="rail" aria-label="Course navigation">
+    <div class="rail-top">
+      <a class="rail-brand-btn" href="#home">GCEST103</a>
+      <span class="rail-badge">2024</span>
+    </div>
+    <div class="prog">
+      <div class="prog-bar"><i id="prog-bar-fill"></i></div>
+      <small id="prog-text">0 / 19 topics completed</small>
+    </div>
+    <div class="rail-actions">
+      <a class="rail-action-item rail-home-mobile" href="#home"><span class="rail-action-ico">🏠</span><span class="rail-action-txt">Overview</span></a>
+      <a class="rail-action-item" href="#cheatsheet"><span class="rail-action-ico">📐</span><span class="rail-action-txt">Formula Cheat Sheet</span></a>
+      <a class="rail-action-item" href="#pyq-bank"><span class="rail-action-ico">📝</span><span class="rail-action-txt">Solved PYQs (2024–26)</span></a>
+      <a class="rail-action-item" href="#flashcards"><span class="rail-action-ico">🃏</span><span class="rail-action-txt">Swirl Flashcards (48)</span></a>
+      <a class="rail-action-item" href="#mock-test"><span class="rail-action-ico">⏱️</span><span class="rail-action-txt">Model Paper & Quiz</span></a>
+    </div>
+    <div class="rail-divider"></div>
+    <nav class="rail-accordion" id="rail-accordion"></nav>
+    <div class="rail-divider"></div>
+    <button class="btn sync-btn" id="open-sync-btn">☁️ Backup / Sync Progress</button>
+  </aside>
+
+  <button class="rail-edge-btn" id="rail-edge-btn" title="Toggle sidebar (Ctrl+B)" aria-label="Toggle sidebar">
+    <span class="rail-edge-icon">◀</span>
+  </button>
+
+  <main id="main">
+    <div class="page">
+      <nav class="page-breadcrumbs" id="page-breadcrumbs" aria-label="Breadcrumb"></nav>
+
+      <!-- HOME OVERVIEW -->
+      <section class="home show" id="home">
+        <div class="hero-parallax" id="hero-parallax">
+          <div class="hero-orb orb-1" data-depth="0.18"></div>
+          <div class="hero-orb orb-2" data-depth="0.32"></div>
+          <div class="hero-orb orb-3" data-depth="0.12"></div>
+          <div class="hero-inner" data-depth="0.06">
+            <div class="eyebrow">KTU 2024 SCHEME · GROUP C · GCEST103</div>
+            <h1>Engineering Mechanics<br><span class="hero-grad">Interactive Visual Atlas</span></h1>
+            <p class="lede">Master Statics, Friction, Centroids, Moments of Inertia, Rectilinear &amp; Curvilinear Dynamics, Projectiles, and Rigid-Body Rotation — with <strong>19 subdivided topics</strong>, <strong>numeric-input physics labs</strong>, <strong>colorful block diagrams</strong>, <strong>48 swirl flashcards</strong>, and <strong>every 2024–2026 PYQ solved step-by-step</strong>.</p>
+            <div class="hero-cta-row">
+              <a class="btn pri" href="#t-1-1">Start Module 1 →</a>
+              <a class="btn" href="#pyq-bank">📝 Browse Solved PYQs</a>
+              <a class="btn" href="#flashcards">🃏 Swirl Flashcards</a>
+              <a class="btn" href="#cheatsheet">📐 Formula Sheet</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="how">
+          <div class="how-card">
+            <b>1. Colorful Block Diagrams</b>
+            <p>Every subtopic opens with an interactive visual taxonomy or force-flow block diagram so you see the big picture before equations.</p>
+          </div>
+          <div class="how-card">
+            <b>2. Direct Numeric Physics Labs</b>
+            <p>Enter exact forces, angles, masses, and coefficients directly in number boxes (no fussy sliders) and step through the live FBD &amp; animation.</p>
+          </div>
+          <div class="how-card">
+            <b>3. Challenge &amp; Focus Modes</b>
+            <p>Toggle <code>💡 Challenge</code> inside any stepper to predict the next value before revealing it, or hit <code>⛶ Focus</code> for full-screen labs.</p>
+          </div>
+          <div class="how-card">
+            <b>4. Complete 2024–26 PYQ Bank</b>
+            <p>Every May 2026, Dec 2025, May 2025, and Dec 2024 university question is solved in full with custom SVG free-body diagrams.</p>
+          </div>
+        </div>
+
+        <h2 class="home-sec-title">Course Modules &amp; Subtopics</h2>
+        <div class="mods" id="home-mods"></div>
+      </section>

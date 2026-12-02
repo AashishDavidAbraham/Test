@@ -1,0 +1,255 @@
+<!-- MODULE 2: FRICTION, CENTROIDS & MOI (5 SUBTOPICS) -->
+
+<section class="topic" id="t-2-1" data-mod="2" data-title="2.1 Coulomb Friction &amp; Inclined Planes">
+  <header>
+    <div class="eyebrow">Module 2 · Subtopic 2.1</div>
+    <h1>Laws of Coulomb Friction &amp; Inclined Planes</h1>
+    <p class="lede">Dry friction is self-adjusting up to its limiting threshold F<sub>max</sub> = μ<sub>s</sub> N. On an incline, motion impends when θ exceeds the Angle of Repose α = tan⁻¹(μ<sub>s</sub>).</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Friction Regimes &amp; Cone of Friction</div><span class="bd-sub">Click regime</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Static (No Motion):</strong> Applied P &lt; μ_s N. Friction F = P (self-adjusting, NOT μ_s N!)."><b>Static Equilibrium</b><span>F = P &lt; μ<sub>s</sub> N</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>2. Impending Motion:</strong> Body is on the verge of slipping: F = F_max = μ_s N. Resultant R makes Angle of Friction φ = tan⁻¹(μ_s) with normal N."><b>Impending Slip</b><span>F = μ<sub>s</sub> N, φ = tan⁻¹(μ<sub>s</sub>)</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>3. Kinetic Sliding:</strong> Body accelerates with kinetic friction F_k = μ_k N (μ_k &lt; μ_s)."><b>Kinetic Sliding</b><span>F<sub>k</sub> = μ<sub>k</sub> N</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>4. Angle of Repose:</strong> Maximum incline angle α before block slides under gravity alone: tan α = μ_s ⇒ α = φ."><b>Angle of Repose</b><span>α = φ = tan⁻¹(μ<sub>s</sub>)</span></button>
+    </div>
+    <div class="bd-detail"><strong>1. Static (No Motion):</strong> Applied P &lt; μ<sub>s</sub> N. Friction F = P (self-adjusting, NOT μ<sub>s</sub> N!).</div>
+  </div>
+
+  <div class="trap"><b>Classic Trap</b>Never blindly set F = μ<sub>s</sub> N unless motion is <em>impending</em>! If W sinθ &lt; μ<sub>s</sub> W cosθ with no extra push, F is simply W sinθ.</div>
+
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Dry Friction &amp; Angle of Repose</div><span class="sd-badge">PPTX Deck · Module 2</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Laws of Coulomb (Dry) Friction</h4>
+          <ul>
+            <li><b>Opposes Impending Motion:</b> Friction always acts tangent to contact surface, opposite to the direction the body tends to slide.</li>
+            <li><b>Self-Adjusting:</b> In static equilibrium below threshold, <i>F = P</i> (not <i>μ<sub>s</sub>R</i>).</li>
+            <li><b>Independent of Contact Area:</b> Depends only on surface roughness (<i>μ</i>) and Normal reaction <i>R</i>.</li>
+            <li><b>Kinetic &lt; Static:</b> Once sliding starts, <i>F<sub>k</sub> = μ<sub>k</sub>R</i> with <i>μ<sub>k</sub> &lt; μ<sub>s</sub></i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="20" y1="140" x2="260" y2="140" stroke="#64748B" stroke-width="2"/>
+            <line x1="20" y1="140" x2="20" y2="20" stroke="#64748B" stroke-width="2"/>
+            <polyline points="20,140 120,45 120,65 240,65" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+            <circle cx="120" cy="45" r="4" fill="#FBBF24"/>
+            <text x="125" y="38" font-size="10.5" fill="#FBBF24">F_max = μ_s R</text>
+            <text x="180" y="56" font-size="10.5" fill="#34D399">F_k = μ_k R</text>
+            <text x="65" y="156" font-size="10" fill="#94A3B8">Applied Force P →</text>
+          </svg>
+          <small>Fig 2.1 — Static vs Kinetic Friction Curve</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Proof that Angle of Repose (α) = Angle of Friction (φ)</h4>
+          <ul>
+            <li>At impending slip down an incline of angle <i>θ = α</i>:</li>
+            <li>Along plane: Σ<i>F<sub>T</sub></i> = 0 ⇒ <i>F<sub>f</sub> = W sinα</i>.</li>
+            <li>Normal to plane: Σ<i>F<sub>N</sub></i> = 0 ⇒ <i>R = W cosα</i>.</li>
+            <li>Dividing: <span class="frac"><span class="num">F<sub>f</sub></span><span class="den">R</span></span> = <span class="frac"><span class="num">W sinα</span><span class="den">W cosα</span></span> = tan α = <i>μ<sub>s</sub></i> = tan φ ⇒ <b>α = φ</b>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="30,145 240,145 240,55" fill="rgba(56,189,248,0.12)" stroke="#64748B" stroke-width="2"/>
+            <g transform="translate(145,96) rotate(-23)">
+              <rect x="-24" y="-26" width="48" height="26" fill="rgba(56,189,248,0.3)" stroke="#38BDF8" stroke-width="2"/>
+              <line x1="24" y1="-13" x2="68" y2="-13" stroke="#FBBF24" stroke-width="2.5"/>
+              <text x="45" y="-20" font-size="10" fill="#FBBF24">F_f = μR</text>
+            </g>
+            <text x="65" y="138" font-size="11" fill="#34D399">α = φ</text>
+          </svg>
+          <small>Fig 2.2 — Impending Slip on Incline</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot">
+      <button type="button" class="btn sd-prev">◀ Prev Slide</button>
+      <div class="sd-dots"></div>
+      <span class="sd-cnt">Slide 1 / 2</span>
+      <button type="button" class="btn pri sd-next">Next Slide ▶</button>
+    </div>
+  </div>
+
+  <div class="bench" data-bench="b-2-1">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Inclined Plane Friction &amp; Cone Simulator</h3></div>
+    <p class="bench-note">Enter block weight W, incline angle θ, and static friction μ<sub>s</sub> to inspect N, driving force W sinθ, limiting μ<sub>s</sub> N, and slip status.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"W":400,"th":25,"mu":0.3}'>Slips Down</button>
+      <button type="button" class="chip" data-fill='{"W":400,"th":15,"mu":0.4}'>Safe Static</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="1">
+      <p>1. A 100 N block rests on a horizontal floor (μ<sub>s</sub> = 0.4). A horizontal force of 25 N is applied. The friction force is:</p>
+      <div class="opts"><button>40 N</button><button>25 N</button><button>100 N</button><button>15 N</button></div>
+      <p class="why">Since F<sub>max</sub> = 0.4 × 100 = 40 N &gt; 25 N, the block stays at rest and friction equals the applied 25 N.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-2-2" data-mod="2" data-title="2.2 Wedge &amp; Ladder Friction">
+  <header>
+    <div class="eyebrow">Module 2 · Subtopic 2.2</div>
+    <h1>Wedge &amp; Ladder Friction</h1>
+    <p class="lede">Solve multi-surface impending motion for ladders leaning against walls and wedges lifting heavy loads by drawing separate FBDs and aligning friction opposite to impending slip.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Ladder Equilibrium Strategy</div><span class="bd-sub">Click a step</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>At Floor (A):</strong> Normal R_A acts upward. As ladder tends to slip outward, friction F_A = μ_A R_A acts INWARD toward the wall."><b>Floor Contact A</b><span>R<sub>A</sub> ↑, F<sub>A</sub> → wall</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>At Wall (B):</strong> Normal R_B acts horizontally away from wall. As top slips downward, friction F_B = μ_B R_B acts UPWARD (0 if smooth)."><b>Wall Contact B</b><span>R<sub>B</sub> →, F<sub>B</sub> ↑</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>3 Equations:</strong> Solve ΣF_x = 0, ΣF_y = 0, and ΣM_A = 0 (eliminates R_A and F_A!)."><b>3 Equations</b><span>ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0, ΣM<sub>A</sub>=0</span></button>
+    </div>
+    <div class="bd-detail"><strong>At Floor (A):</strong> Normal R<sub>A</sub> acts upward. As ladder tends to slip outward, friction F<sub>A</sub> = μ<sub>A</sub> R<sub>A</sub> acts INWARD toward the wall.</div>
+  </div>
+
+  <div class="bench" data-bench="b-2-2">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Leaning Ladder Impending-Slip Analyzer</h3></div>
+    <p class="bench-note">Input ladder length L, weight W, inclination θ, floor μ<sub>A</sub>, and wall μ<sub>B</sub> to test whether the ladder holds or slips.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"L":6,"W":300,"th":60,"muA":0.35,"muB":0.2}'>Stable 60°</button>
+      <button type="button" class="chip" data-fill='{"L":6,"W":300,"th":40,"muA":0.3,"muB":0}'>Smooth Wall Slip</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="0">
+      <p>1. When a ladder leans against a smooth vertical wall (μ<sub>B</sub> = 0), what is the direction of wall reaction R<sub>B</sub>?</p>
+      <div class="opts"><button>Purely horizontal, away from the wall</button><button>Purely vertical</button><button>Along the ladder</button><button>Zero</button></div>
+      <p class="why">A smooth surface has zero friction, leaving only the normal reaction perpendicular to the wall.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-2-3" data-mod="2" data-title="2.3 Centroid of Composite &amp; Cut-Out Areas">
+  <header>
+    <div class="eyebrow">Module 2 · Subtopic 2.3</div>
+    <h1>Centroid of Composite &amp; Cut-Out Areas</h1>
+    <p class="lede">Locate the geometric center (x̄, ȳ) of I-sections, T-sections, semicircles, and plates with holes using area-weighted averages (holes carry negative area).</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Standard Centroids &amp; Tabular Method</div><span class="bd-sub">Click shape</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Rectangle (b×h):</strong> Area = bh, x̄ = <span class="frac"><span class="num">b</span><span class="den">2</span></span>, ȳ = <span class="frac"><span class="num">h</span><span class="den">2</span></span> from bottom-left corner."><b>Rectangle</b><span>A = bh, (<span class="frac"><span class="num">b</span><span class="den">2</span></span>, <span class="frac"><span class="num">h</span><span class="den">2</span></span>)</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Triangle (b×h):</strong> Area = ½bh, ȳ = <span class="frac"><span class="num">h</span><span class="den">3</span></span> from base (2<span class="frac"><span class="num">h</span><span class="den">3</span></span> from apex)."><b>Triangle</b><span>A = ½bh, ȳ = <span class="frac"><span class="num">h</span><span class="den">3</span></span></span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Semicircle (R):</strong> Area = ½πR², ȳ = <span class="frac"><span class="num">4R</span><span class="den">3π</span></span> ≈ 0.4244R from flat diameter."><b>Semicircle</b><span>ȳ = <span class="frac"><span class="num">4R</span><span class="den">3π</span></span></span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Cut-Out / Hole:</strong> Assign negative area A_hole &lt; 0 in x̄ = Σ(Aᵢxᵢ)/ΣAᵢ and ȳ = Σ(Aᵢyᵢ)/ΣAᵢ."><b>Cut-Out Rule</b><span>Use negative area −A</span></button>
+    </div>
+    <div class="bd-detail"><strong>Rectangle (b×h):</strong> Area = bh, x̄ = <span class="frac"><span class="num">b</span><span class="den">2</span></span>, ȳ = <span class="frac"><span class="num">h</span><span class="den">2</span></span> from bottom-left corner.</div>
+  </div>
+
+  <div class="bench" data-bench="b-2-3">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>T-Section / Composite Area Centroid Builder</h3></div>
+    <p class="bench-note">Enter flange width b<sub>1</sub>, flange thickness t<sub>1</sub>, web width b<sub>2</sub>, and web height h<sub>2</sub> to compute A<sub>1</sub>, A<sub>2</sub>, and exact centroid ȳ.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"b1":120,"t1":20,"b2":20,"h2":100}'>Standard T-Beam</button>
+      <button type="button" class="chip" data-fill='{"b1":160,"t1":30,"b2":40,"h2":120}'>Heavy Flange</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="2">
+      <p>1. The centroid of a semicircular lamina of radius R lies at what distance from its flat diameter?</p>
+      <div class="opts"><button><span class="frac"><span class="num">R</span><span class="den">2</span></span></button><button><span class="frac"><span class="num">2R</span><span class="den">π</span></span></button><button><span class="frac"><span class="num">4R</span><span class="den">3π</span></span></button><button><span class="frac"><span class="num">3R</span><span class="den">8</span></span></button></div>
+      <p class="why">By integration, ȳ = <span class="frac"><span class="num">4R</span><span class="den">3π</span></span> ≈ 0.4244 R from the diameter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-2-4" data-mod="2" data-title="2.4 Area MOI &amp; Axis Theorems">
+  <header>
+    <div class="eyebrow">Module 2 · Subtopic 2.4</div>
+    <h1>Area Moment of Inertia, Parallel &amp; Perpendicular Axis Theorems</h1>
+    <p class="lede">Quantify bending stiffness (I<sub>xx</sub>, I<sub>yy</sub>), shift axes using I = I<sub>G</sub> + A d², find polar MOI J = I<sub>xx</sub> + I<sub>yy</sub>, and compute radius of gyration k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>).</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: MOI Formula Vault</div><span class="bd-sub">Click theorem/shape</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Rectangle:</strong> I_Gxx = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>. Triangle: I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>."><b>Rect &amp; Triangle</b><span><span class="frac"><span class="num">bh³</span><span class="den">12</span></span> &amp; <span class="frac"><span class="num">bh³</span><span class="den">36</span></span></span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Circle &amp; Semicircle:</strong> Circle I_G = <span class="frac"><span class="num">πd⁴</span><span class="den">64</span></span>, J = <span class="frac"><span class="num">πd⁴</span><span class="den">32</span></span>. Semicircle I<sub>base</sub> = <span class="frac"><span class="num">πR⁴</span><span class="den">8</span></span>, I<sub>G</sub> = 0.11 R⁴."><b>Circle &amp; Semi</b><span><span class="frac"><span class="num">πd⁴</span><span class="den">64</span></span>, 0.11R⁴</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Parallel Axis Theorem:</strong> I_AB = I_G + A·d², where d is distance between centroidal axis G and parallel axis AB."><b>Parallel Axis</b><span>I = I<sub>G</sub> + A d²</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Perpendicular Axis &amp; Gyration:</strong> I_zz = I_xx + I_yy (lamina in xy plane). Radius of gyration k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>)."><b>Polar &amp; Gyration</b><span>J = I<sub>x</sub>+I<sub>y</sub>, k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>)</span></button>
+    </div>
+    <div class="bd-detail"><strong>Rectangle:</strong> I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>. Triangle: I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>.</div>
+  </div>
+
+  <div class="bench" data-bench="b-2-4">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Parallel Axis Theorem &amp; Radius of Gyration</h3></div>
+    <p class="bench-note">Enter rectangle width b, height h, and axis shift distance d to compute centroidal I<sub>G</sub>, shifted I<sub>AB</sub>, and radius of gyration k.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"b":60,"h":120,"d":80}'>60×120 mm Beam</button>
+      <button type="button" class="chip" data-fill='{"b":100,"h":40,"d":0}'>Centroidal Axis (d=0)</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="0">
+      <p>1. Moment of inertia of a rectangle (b×h) about its base is:</p>
+      <div class="opts"><button>bh³ / 3</button><button>bh³ / 12</button><button>bh³ / 36</button><button>b³h / 12</button></div>
+      <p class="why">I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span> + (bh)(<span class="frac"><span class="num">h</span><span class="den">2</span></span>)² = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span> + bh³/4 = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-2-5" data-mod="2" data-title="2.5 Mass Moment of Inertia">
+  <header>
+    <div class="eyebrow">Module 2 · Subtopic 2.5</div>
+    <h1>Mass Moment of Inertia (Disc, Ring &amp; Sphere)</h1>
+    <p class="lede">Measure rotational inertia I = ∫r² dm (kg·m²) for discs, rings, cylinders, and spheres — and see how I controls rolling acceleration down an incline.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Mass MOI of Standard Rigid Bodies</div><span class="bd-sub">Click body</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Thin Ring / Hoop:</strong> All mass at radius R ⇒ I = mR² (highest inertia, slowest to roll!)."><b>Thin Ring</b><span>I = mR²</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Solid Disc / Cylinder:</strong> About central axis: I = ½mR² (k = <span class="frac"><span class="num">R</span><span class="den">√2</span></span>)."><b>Solid Disc</b><span>I = ½ mR²</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Solid Sphere:</strong> I = ⅖ mR² = 0.4 mR² (fastest roller down an incline!)."><b>Solid Sphere</b><span>I = ⅖ mR²</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Slender Rod (length L):</strong> About center: I_G = <span class="frac"><span class="num">mL²</span><span class="den">12</span></span>. About end: I<sub>end</sub> = <span class="frac"><span class="num">mL²</span><span class="den">3</span></span>."><b>Slender Rod</b><span>I<sub>G</sub> = <span class="frac"><span class="num">mL²</span><span class="den">12</span></span></span></button>
+    </div>
+    <div class="bd-detail"><strong>Thin Ring / Hoop:</strong> All mass at radius R ⇒ I = mR² (highest inertia, slowest to roll!).</div>
+  </div>
+
+  <div class="bench" data-bench="b-2-5">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Mass MOI &amp; Incline Rolling Race</h3></div>
+    <p class="bench-note">Select shape (Ring, Disc, Sphere), mass m, radius R, and incline θ to compute I = c·mR², radius of gyration k, and rolling acceleration a = <span class="frac"><span class="num">g sinθ</span><span class="den">1 + c</span></span>.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"subcase":"disc","m":10,"R":0.5,"th":30}'>Solid Disc 30°</button>
+      <button type="button" class="chip" data-fill='{"subcase":"ring","m":10,"R":0.5,"th":30}'>Thin Ring 30°</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="2">
+      <p>1. Released together from rest on an incline, which reaches the bottom first?</p>
+      <div class="opts"><button>Thin Ring (I = mR²)</button><button>Solid Disc (I = ½mR²)</button><button>Solid Sphere (I = ⅖mR²)</button><button>All arrive together</button></div>
+      <p class="why">Smallest inertia factor c = <span class="frac"><span class="num">I</span><span class="den">mR²</span></span> wins: Sphere (0.4) &lt; Disc (0.5) &lt; Ring (1.0).</p>
+    </div>
+  </div>
+</section>

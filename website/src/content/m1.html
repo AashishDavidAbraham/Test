@@ -1,0 +1,336 @@
+<!-- MODULE 1: STATICS & BEAMS (6 SUBTOPICS) -->
+
+<section class="topic" id="t-1-1" data-mod="1" data-title="1.1 Branches &amp; Rigid Body Laws">
+  <header>
+    <div class="eyebrow">Module 1 · Subtopic 1.1</div>
+    <h1>Branches of Mechanics &amp; Rigid Body Laws</h1>
+    <p class="lede">How engineering mechanics splits into Statics, Kinematics, and Kinetics — and why a force can slide along its line of action without changing external equilibrium.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Interactive Block Diagram: Taxonomy of Engineering Mechanics</div><span class="bd-sub">Click any block to inspect</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Statics:</strong> Bodies at rest or moving with constant velocity (a = 0). Governed by ΣF = 0 and ΣM = 0. Focus of Modules 1 &amp; 2."><b>Statics</b><span>ΣF = 0, ΣM = 0 (a = 0)</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Kinematics:</strong> Geometry of motion (s, v, a, θ, ω, α) without considering the forces or masses causing it."><b>Kinematics</b><span>Motion geometry (s, v, a)</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Kinetics:</strong> Relates unbalanced forces/torques to acceleration using Newton's 2nd Law (F = ma) and D'Alembert's Principle."><b>Kinetics</b><span>Forces causing motion (F = ma)</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Principle of Transmissibility:</strong> A force acting on a rigid body may be shifted anywhere along its line of action without changing external reactions."><b>Transmissibility</b><span>Slide F along line of action</span></button>
+    </div>
+    <div class="bd-detail"><strong>Statics:</strong> Bodies at rest or moving with constant velocity (a = 0). Governed by ΣF = 0 and ΣM = 0. Focus of Modules 1 &amp; 2.</div>
+  </div>
+
+  <div class="idea"><b>Core Intuition</b>A <b>rigid body</b> does not deform under load. Because internal distances never change, only the <em>magnitude, direction, and line of action</em> of a force matter for external equilibrium.</div>
+
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Fundamental Laws &amp; Force Systems</div><span class="sd-badge">PPTX Deck · Module 1</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Classification of Mechanics</h4>
+          <ul>
+            <li><b>Mechanics of Rigid Bodies (EM):</b> Split into <b>Statics</b> (bodies at rest, <i>a</i> = 0) and <b>Dynamics</b> (bodies in motion).</li>
+            <li><b>Kinematics:</b> Geometry of motion (<i>s, v, a</i>) without considering forces.</li>
+            <li><b>Kinetics:</b> Relates motion to the forces/torques causing it (<i>F = ma</i>).</li>
+            <li><b>Deformable Bodies (SOM)</b> &amp; <b>Fluid Mechanics</b> handle non-rigid media.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="85" y="10" width="110" height="28" rx="6" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="140" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#F1F5F9">Mechanics</text>
+            <line x1="140" y1="38" x2="140" y2="54" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="55" y1="54" x2="225" y2="54" stroke="#94A3B8" stroke-width="1.5"/>
+            <rect x="10" y="64" width="90" height="28" rx="6" fill="rgba(52,211,153,0.22)" stroke="#34D399" stroke-width="1.5"/>
+            <text x="55" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#F1F5F9">Statics (a=0)</text>
+            <rect x="180" y="64" width="90" height="28" rx="6" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="1.5"/>
+            <text x="225" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#F1F5F9">Dynamics</text>
+            <line x1="225" y1="92" x2="225" y2="108" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="175" y1="108" x2="265" y2="108" stroke="#94A3B8" stroke-width="1.5"/>
+            <rect x="135" y="118" width="80" height="28" rx="6" fill="rgba(167,139,250,0.22)" stroke="#A78BFA" stroke-width="1.5"/>
+            <text x="175" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F1F5F9">Kinematics</text>
+            <rect x="220" y="118" width="56" height="28" rx="6" fill="rgba(251,113,133,0.22)" stroke="#FB7185" stroke-width="1.5"/>
+            <text x="248" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F1F5F9">Kinetics</text>
+          </svg>
+          <small>Fig 1.1 — Branches of Rigid-Body Mechanics</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Fundamental Laws &amp; Gravitation</h4>
+          <ul>
+            <li><b>Newton's I Law (Inertia):</b> Body stays at rest or uniform velocity unless acted on by an unbalanced force.</li>
+            <li><b>Newton's II Law:</b> <i>F = ma</i> (rate of change of momentum).</li>
+            <li><b>Newton's III Law:</b> Every action has an equal and opposite reaction.</li>
+            <li><b>Law of Gravitation:</b> <i>F<sub>g</sub> = G</i> <span class="frac"><span class="num">m<sub>1</sub>m<sub>2</sub></span><span class="den">r²</span></span>, giving <i>W = mg</i> (<i>g</i> = 9.81 m/s²).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="70" cy="85" r="24" fill="rgba(56,189,248,0.24)" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="210" cy="85" r="24" fill="rgba(167,139,250,0.24)" stroke="#A78BFA" stroke-width="2"/>
+            <line x1="94" y1="85" x2="186" y2="85" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="70" y="89" text-anchor="middle" font-size="11" fill="#F1F5F9">m₁</text>
+            <text x="210" y="89" text-anchor="middle" font-size="11" fill="#F1F5F9">m₂</text>
+            <text x="140" y="76" text-anchor="middle" font-size="11" fill="#FBBF24">r</text>
+            <text x="140" y="140" text-anchor="middle" font-size="11" fill="#34D399">F_g = G m₁m₂ / r²</text>
+          </svg>
+          <small>Fig 1.2 — Universal Gravitation &amp; Weight</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 3: Coplanar vs Non-Coplanar Force Systems</h4>
+          <ul>
+            <li><b>Collinear:</b> All forces share the exact same line of action.</li>
+            <li><b>Coplanar Concurrent:</b> Lines of action meet at one common point in the same plane.</li>
+            <li><b>Coplanar Parallel:</b> Like parallel (same sense) vs Unlike parallel (opposite sense).</li>
+            <li><b>Non-Coplanar (3D):</b> Forces act in 3D space (concurrent or non-concurrent).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="75" cy="85" r="4" fill="#FBBF24"/>
+            <line x1="30" y1="50" x2="75" y2="85" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="120" y1="45" x2="75" y2="85" stroke="#34D399" stroke-width="2.5"/>
+            <line x1="75" y1="85" x2="115" y2="125" stroke="#FB7185" stroke-width="2.5"/>
+            <text x="75" y="150" text-anchor="middle" font-size="11" fill="#CBD5E1">Concurrent</text>
+            <line x1="175" y1="40" x2="175" y2="120" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="210" y1="40" x2="210" y2="120" stroke="#A78BFA" stroke-width="2.5"/>
+            <line x1="245" y1="120" x2="245" y2="40" stroke="#FBBF24" stroke-width="2.5"/>
+            <text x="210" y="150" text-anchor="middle" font-size="11" fill="#CBD5E1">Parallel</text>
+          </svg>
+          <small>Fig 1.3 — Force System Classification</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot">
+      <button type="button" class="btn sd-prev">◀ Prev Slide</button>
+      <div class="sd-dots"></div>
+      <span class="sd-cnt">Slide 1 / 3</span>
+      <button type="button" class="btn pri sd-next">Next Slide ▶</button>
+    </div>
+  </div>
+  <div class="trap"><b>Exam Trap</b>Transmissibility applies ONLY to <b>external effects</b> (support reactions &amp; rigid-body acceleration). It does NOT hold for internal stresses or deformable bodies!</div>
+
+  <div class="bench" data-bench="b-1-1">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Principle of Transmissibility &amp; Equivalent Force</h3></div>
+    <p class="bench-note">Enter Force F, angle θ, and shift distance d along its line of action to verify that external moment about origin O remains invariant.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"F":120,"ang":35,"d":2.5}'>Preset: 120 N @ 35°</button>
+      <button type="button" class="chip" data-fill='{"F":250,"ang":60,"d":4}'>Preset: 250 N @ 60°</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="1">
+      <p>1. Which branch studies motion geometry (displacement, velocity, acceleration) without considering forces?</p>
+      <div class="opts"><button>Statics</button><button>Kinematics</button><button>Kinetics</button><button>Strength of Materials</button></div>
+      <p class="why">Kinematics describes motion purely geometrically; kinetics links forces to acceleration.</p>
+    </div>
+    <div class="mcq" data-ans="0">
+      <p>2. Sliding a force along its line of action leaves external reactions unchanged due to:</p>
+      <div class="opts"><button>Principle of Transmissibility</button><button>Varignon's Theorem</button><button>Lami's Theorem</button><button>Parallel Axis Theorem</button></div>
+      <p class="why">Transmissibility states external effects are invariant when a force slides along its line of action on a rigid body.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-1-2" data-mod="1" data-title="1.2 2D Force Systems &amp; Resultant">
+  <header>
+    <div class="eyebrow">Module 1 · Subtopic 1.2</div>
+    <h1>2D Force Systems, Parallelogram Law &amp; Resolution</h1>
+    <p class="lede">Combine concurrent forces using the Parallelogram Law or orthogonal rectangular resolution (ΣFx, ΣFy) to find the exact resultant R and angle α.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: 2D Force Composition Workflow</div><span class="bd-sub">Click a stage</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Step 1 — Resolve:</strong> Project every force Fᵢ onto orthogonal axes: Fₓ = F cos θ, Fᵧ = F sin θ (measure θ from +x CCW)."><b>1. Orthogonal Resolution</b><span>F<sub>x</sub> = F cosθ, F<sub>y</sub> = F sinθ</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Step 2 — Sum Components:</strong> Compute algebraic sums ΣFₓ and ΣFᵧ keeping signs (+right/+up, −left/−down)."><b>2. Algebraic Sum</b><span>ΣF<sub>x</sub> &amp; ΣF<sub>y</sub></span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Step 3 — Magnitude:</strong> Resultant magnitude R = √((ΣFₓ)² + (ΣFᵧ)²)."><b>3. Magnitude</b><span>R = √(ΣF<sub>x</sub>² + ΣF<sub>y</sub>²)</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Step 4 — Direction Quadrant:</strong> α = atan2(ΣFᵧ, ΣFₓ). Always check signs of ΣFₓ &amp; ΣFᵧ to place R in the right quadrant!"><b>4. Quadrant Angle</b><span>α = atan2(ΣF<sub>y</sub>, ΣF<sub>x</sub>)</span></button>
+    </div>
+    <div class="bd-detail"><strong>Step 1 — Resolve:</strong> Project every force F<sub>i</sub> onto orthogonal axes: F<sub>x</sub> = F cos θ, F<sub>y</sub> = F sin θ (measure θ from +x CCW).</div>
+  </div>
+
+  <div class="formula"><b>Key Formulas</b>
+    <div class="big-math">Parallelogram Law: R = √(P² + Q² + 2PQ cos θ),   tan α = <span class="frac"><span class="num">Q sin θ</span><span class="den">P + Q cos θ</span></span>
+Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF<sub>y</sub> = Σ F<sub>i</sub> sin θ<sub>i</sub>,   R = √((ΣF<sub>x</sub>)² + (ΣF<sub>y</sub>)²)</div>
+  </div>
+
+  <div class="bench" data-bench="b-1-2">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Parallelogram Law &amp; Resultant Vector Studio</h3></div>
+    <p class="bench-note">Type magnitudes F<sub>1</sub>, F<sub>2</sub> and their angles θ<sub>1</sub>, θ<sub>2</sub> to animate the parallelogram construction and step through ΣFx, ΣFy, R, and α.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"f1":120,"a1":25,"f2":90,"a2":115}'>Orthogonal 90°</button>
+      <button type="button" class="chip" data-fill='{"f1":200,"a1":0,"f2":150,"a2":60}'>60° Wedge</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="2">
+      <p>1. Two equal forces P act at 120° to each other. Their resultant magnitude is:</p>
+      <div class="opts"><button>2P</button><button>√2 P</button><button>P</button><button>0</button></div>
+      <p class="why">R = √(P² + P² + 2P² cos 120°) = √(2P² − P²) = P.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-1-3" data-mod="1" data-title="1.3 Moments, Couples &amp; Varignon's Theorem">
+  <header>
+    <div class="eyebrow">Module 1 · Subtopic 1.3</div>
+    <h1>Moments, Couples &amp; Varignon's Theorem</h1>
+    <p class="lede">Understand turning effect M = F·d, free vectors (couples), and Varignon's Theorem: the moment of a resultant equals the sum of moments of its components.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Moment vs Couple vs Force–Couple System</div><span class="bd-sub">Click to compare</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Moment of a Force:</strong> M₀ = F × d⊥ (depends on reference point O). Positive CCW, negative CW."><b>Moment M<sub>0</sub> = F·d</b><span>Point-dependent turning effect</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Couple:</strong> Two equal, opposite, parallel non-collinear forces. Net force ΣF = 0; pure moment M = F·d is a <em>free vector</em> (same about ANY point)."><b>Pure Couple</b><span>ΣF = 0, free moment M = F·d</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Varignon's Theorem:</strong> M₀(R) = Σ M₀(Fᵢ) = x·Fᵧ − y·Fₓ. Lets us avoid messy perpendicular geometry!"><b>Varignon's Theorem</b><span>M<sub>0</sub>(R) = xF<sub>y</sub> − yF<sub>x</sub></span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Resultant Line of Action:</strong> For non-concurrent forces, R = √(ΣFₓ²+ΣFᵧ²) acts at perpendicular distance d = |ΣM₀| / R from O."><b>Non-Concurrent Line</b><span>d = <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span></span></button>
+    </div>
+    <div class="bd-detail"><strong>Moment of a Force:</strong> M<sub>0</sub> = F × d⊥ (depends on reference point O). Positive CCW, negative CW.</div>
+  </div>
+
+  <div class="bench" data-bench="b-1-3">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Varignon's Theorem &amp; Lever-Arm Calculator</h3></div>
+    <p class="bench-note">Enter application point (x, y), force F, and angle θ to compare direct F·d⊥ against Varignon's x·F<sub>y</sub> − y·F<sub>x</sub>.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"F":100,"ang":53.13,"x":4,"y":3}'>3-4-5 Geometry</button>
+      <button type="button" class="chip" data-fill='{"F":180,"ang":30,"x":5,"y":2}'>Angled Lever</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="1">
+      <p>1. Which statement about a pure couple is TRUE?</p>
+      <div class="opts"><button>Its resultant force is 2F</button><button>Its moment is identical about every point in the plane</button><button>It can be balanced by a single force</button><button>It depends on the origin</button></div>
+      <p class="why">A couple has ΣF = 0 and produces the exact same moment M = F·d about any point.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-1-4" data-mod="1" data-title="1.4 3D Forces, Unit Vectors &amp; 3D Moments">
+  <header>
+    <div class="eyebrow">Module 1 · Subtopic 1.4</div>
+    <h1>3D Forces in Space, Unit Vectors &amp; 3D Moments</h1>
+    <p class="lede">Express spatial forces along line AB using position vectors and unit vectors û = <span class="frac"><span class="num">AB</span><span class="den">|AB|</span></span>, and compute 3D moments via r × F.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: 3D Vector Force &amp; Moment Pipeline</div><span class="bd-sub">Click each step</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Position Vector:</strong> AB = (x₂−x₁)i + (y₂−y₁)j + (z₂−z₁)k. Length |AB| = √(Δx²+Δy²+Δz²)."><b>Position Vector AB</b><span>Δx i + Δy j + Δz k</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>2. Unit Vector &amp; Force:</strong> û = <span class="frac"><span class="num">AB</span><span class="den">|AB|</span></span> = cosθ<sub>x</sub> i + cosθ<sub>y</sub> j + cosθ<sub>z</sub> k. Then F = |F| · û."><b>Force Vector F</b><span>F = |F| · û</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>3. 3D Moment:</strong> M₀ = r × F (3×3 determinant with i, j, k; r = OA or OB)."><b>3D Moment r × F</b><span>3×3 Determinant</span></button>
+    </div>
+    <div class="bd-detail"><strong>1. Position Vector:</strong> AB = (x<sub>2</sub>−x<sub>1</sub>)i + (y<sub>2</sub>−y<sub>1</sub>)j + (z<sub>2</sub>−z<sub>1</sub>)k. Length |AB| = √(Δx²+Δy²+Δz²).</div>
+  </div>
+
+  <div class="bench" data-bench="b-1-4">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>3D Force Vector &amp; Moment (r × F) Calculator</h3></div>
+    <p class="bench-note">Enter magnitude F and vector components (Δx, Δy, Δz) to compute unit vector û, direction cosines, and moment about origin O.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"F":300,"dx":3,"dy":4,"dz":12}'>PYQ 3-4-12 Triad</button>
+      <button type="button" class="chip" data-fill='{"F":140,"dx":2,"dy":-3,"dz":6}'>2-3-6 Triad</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="0">
+      <p>1. Direction cosines (l, m, n) of any 3D force vector always satisfy:</p>
+      <div class="opts"><button>l² + m² + n² = 1</button><button>l + m + n = 1</button><button>l² + m² = n²</button><button>l·m·n = 0</button></div>
+      <p class="why">Since û is a unit vector, |û|² = cos²θ<sub>x</sub> + cos²θ<sub>y</sub> + cos²θ<sub>z</sub> = 1.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-1-5" data-mod="1" data-title="1.5 Equilibrium, FBD, Lami's Theorem &amp; Rollers">
+  <header>
+    <div class="eyebrow">Module 1 · Subtopic 1.5</div>
+    <h1>Static Equilibrium, FBD, Lami's Theorem &amp; Contact Spheres</h1>
+    <p class="lede">Isolate the body with a clean Free Body Diagram (FBD), then apply ΣFx = 0, ΣFy = 0, ΣM = 0 — or Lami's Theorem for 3 concurrent coplanar forces.</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Equilibrium Solver &amp; Lami's Theorem</div><span class="bd-sub">Click a node</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Free Body Diagram (FBD):</strong> Sketch the isolated body, remove supports, and draw all active loads + unknown reactions (normal, tension, hinge Rₓ/Rᵧ)."><b>1. Draw FBD</b><span>Isolate body &amp; replace supports</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Lami's Theorem:</strong> If 3 coplanar concurrent forces are in equilibrium: F₁/sinα = F₂/sinβ = F₃/sinγ."><b>2. Lami's Theorem</b><span><span class="frac"><span class="num">F<sub>1</sub></span><span class="den">sinα</span></span> = <span class="frac"><span class="num">F<sub>2</sub></span><span class="den">sinβ</span></span> = <span class="frac"><span class="num">F<sub>3</sub></span><span class="den">sinγ</span></span></span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Stacked Cylinders / Spheres:</strong> Isolate upper sphere first (2 unknowns: wall normal &amp; contact normal), then solve lower sphere or whole system."><b>3. Contact Spheres</b><span>Solve top sphere first</span></button>
+    </div>
+    <div class="bd-detail"><strong>Free Body Diagram (FBD):</strong> Sketch the isolated body, remove supports, and draw all active loads + unknown reactions (normal, tension, hinge R<sub>x</sub>/R<sub>y</sub>).</div>
+  </div>
+
+  <div class="bench" data-bench="b-1-5">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Lami's Theorem &amp; Hanging Weight / Roller FBD</h3></div>
+    <p class="bench-note">Enter suspended weight W and cable angles θ<sub>1</sub>, θ<sub>2</sub> to compute exact cable tensions T<sub>1</sub> and T<sub>2</sub> via Lami's Theorem.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"W":500,"t1":30,"t2":60}'>30°–60° Asymmetric</button>
+      <button type="button" class="chip" data-fill='{"W":1000,"t1":45,"t2":45}'>Symmetric 45°</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="2">
+      <p>1. Lami's Theorem is strictly valid when:</p>
+      <div class="opts"><button>Any number of parallel forces act</button><button>4 concurrent forces act</button><button>Exactly 3 coplanar, concurrent forces are in equilibrium</button><button>Two couples balance each other</button></div>
+      <p class="why">Lami's Theorem is simply the Sine Rule on a closed 3-force triangle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t-1-6" data-mod="1" data-title="1.6 Support Reactions of Beams">
+  <header>
+    <div class="eyebrow">Module 1 · Subtopic 1.6</div>
+    <h1>Support Reactions of Beams (Point Load &amp; UDL)</h1>
+    <p class="lede">Determine hinge (Rₐₓ, Rₐᵧ) and roller (R<sub>B</sub>) reactions for simply supported and overhanging beams carrying point loads and Uniformly Distributed Loads (UDL).</p>
+  </header>
+
+  <div class="bd-wrap">
+    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Beam Support Types &amp; Unknowns</div><span class="bd-sub">Click support type</span></div>
+    <div class="bd-grid">
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Roller Support (1 Unknown):</strong> Reaction R_B acts perpendicular to the rolling surface. Allows rotation &amp; horizontal translation."><b>Roller Support</b><span>1 reaction (⊥ surface)</span></button>
+      <button type="button" class="bd-node bd-c2" data-detail="<strong>Hinge / Pin Support (2 Unknowns):</strong> Resists horizontal (H_A) and vertical (V_A) translation, allows free rotation (M_A = 0)."><b>Hinge / Pin</b><span>2 reactions (H<sub>A</sub>, V<sub>A</sub>)</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Fixed / Cantilever Support (3 Unknowns):</strong> Resists H_A, V_A, and bending moment M_A."><b>Fixed Support</b><span>3 reactions (H<sub>A</sub>, V<sub>A</sub>, M<sub>A</sub>)</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>UDL Replacement:</strong> Replace UDL of intensity w (kN/m) over length L with single point load W = w·L at centroid <span class="frac"><span class="num">L</span><span class="den">2</span></span>."><b>UDL Equivalent</b><span>W = w·L at mid-span <span class="frac"><span class="num">L</span><span class="den">2</span></span></span></button>
+    </div>
+    <div class="bd-detail"><strong>Roller Support (1 Unknown):</strong> Reaction R<sub>B</sub> acts perpendicular to the rolling surface. Allows rotation &amp; horizontal translation.</div>
+  </div>
+
+  <div class="bench" data-bench="b-1-6">
+    <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Simply Supported Beam Reactions (Point + UDL)</h3></div>
+    <p class="bench-note">Enter beam span L, point load P at position a, and UDL intensity w to compute R<sub>A</sub> and R<sub>B</sub> via ΣM<sub>A</sub> = 0 and ΣF<sub>y</sub> = 0.</p>
+    <div class="inputs"></div>
+    <div class="chips">
+      <button type="button" class="chip" data-fill='{"L":8,"P":20,"a":3,"w":5}'>Point + UDL Mix</button>
+      <button type="button" class="chip" data-fill='{"L":6,"P":30,"a":2,"w":0}'>Pure Point Load</button>
+    </div>
+    <div class="player"></div>
+  </div>
+
+  <div class="quiz">
+    <h2>Quick Check</h2>
+    <div class="mcq" data-ans="1">
+      <p>1. A 6 m simply supported beam carries a UDL of 4 kN/m over its entire span. Each support reaction is:</p>
+      <div class="opts"><button>24 kN</button><button>12 kN</button><button>6 kN</button><button>4 kN</button></div>
+      <p class="why">Total load = 4 × 6 = 24 kN acting at mid-span, shared equally: R<sub>A</sub> = R<sub>B</sub> = 12 kN.</p>
+    </div>
+  </div>
+</section>

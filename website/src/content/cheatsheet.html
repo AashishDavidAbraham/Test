@@ -1,0 +1,66 @@
+<!-- FORMULA CHEAT SHEET -->
+<section class="topic" id="cheatsheet" data-mod="0" data-title="Formula Cheat Sheet">
+  <header>
+    <div class="eyebrow">Quick Reference · GCEST103</div>
+    <h1>Formula &amp; Theorem Cheat Sheet</h1>
+    <p class="lede">Every essential KTU 2024 Engineering Mechanics equation, centroid formula, MOI theorem, and dynamics relation in one filterable vault.</p>
+  </header>
+
+  <div class="cs-filter-bar">
+    <input type="text" id="cs-search" placeholder="Filter formulas (e.g., Lami, MOI, Varignon, Atwood, Projectile)...">
+    <div class="cs-pills" id="cs-pills">
+      <button type="button" class="cs-pill on" data-mod="all">All Modules</button>
+      <button type="button" class="cs-pill" data-mod="1">Mod 1: Statics</button>
+      <button type="button" class="cs-pill" data-mod="2">Mod 2: Friction &amp; MOI</button>
+      <button type="button" class="cs-pill" data-mod="3">Mod 3: Dynamics</button>
+      <button type="button" class="cs-pill" data-mod="4">Mod 4: Projectiles &amp; Rotation</button>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card cs-card" data-mod="1"><h4>Parallelogram Law &amp; Resolution</h4><div class="big-math">R = √(P² + Q² + 2PQ cosθ)
+tan α = <span class="frac"><span class="num">Q sinθ</span><span class="den">P + Q cosθ</span></span>
+ΣF<sub>x</sub> = Σ F<sub>i</sub> cosθ<sub>i</sub>,  ΣF<sub>y</sub> = Σ F<sub>i</sub> sinθ<sub>i</sub></div></div>
+    <div class="card cs-card" data-mod="1"><h4>Varignon's Theorem &amp; Line of Action</h4><div class="big-math">M<sub>0</sub>(R) = Σ M<sub>0</sub>(F<sub>i</sub>) = x·F<sub>y</sub> − y·F<sub>x</sub>
+d⊥ = <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span></div></div>
+    <div class="card cs-card" data-mod="1"><h4>3D Forces &amp; 3D Moments</h4><div class="big-math">û = <span class="frac"><span class="num">AB</span><span class="den">|AB|</span></span> = l i + m j + n k
+F = |F| û,   l² + m² + n² = 1
+M<sub>0</sub> = r × F  (3×3 determinant)</div></div>
+    <div class="card cs-card" data-mod="1"><h4>Equilibrium &amp; Lami's Theorem</h4><div class="big-math">ΣF<sub>x</sub> = 0,  ΣF<sub>y</sub> = 0,  ΣM<sub>0</sub> = 0
+F<sub>1</sub> / sinα = F<sub>2</sub> / sinβ = F<sub>3</sub> / sinγ</div></div>
+
+    <div class="card cs-card" data-mod="2"><h4>Coulomb Friction &amp; Repose</h4><div class="big-math">F<sub>max</sub> = μ<sub>s</sub> N,   F<sub>k</sub> = μ<sub>k</sub> N
+Angle of Friction φ = tan⁻¹(μ<sub>s</sub>)
+Angle of Repose α = φ</div></div>
+    <div class="card cs-card" data-mod="2"><h4>Standard Centroids</h4><div class="big-math">Triangle: ȳ = <span class="frac"><span class="num">h</span><span class="den">3</span></span> from base
+Semicircle: ȳ = <span class="frac"><span class="num">4R</span><span class="den">3π</span></span>
+Quarter Circle: x̄ = ȳ = <span class="frac"><span class="num">4R</span><span class="den">3π</span></span></div></div>
+    <div class="card cs-card" data-mod="2"><h4>Area Moment of Inertia</h4><div class="big-math">Rectangle: I<sub>G</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>,  I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>
+Triangle: I<sub>G</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>,  I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>
+Circle: I<sub>G</sub> = <span class="frac"><span class="num">πd⁴</span><span class="den">64</span></span>,  J = <span class="frac"><span class="num">πd⁴</span><span class="den">32</span></span></div></div>
+    <div class="card cs-card" data-mod="2"><h4>MOI Theorems &amp; Mass MOI</h4><div class="big-math">Parallel Axis: I = I<sub>G</sub> + A d²
+Perpendicular: I<sub>zz</sub> = I<sub>xx</sub> + I<sub>yy</sub>
+Gyration: k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>)
+Disc: ½mR² | Ring: mR² | Sphere: ⅖mR²</div></div>
+
+    <div class="card cs-card" data-mod="3"><h4>Rectilinear Kinematics</h4><div class="big-math">v = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span>,  a = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = v(<span class="frac"><span class="num">dv</span><span class="den">ds</span></span>)
+v = u + at,  s = ut + ½at²
+v² = u² + 2as,  s<sub>n</sub> = u + a(n − ½)</div></div>
+    <div class="card cs-card" data-mod="3"><h4>D'Alembert's Principle &amp; Lifts</h4><div class="big-math">ΣF − ma = 0
+Lift Up (+a): R = m(g + a)
+Lift Down (−a): R = m(g − a)</div></div>
+    <div class="card cs-card" data-mod="3"><h4>Connected Bodies &amp; Atwood</h4><div class="big-math">Atwood: a = (m<sub>1</sub>−m<sub>2</sub>)g / (m<sub>1</sub>+m<sub>2</sub>)
+T = 2m<sub>1</sub>m<sub>2</sub>g / (m<sub>1</sub>+m<sub>2</sub>)
+Table+Hanging: a = (m<sub>2</sub> − μm<sub>1</sub>)g / (m<sub>1</sub>+m<sub>2</sub>)</div></div>
+
+    <div class="card cs-card" data-mod="4"><h4>Curvilinear n–t Components</h4><div class="big-math">a<sub>t</sub> = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span>,   a<sub>n</sub> = <span class="frac"><span class="num">v²</span><span class="den">ρ</span></span>
+|a| = √(a<sub>t</sub>² + a<sub>n</sub>²)
+Flat curve limit: v<sub>max</sub> = √(μ<sub>s</sub> g ρ)</div></div>
+    <div class="card cs-card" data-mod="4"><h4>Projectile Motion</h4><div class="big-math">T = <span class="frac"><span class="num">2u sinα</span><span class="den">g</span></span>,  H = <span class="frac"><span class="num">u² sin²α</span><span class="den">2g</span></span>
+R = <span class="frac"><span class="num">u² sin(2α)</span><span class="den">g</span></span>
+y = x tanα − <span class="frac"><span class="num">g x²</span><span class="den">2u² cos²α</span></span></div></div>
+    <div class="card cs-card" data-mod="4"><h4>Rotation &amp; Hoisting Drums</h4><div class="big-math">ω = <span class="frac"><span class="num">2πN</span><span class="den">60</span></span>,  v = rω,  a<sub>t</sub> = rα
+τ = I α,  W = τ·θ = ½I(ω<sub>2</sub>² − ω<sub>1</sub>²)
+Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></div>
+  </div>
+</section>
