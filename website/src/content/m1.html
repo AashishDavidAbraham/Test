@@ -149,15 +149,15 @@
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Step 1 — Resolve:</strong> Project every force Fᵢ onto orthogonal axes: Fₓ = F cos θ, Fᵧ = F sin θ (measure θ from +x CCW)."><b>1. Orthogonal Resolution</b><span>F<sub>x</sub> = F cosθ, F<sub>y</sub> = F sinθ</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Step 2 — Sum Components:</strong> Compute algebraic sums ΣFₓ and ΣFᵧ keeping signs (+right/+up, −left/−down)."><b>2. Algebraic Sum</b><span>ΣF<sub>x</sub> &amp; ΣF<sub>y</sub></span></button>
-      <button type="button" class="bd-node bd-c3" data-detail="<strong>Step 3 — Magnitude:</strong> Resultant magnitude R = √((ΣFₓ)² + (ΣFᵧ)²)."><b>3. Magnitude</b><span>R = √(ΣF<sub>x</sub>² + ΣF<sub>y</sub>²)</span></button>
+      <button type="button" class="bd-node bd-c3" data-detail="<strong>Step 3 — Magnitude:</strong> Resultant magnitude R = <span class="sqrt"><span class="rad">√</span><span class="radicand">(ΣFₓ)² + (ΣFᵧ)²</span></span>."><b>3. Magnitude</b><span>R = <span class="sqrt"><span class="rad">√</span><span class="radicand">ΣF<sub>x</sub>² + ΣF<sub>y</sub>²</span></span></span></button>
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Step 4 — Direction Quadrant:</strong> α = atan2(ΣFᵧ, ΣFₓ). Always check signs of ΣFₓ &amp; ΣFᵧ to place R in the right quadrant!"><b>4. Quadrant Angle</b><span>α = atan2(ΣF<sub>y</sub>, ΣF<sub>x</sub>)</span></button>
     </div>
     <div class="bd-detail"><strong>Step 1 — Resolve:</strong> Project every force F<sub>i</sub> onto orthogonal axes: F<sub>x</sub> = F cos θ, F<sub>y</sub> = F sin θ (measure θ from +x CCW).</div>
   </div>
 
   <div class="formula"><b>Key Formulas</b>
-    <div class="big-math">Parallelogram Law: R = √(P² + Q² + 2PQ cos θ),   tan α = <span class="frac"><span class="num">Q sin θ</span><span class="den">P + Q cos θ</span></span>
-Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF<sub>y</sub> = Σ F<sub>i</sub> sin θ<sub>i</sub>,   R = √((ΣF<sub>x</sub>)² + (ΣF<sub>y</sub>)²)</div>
+    <div class="big-math">Parallelogram Law: R = <span class="sqrt"><span class="rad">√</span><span class="radicand">P² + Q² + 2PQ cos θ</span></span>,   tan α = <span class="frac"><span class="num">Q sin θ</span><span class="den">P + Q cos θ</span></span>
+Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF<sub>y</sub> = Σ F<sub>i</sub> sin θ<sub>i</sub>,   R = <span class="sqrt"><span class="rad">√</span><span class="radicand">(ΣF<sub>x</sub>)² + (ΣF<sub>y</sub>)²</span></span></div>
   </div>
 
   
@@ -168,9 +168,9 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
         <div class="sd-text">
           <h4>Slide 1: Parallelogram Law &amp; Triangle Law</h4>
           <ul>
-            <li><b>Parallelogram Law:</b> If two concurrent forces <i>P</i> and <i>Q</i> act at angle <i>θ</i>, the diagonal of their parallelogram gives resultant <i>R</i> = √(<i>P</i>² + <i>Q</i>² + 2<i>PQ</i> cos<i>θ</i>).</li>
+            <li><b>Parallelogram Law:</b> If two concurrent forces <i>P</i> and <i>Q</i> act at angle <i>θ</i>, the diagonal of their parallelogram gives resultant <i>R</i> = <span class="sqrt"><span class="rad">√</span><span class="radicand"><i>P</i>² + <i>Q</i>² + 2<i>PQ</i> cos<i>θ</i></span></span>.</li>
             <li><b>Direction:</b> tan <i>α</i> = <span class="frac"><span class="num">Q sin θ</span><span class="den">P + Q cos θ</span></span> measured from force <i>P</i>.</li>
-            <li><b>Special Cases:</b> <i>θ = 0°</i> ⇒ <i>R<sub>max</sub> = P + Q</i>; <i>θ = 180°</i> ⇒ <i>R<sub>min</sub> = |P − Q|</i>; <i>θ = 90°</i> ⇒ <i>R = √(P²+Q²)</i>.</li>
+            <li><b>Special Cases:</b> <i>θ = 0°</i> ⇒ <i>R<sub>max</sub> = P + Q</i>; <i>θ = 180°</i> ⇒ <i>R<sub>min</sub> = |P − Q|</i>; <i>θ = 90°</i> ⇒ <i>R = <span class="sqrt"><span class="rad">√</span><span class="radicand">P²+Q²</span></span></i>.</li>
           </ul>
         </div>
         <div class="sd-visual">
@@ -193,7 +193,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
           <ul>
             <li><b>Sign Convention:</b> Right (+<i>x</i>), Left (−<i>x</i>), Up (+<i>y</i>), Down (−<i>y</i>).</li>
             <li><b>Sum Components:</b> <i>R<sub>x</sub> = ΣF<sub>x</sub></i>, <i>R<sub>y</sub> = ΣF<sub>y</sub></i>.</li>
-            <li><b>Resultant &amp; Quadrant:</b> <i>R = √(R<sub>x</sub>² + R<sub>y</sub>²)</i>, tan <i>φ</i> = <span class="frac"><span class="num">|R<sub>y</sub>|</span><span class="den">|R<sub>x</sub>|</span></span>.</li>
+            <li><b>Resultant &amp; Quadrant:</b> <i>R = <span class="sqrt"><span class="rad">√</span><span class="radicand">R<sub>x</sub>² + R<sub>y</sub>²</span></span></i>, tan <i>φ</i> = <span class="frac"><span class="num">|R<sub>y</sub>|</span><span class="den">|R<sub>x</sub>|</span></span>.</li>
             <li><b>Equilibrant:</b> Equal in magnitude to <i>R</i>, opposite in direction (180°).</li>
           </ul>
         </div>
@@ -230,7 +230,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
     <div class="mcq" data-ans="2">
       <p>1. Two equal forces P act at 120° to each other. Their resultant magnitude is:</p>
       <div class="opts"><button>2P</button><button>√2 P</button><button>P</button><button>0</button></div>
-      <p class="why">R = √(P² + P² + 2P² cos 120°) = √(2P² − P²) = P.</p>
+      <p class="why">R = <span class="sqrt"><span class="rad">√</span><span class="radicand">P² + P² + 2P² cos 120°</span></span> = <span class="sqrt"><span class="rad">√</span><span class="radicand">2P² − P²</span></span> = P.</p>
     </div>
   </div>
 </section>
@@ -248,7 +248,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Moment of a Force:</strong> M₀ = F × d⊥ (depends on reference point O). Positive CCW, negative CW."><b>Moment M<sub>0</sub> = F·d</b><span>Point-dependent turning effect</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Couple:</strong> Two equal, opposite, parallel non-collinear forces. Net force ΣF = 0; pure moment M = F·d is a <em>free vector</em> (same about ANY point)."><b>Pure Couple</b><span>ΣF = 0, free moment M = F·d</span></button>
       <button type="button" class="bd-node bd-c3" data-detail="<strong>Varignon's Theorem:</strong> M₀(R) = Σ M₀(Fᵢ) = x·Fᵧ − y·Fₓ. Lets us avoid messy perpendicular geometry!"><b>Varignon's Theorem</b><span>M<sub>0</sub>(R) = xF<sub>y</sub> − yF<sub>x</sub></span></button>
-      <button type="button" class="bd-node bd-c4" data-detail="<strong>Resultant Line of Action:</strong> For non-concurrent forces, R = √(ΣFₓ²+ΣFᵧ²) acts at perpendicular distance d = |ΣM₀| / R from O."><b>Non-Concurrent Line</b><span>d = <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span></span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Resultant Line of Action:</strong> For non-concurrent forces, R = <span class="sqrt"><span class="rad">√</span><span class="radicand">ΣFₓ²+ΣFᵧ²</span></span> acts at perpendicular distance d = |ΣM₀| / R from O."><b>Non-Concurrent Line</b><span>d = <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Moment of a Force:</strong> M<sub>0</sub> = F × d⊥ (depends on reference point O). Positive CCW, negative CW.</div>
   </div>
@@ -283,7 +283,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
           <h4>Slide 2: Varignon's Theorem &amp; Non-Concurrent Resultant</h4>
           <ul>
             <li><b>Varignon's Theorem:</b> <i>M<sub>0</sub>(R) = ΣM<sub>0</sub>(F<sub>i</sub>) = x·F<sub>y</sub> − y·F<sub>x</sub></i>.</li>
-            <li><b>Line of Action:</b> For non-concurrent coplanar forces, find <i>R = √(ΣF<sub>x</sub>² + ΣF<sub>y</sub>²)</i> and locate its perpendicular distance <i>d =</i> <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span>.</li>
+            <li><b>Line of Action:</b> For non-concurrent coplanar forces, find <i>R = <span class="sqrt"><span class="rad">√</span><span class="radicand">ΣF<sub>x</sub>² + ΣF<sub>y</sub>²</span></span></i> and locate its perpendicular distance <i>d =</i> <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span>.</li>
           </ul>
         </div>
         <div class="sd-visual">
@@ -334,11 +334,11 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   <div class="bd-wrap">
     <div class="bd-head"><div class="bd-title">🎨 Block Diagram: 3D Vector Force &amp; Moment Pipeline</div><span class="bd-sub">Click each step</span></div>
     <div class="bd-grid">
-      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Position Vector:</strong> AB = (x₂−x₁)i + (y₂−y₁)j + (z₂−z₁)k. Length |AB| = √(Δx²+Δy²+Δz²)."><b>Position Vector AB</b><span>Δx i + Δy j + Δz k</span></button>
+      <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Position Vector:</strong> AB = (x₂−x₁)i + (y₂−y₁)j + (z₂−z₁)k. Length |AB| = <span class="sqrt"><span class="rad">√</span><span class="radicand">Δx²+Δy²+Δz²</span></span>."><b>Position Vector AB</b><span>Δx i + Δy j + Δz k</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>2. Unit Vector &amp; Force:</strong> û = <span class="frac"><span class="num">AB</span><span class="den">|AB|</span></span> = cosθ<sub>x</sub> i + cosθ<sub>y</sub> j + cosθ<sub>z</sub> k. Then F = |F| · û."><b>Force Vector F</b><span>F = |F| · û</span></button>
       <button type="button" class="bd-node bd-c3" data-detail="<strong>3. 3D Moment:</strong> M₀ = r × F (3×3 determinant with i, j, k; r = OA or OB)."><b>3D Moment r × F</b><span>3×3 Determinant</span></button>
     </div>
-    <div class="bd-detail"><strong>1. Position Vector:</strong> AB = (x<sub>2</sub>−x<sub>1</sub>)i + (y<sub>2</sub>−y<sub>1</sub>)j + (z<sub>2</sub>−z<sub>1</sub>)k. Length |AB| = √(Δx²+Δy²+Δz²).</div>
+    <div class="bd-detail"><strong>1. Position Vector:</strong> AB = (x<sub>2</sub>−x<sub>1</sub>)i + (y<sub>2</sub>−y<sub>1</sub>)j + (z<sub>2</sub>−z<sub>1</sub>)k. Length |AB| = <span class="sqrt"><span class="rad">√</span><span class="radicand">Δx²+Δy²+Δz²</span></span>.</div>
   </div>
 
   
@@ -527,7 +527,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
           <h4>Slide 1: Types of Beams &amp; Support Reactions</h4>
           <ul>
             <li><b>Roller Support:</b> 1 reaction perpendicular to rolling surface (even if surface is inclined at 30°!).</li>
-            <li><b>Hinge / Pin Support:</b> 2 reactions (<i>R<sub>AH</sub>, R<sub>AV</sub></i>); resultant <i>R<sub>A</sub> = √(R<sub>AH</sub>² + R<sub>AV</sub>²)</i>.</li>
+            <li><b>Hinge / Pin Support:</b> 2 reactions (<i>R<sub>AH</sub>, R<sub>AV</sub></i>); resultant <i>R<sub>A</sub> = <span class="sqrt"><span class="rad">√</span><span class="radicand">R<sub>AH</sub>² + R<sub>AV</sub>²</span></span></i>.</li>
             <li><b>Fixed Support:</b> 3 reactions (<i>R<sub>AH</sub>, R<sub>AV</sub>, M<sub>A</sub></i>) — used in Cantilever beams.</li>
           </ul>
         </div>

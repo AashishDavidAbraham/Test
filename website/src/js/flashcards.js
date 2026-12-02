@@ -2,10 +2,10 @@
 window.FLASHCARDS_48 = [
   // Module 1 (12)
   { m: 1, tag: "Laws", q: "State the Principle of Transmissibility.", a: "A force acting on a rigid body may be moved anywhere along its line of action without changing external support reactions." },
-  { m: 1, tag: "Vectors", q: "Parallelogram Law resultant magnitude R?", a: "R = √(P² + Q² + 2PQ cosθ), at angle tanα = (Q sinθ)/(P + Q cosθ) from P." },
+  { m: 1, tag: "Vectors", q: "Parallelogram Law resultant magnitude R?", a: "R = <span class='sqrt'><span class='rad'>√</span><span class='radicand'>P² + Q² + 2PQ cosθ</span></span>, at angle tanα = (Q sinθ)/(P + Q cosθ) from P." },
   { m: 1, tag: "Moments", q: "State Varignon's Theorem.", a: "The moment of a resultant force about any point equals the algebraic sum of the moments of its individual forces about the same point: M<sub>0</sub>(R) = ΣM<sub>0</sub>(F<sub>i</sub>)." },
   { m: 1, tag: "Couples", q: "Why is a pure couple called a free vector?", a: "Because ΣF = 0, its moment M = F·d is identical about EVERY point in the plane." },
-  { m: 1, tag: "3D Forces", q: "How do you express a 3D force F along line AB?", a: "F = |F| · û, where û = <span class='frac'><span class='num'>AB</span><span class='den'>|AB|</span></span> = (Δx i + Δy j + Δz k) / √(Δx² + Δy² + Δz²)." },
+  { m: 1, tag: "3D Forces", q: "How do you express a 3D force F along line AB?", a: "F = |F| · û, where û = <span class='frac'><span class='num'>AB</span><span class='den'>|AB|</span></span> = (Δx i + Δy j + Δz k) / <span class='sqrt'><span class='rad'>√</span><span class='radicand'>Δx² + Δy² + Δz²</span></span>." },
   { m: 1, tag: "3D Moments", q: "Direction cosines (l, m, n) identity?", a: "l² + m² + n² = 1, where l = cosθ<sub>x</sub>, m = cosθ<sub>y</sub>, n = cosθ<sub>z</sub>." },
   { m: 1, tag: "Equilibrium", q: "Conditions for 2D coplanar equilibrium?", a: "ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, and ΣM<sub>z</sub> = 0 (3 independent scalar equations)." },
   { m: 1, tag: "Lami", q: "When is Lami's Theorem valid?", a: "When exactly 3 coplanar, concurrent, non-collinear forces are in equilibrium: <span class='frac'><span class='num'>F<sub>1</sub></span><span class='den'>sinα</span></span> = <span class='frac'><span class='num'>F<sub>2</sub></span><span class='den'>sinβ</span></span> = <span class='frac'><span class='num'>F<sub>3</sub></span><span class='den'>sinγ</span></span>." },
@@ -25,7 +25,7 @@ window.FLASHCARDS_48 = [
   { m: 2, tag: "MOI", q: "Rectangle I<sub>G</sub> and I<sub>base</sub>?", a: "I<sub>Gxx</sub> = <span class='frac'><span class='num'>bh³</span><span class='den'>12</span></span>; I<sub>base</sub> = <span class='frac'><span class='num'>bh³</span><span class='den'>3</span></span>." },
   { m: 2, tag: "MOI", q: "Triangle I<sub>G</sub> and I<sub>base</sub>?", a: "I<sub>Gxx</sub> = <span class='frac'><span class='num'>bh³</span><span class='den'>36</span></span>; I<sub>base</sub> = <span class='frac'><span class='num'>bh³</span><span class='den'>12</span></span>." },
   { m: 2, tag: "Theorems", q: "State Parallel Axis Theorem.", a: "I<sub>AB</sub> = I<sub>G</sub> + A·d², where d is the perpendicular distance between centroidal axis G and parallel axis AB." },
-  { m: 2, tag: "Theorems", q: "State Perpendicular Axis Theorem & Gyration.", a: "I<sub>zz</sub> = I<sub>xx</sub> + I<sub>yy</sub> (for planar lamina); Radius of gyration k = √(<span class='frac'><span class='num'>I</span><span class='den'>A</span></span>)." },
+  { m: 2, tag: "Theorems", q: "State Perpendicular Axis Theorem & Gyration.", a: "I<sub>zz</sub> = I<sub>xx</sub> + I<sub>yy</sub> (for planar lamina); Radius of gyration k = <span class='sqrt'><span class='rad'>√</span><span class='radicand'><span class='frac'><span class='num'>I</span><span class='den'>A</span></span></span></span>." },
   { m: 2, tag: "Mass MOI", q: "Mass MOI of Thin Ring, Solid Disc, Solid Sphere?", a: "Ring: mR² | Solid Disc: ½mR² | Solid Sphere: ⅖mR²." },
 
   // Module 3 (12)
@@ -40,11 +40,11 @@ window.FLASHCARDS_48 = [
   { m: 3, tag: "Pulleys", q: "Table mass m<sub>1</sub> (friction μ) + hanging mass m<sub>2</sub>?", a: "a = <span class='frac'><span class='num'>(m<sub>2</sub> − μm<sub>1</sub>)g</span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span>." },
   { m: 3, tag: "Pulleys", q: "Movable pulley string constraint ratio?", a: "If one end is fixed and the other moves by s<sub>A</sub>, the movable pulley moves s<sub>B</sub> = <span class='frac'><span class='num'>s<sub>A</sub></span><span class='den'>2</span></span> (and a<sub>B</sub> = <span class='frac'><span class='num'>a<sub>A</sub></span><span class='den'>2</span></span>)." },
   { m: 3, tag: "Calculus", q: "When is v = u + at INVALID?", a: "Whenever acceleration a(t) varies with time or position — you must integrate a dt or v dv = a ds!" },
-  { m: 3, tag: "Echo/Well", q: "Total time to hear splash when dropping stone down well depth h?", a: "t<sub>total</sub> = √(<span class='frac'><span class='num'>2h</span><span class='den'>g</span></span>) + <span class='frac'><span class='num'>h</span><span class='den'>v<sub>sound</sub></span></span>." },
+  { m: 3, tag: "Echo/Well", q: "Total time to hear splash when dropping stone down well depth h?", a: "t<sub>total</sub> = <span class='sqrt'><span class='rad'>√</span><span class='radicand'><span class='frac'><span class='num'>2h</span><span class='den'>g</span></span></span></span> + <span class='frac'><span class='num'>h</span><span class='den'>v<sub>sound</sub></span></span>." },
 
   // Module 4 (12)
   { m: 4, tag: "Curvilinear", q: "Tangential vs Normal acceleration?", a: "a<sub>t</sub> = <span class='frac'><span class='num'>dv</span><span class='den'>dt</span></span> (along tangent, changes speed); a<sub>n</sub> = <span class='frac'><span class='num'>v²</span><span class='den'>ρ</span></span> (toward center, changes direction)." },
-  { m: 4, tag: "Curvilinear", q: "Maximum safe speed on a flat curve of radius ρ?", a: "v<sub>max</sub> = √(μ<sub>s</sub> g ρ)." },
+  { m: 4, tag: "Curvilinear", q: "Maximum safe speed on a flat curve of radius ρ?", a: "v<sub>max</sub> = <span class='sqrt'><span class='rad'>√</span><span class='radicand'>μ<sub>s</sub> g ρ</span></span>." },
   { m: 4, tag: "Projectile", q: "Time of flight T & Max height H on level ground?", a: "T = <span class='frac'><span class='num'>2u sinα</span><span class='den'>g</span></span>;  H = <span class='frac'><span class='num'>u² sin²α</span><span class='den'>2g</span></span>." },
   { m: 4, tag: "Projectile", q: "Horizontal Range R & angle for max range?", a: "R = <span class='frac'><span class='num'>u² sin(2α)</span><span class='den'>g</span></span>; maximum at α = 45° (R<sub>max</sub> = <span class='frac'><span class='num'>u²</span><span class='den'>g</span></span>)." },
   { m: 4, tag: "Projectile", q: "Equation of projectile trajectory y(x)?", a: "y = x tanα − <span class='frac'><span class='num'>g x²</span><span class='den'>2u² cos²α</span></span>." },

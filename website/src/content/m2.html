@@ -277,7 +277,7 @@
   <header>
     <div class="eyebrow">Module 2 · Subtopic 2.4</div>
     <h1>Area Moment of Inertia, Parallel &amp; Perpendicular Axis Theorems</h1>
-    <p class="lede">Quantify bending stiffness (I<sub>xx</sub>, I<sub>yy</sub>), shift axes using I = I<sub>G</sub> + A d², find polar MOI J = I<sub>xx</sub> + I<sub>yy</sub>, and compute radius of gyration k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>).</p>
+    <p class="lede">Quantify bending stiffness (I<sub>xx</sub>, I<sub>yy</sub>), shift axes using I = I<sub>G</sub> + A d², find polar MOI J = I<sub>xx</sub> + I<sub>yy</sub>, and compute radius of gyration k = <span class="sqrt"><span class="rad">√</span><span class="radicand"><span class="frac"><span class="num">I</span><span class="den">A</span></span></span></span>.</p>
   </header>
 
   <div class="bd-wrap">
@@ -286,7 +286,7 @@
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Rectangle:</strong> I_Gxx = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>. Triangle: I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>."><b>Rect &amp; Triangle</b><span><span class="frac"><span class="num">bh³</span><span class="den">12</span></span> &amp; <span class="frac"><span class="num">bh³</span><span class="den">36</span></span></span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Circle &amp; Semicircle:</strong> Circle I_G = <span class="frac"><span class="num">πd⁴</span><span class="den">64</span></span>, J = <span class="frac"><span class="num">πd⁴</span><span class="den">32</span></span>. Semicircle I<sub>base</sub> = <span class="frac"><span class="num">πR⁴</span><span class="den">8</span></span>, I<sub>G</sub> = 0.11 R⁴."><b>Circle &amp; Semi</b><span><span class="frac"><span class="num">πd⁴</span><span class="den">64</span></span>, 0.11R⁴</span></button>
       <button type="button" class="bd-node bd-c3" data-detail="<strong>Parallel Axis Theorem:</strong> I_AB = I_G + A·d², where d is distance between centroidal axis G and parallel axis AB."><b>Parallel Axis</b><span>I = I<sub>G</sub> + A d²</span></button>
-      <button type="button" class="bd-node bd-c4" data-detail="<strong>Perpendicular Axis &amp; Gyration:</strong> I_zz = I_xx + I_yy (lamina in xy plane). Radius of gyration k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>)."><b>Polar &amp; Gyration</b><span>J = I<sub>x</sub>+I<sub>y</sub>, k = √(<span class="frac"><span class="num">I</span><span class="den">A</span></span>)</span></button>
+      <button type="button" class="bd-node bd-c4" data-detail="<strong>Perpendicular Axis &amp; Gyration:</strong> I_zz = I_xx + I_yy (lamina in xy plane). Radius of gyration k = <span class="sqrt"><span class="rad">√</span><span class="radicand"><span class="frac"><span class="num">I</span><span class="den">A</span></span></span></span>."><b>Polar &amp; Gyration</b><span>J = I<sub>x</sub>+I<sub>y</sub>, k = <span class="sqrt"><span class="rad">√</span><span class="radicand"><span class="frac"><span class="num">I</span><span class="den">A</span></span></span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Rectangle:</strong> I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>. Triangle: I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>.</div>
   </div>
@@ -322,7 +322,7 @@
           <ul>
             <li><b>Parallel Axis Theorem:</b> <i>I<sub>AB</sub> = I<sub>G</sub> + A·h²</i> (always add <i>Ah²</i> when shifting AWAY from centroid <i>G</i>!).</li>
             <li><b>Perpendicular Axis Theorem (Polar MOI):</b> <i>J<sub>z</sub> = I<sub>xx</sub> + I<sub>yy</sub></i> (for lamina in xy-plane).</li>
-            <li><b>Radius of Gyration:</b> <i>k = √(</i><span class="frac"><span class="num">I</span><span class="den">A</span></span><i>)</i>, where <i>I = Ak²</i>.</li>
+            <li><b>Radius of Gyration:</b> <i>k = <span class="sqrt"><span class="rad">√</span><span class="radicand"></i><span class="frac"><span class="num">I</span><span class="den">A</span></span><i></span></span></i>, where <i>I = Ak²</i>.</li>
           </ul>
         </div>
         <div class="sd-visual">
@@ -388,7 +388,7 @@
           <h4>Slide 1: Mass MOI Definition &amp; Radius of Gyration</h4>
           <ul>
             <li><b>Definition:</b> <i>I<sub>AA</sub> = ∫ r² dm</i> (units: kg·m²). Measures resistance to angular acceleration.</li>
-            <li><b>Radius of Gyration:</b> <i>I = m k²</i> ⇒ <i>k = √(</i><span class="frac"><span class="num">I</span><span class="den">m</span></span><i>)</i>.</li>
+            <li><b>Radius of Gyration:</b> <i>I = m k²</i> ⇒ <i>k = <span class="sqrt"><span class="rad">√</span><span class="radicand"></i><span class="frac"><span class="num">I</span><span class="den">m</span></span><i></span></span></i>.</li>
             <li><b>Parallel Axis Theorem:</b> <i>I<sub>AB</sub> = I<sub>G</sub> + m h²</i>.</li>
           </ul>
         </div>

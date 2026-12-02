@@ -1,0 +1,30 @@
+<!-- INTERACTIVE COLORFUL MIND MAP -->
+<section class="topic" id="mindmap" data-mod="0" data-title="Interactive Mind Map">
+  <header>
+    <div class="eyebrow">Visual Roadmap · All 4 Modules</div>
+    <h1>GCEST103 Interactive Mind Map</h1>
+    <p class="lede">Switch between Modules 1–4, zoom in/out, and click any colorful branch node to inspect key formulas, exam points, and jump directly to the lesson.</p>
+  </header>
+
+  <div class="mm-toolbar">
+    <div class="cs-pills" id="mm-mod-pills">
+      <button type="button" class="cs-pill on" data-mm="1">Module 1 · Statics</button>
+      <button type="button" class="cs-pill" data-mm="2">Module 2 · Friction &amp; MOI</button>
+      <button type="button" class="cs-pill" data-mm="3">Module 3 · Dynamics</button>
+      <button type="button" class="cs-pill" data-mm="4">Module 4 · Rotation</button>
+    </div>
+    <div class="mm-zoom">
+      <button type="button" class="btn" id="mm-zout">−</button>
+      <span class="cnt" id="mm-zval" style="min-width:48px;text-align:center;font-family:var(--font-mono);font-size:13px;">100%</span>
+      <button type="button" class="btn" id="mm-zin">+</button>
+      <button type="button" class="btn" id="mm-zrst">Reset View</button>
+    </div>
+  </div>
+
+  <div class="mm-layout">
+    <div class="mm-canvas-box">
+      <div class="mm-stage" id="mm-stage"></div>
+    </div>
+    <aside class="mm-inspector" id="mm-inspector"></aside>
+  </div>
+</section>
