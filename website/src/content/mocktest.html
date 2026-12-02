@@ -7,9 +7,12 @@
   </header>
 
   <div class="mt-header-card">
-    <div class="mt-tabs">
-      <button type="button" class="mt-tab on" data-tab="paper">📄 KTU Model Paper (60 Marks)</button>
-      <button type="button" class="mt-tab" data-tab="quiz">⏱️ 20-Min Timed MCQ Quiz</button>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+      <div>
+        <strong style="font-size:17px;">KTU 2024 Model Paper (60 Marks)</strong>
+        <div style="font-size:14px;color:var(--muted);">Expand each question below to reveal its marking scheme &amp; step-by-step solution.</div>
+      </div>
+      <a class="btn pri" href="#quiz-portal">⏱️ Open 1-by-1 MCQ Quiz Portal →</a>
     </div>
   </div>
 
@@ -30,12 +33,30 @@
     <details class="reveal"><summary>11. (Mod 3 · 9M) Two blocks 50 kg (on horizontal table, μ = 0.2) and 30 kg (hanging) are connected over a smooth pulley. Find a and T.</summary><div><p>Driving weight = 30×9.81 = 294.3 N. Friction = 0.2×50×9.81 = 98.1 N. a = <span class="frac"><span class="num">294.3 − 98.1</span><span class="den">80</span></span> = <b>2.45 m/s²</b>. T = 30(9.81 − 2.45) = <b>220.8 N</b>.</p></div></details>
     <details class="reveal"><summary>12. (Mod 4 · 9M) An 800 kg drum (R = 1.2 m) lifts a 3000 kg load under 60 kN·m torque. Find α, load acceleration a, and cable tension T.</summary><div><p>I<sub>d</sub> = ½(800)(1.2²) = 576 kg·m². 60000 − 3000(9.81)(1.2) = (576 + 3000×1.44)α ⇒ 24684 = 4896α ⇒ <b>α = 5.04 rad/s²</b>, a = <b>6.05 m/s²</b>, T = 3000(9.81+6.05) = <b>47.58 kN</b>.</p></div></details>
   </div>
+</section>
 
-  <div class="mt-pane" data-pane="quiz" style="display:none;">
-    <div class="mt-quiz-bar">
-      <div class="mt-timer">⏱️ Time Left: <strong id="mt-timer-val">20:00</strong></div>
-      <div class="mt-score-disp">Score: <strong id="mt-score-val">0</strong> / 12</div>
+<!-- DEDICATED SINGLE-QUESTION-PER-PAGE MCQ QUIZ PORTAL -->
+<section class="topic" id="quiz-portal" data-mod="0" data-title="MCQ Quiz Portal">
+  <header>
+    <div class="eyebrow">Interactive Assessment Portal · 1 Question Per Page</div>
+    <h1>GCEST103 Timed MCQ Portal</h1>
+    <p class="lede">Answer one question at a time. Selecting an option highlights <b style="color:var(--green)">Green</b> for correct or <b style="color:var(--red)">Red</b> for wrong with instant explanation.</p>
+  </header>
+  <div class="qp-shell" id="qp-shell">
+    <div class="qp-top">
+      <div><span class="eyebrow" id="qp-counter">Question 1 of 12</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <div class="mt-timer">⏱️ <strong id="mt-timer-val">20:00</strong></div>
+        <div class="mt-score-disp">Score: <strong id="mt-score-val">0</strong> / <span id="qp-total">12</span></div>
+        <a class="btn" href="#mock-test">← Model Paper</a>
+      </div>
     </div>
-    <div id="mt-quiz-list"></div>
+    <div class="qp-pills" id="qp-pills"></div>
+    <div id="qp-stage"></div>
+    <div class="qp-foot">
+      <button type="button" class="btn" id="qp-prev">◀ Previous</button>
+      <button type="button" class="btn" id="qp-reset">↻ Restart Quiz</button>
+      <button type="button" class="btn pri" id="qp-next">Next Question ▶</button>
+    </div>
   </div>
 </section>

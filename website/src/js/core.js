@@ -602,37 +602,75 @@ function wireCheatSheet() {
 }
 
 function wireMockTest() {
-  const tabs = $$(".mt-tab"), panes = $$(".mt-pane");
-  tabs.forEach(t => t.onclick = () => {
-    tabs.forEach(x => x.classList.remove("on")); t.classList.add("on");
-    panes.forEach(p => p.style.display = p.dataset.pane === t.dataset.tab ? "" : "none");
-  });
-  const quizHost = $("#mt-quiz-list");
-  if (quizHost && window.MT_QUIZ) {
-    let score = 0; const answered = {};
-    quizHost.innerHTML = window.MT_QUIZ.map((q, qi) => `
-      <div class="mcq" data-qi="${qi}" data-ans="${q.a}">
-        <p>Q${qi + 1}. ${q.q}</p>
-        <div class="opts">${q.o.map((o, oi) => `<button type="button" data-oi="${oi}">${o}</button>`).join("")}</div>
-        <p class="why"><b>Explanation:</b> ${q.why}</p>
-      </div>`).join("");
-    quizHost.addEventListener("click", e => {
-      const b = e.target.closest(".opts button"); if (!b) return;
-      const card = b.closest(".mcq"); const qi = +card.dataset.qi;
-      if (answered[qi] !== undefined) return;
-      answered[qi] = +b.dataset.oi;
-      if (+b.dataset.oi === +card.dataset.ans) {
-        score++; const sv = $("#mt-score-val"); if (sv) sv.textContent = score;
-      }
-    });
-    let sec = 1200;
-    const tv = $("#mt-timer-val");
-    setInterval(() => {
-      if (!tv || !$("#mock-test")?.classList.contains("show")) return;
-      if (sec > 0) sec--;
-      tv.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-    }, 1000);
+  const stage = $("#qp-stage"), pills = $("#qp-pills");
+  if (!stage || !window.MT_QUIZ) return;
+  const qs = window.MT_QUIZ;
+  let cur = 0, score = 0, sec = 1200;
+  const picked = {};
+  $("#qp-total").textContent = qs.length;
+
+  function renderPills() {
+    pills.innerHTML = qs.map((_, i) => {
+      let cls = "qp-pill";
+      if (i === cur) cls += " cur";
+      if (picked[i] !== undefined) cls += (picked[i] === qs[i].a ? " ok" : " bad");
+      return `<button type="button" class="${cls}" data-qi="${i}">${i + 1}</button>`;
+    }).join("");
+    $$(".qp-pill", pills).forEach(b => b.onclick = () => { cur = +b.dataset.qi; renderQ(); });
   }
+
+  function renderQ() {
+    const q = qs[cur];
+    const ans = picked[cur];
+    const done = ans !== undefined;
+    $("#qp-counter").textContent = `Question ${cur + 1} of ${qs.length}`;
+    $("#mt-score-val").textContent = score;
+    $("#qp-prev").disabled = cur === 0;
+    $("#qp-next").textContent = cur === qs.length - 1 ? "Finish Quiz ✓" : "Next Question ▶";
+
+    stage.innerHTML = `
+      <div class="qp-q-text">Q${cur + 1}. ${q.q}</div>
+      <div class="qp-opts">
+        ${q.o.map((opt, oi) => {
+          let cls = "qp-opt";
+          if (done) {
+            if (oi === q.a) cls += " right";
+            else if (oi === ans) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" data-oi="${oi}" ${done ? "disabled" : ""}>${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+        }).join("")}
+      </div>
+      ${done ? `<div class="qp-why"><b>${ans === q.a ? "✓ Correct!" : "✗ Incorrect."}</b> ${q.why}</div>` : ""}`;
+
+    $$(".qp-opt", stage).forEach(b => b.onclick = () => {
+      if (picked[cur] !== undefined) return;
+      const oi = +b.dataset.oi;
+      picked[cur] = oi;
+      if (oi === q.a) score++;
+      renderQ();
+    });
+    renderPills();
+  }
+
+  $("#qp-prev").onclick = () => { if (cur > 0) { cur--; renderQ(); } };
+  $("#qp-next").onclick = () => {
+    if (cur < qs.length - 1) { cur++; renderQ(); }
+    else {
+      const pct = Math.round((score / qs.length) * 100);
+      stage.innerHTML = `<div class="idea"><b>Quiz Complete!</b><p style="font-size:20px;margin:8px 0;">Final Score: <b>${score} / ${qs.length} (${pct}%)</b></p><p>Click any question number above to review explanations or hit Restart Quiz.</p></div>`;
+    }
+  };
+  $("#qp-reset").onclick = () => {
+    Object.keys(picked).forEach(k => delete picked[k]);
+    cur = 0; score = 0; sec = 1200; renderQ();
+  };
+  const tv = $("#mt-timer-val");
+  setInterval(() => {
+    if (!tv || !$("#quiz-portal")?.classList.contains("show")) return;
+    if (sec > 0) sec--;
+    tv.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+  }, 1000);
+  renderQ();
 }
 
 function wireFlashcards() {

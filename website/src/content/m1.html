@@ -160,6 +160,60 @@
 Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF<sub>y</sub> = Σ F<sub>i</sub> sin θ<sub>i</sub>,   R = √((ΣF<sub>x</sub>)² + (ΣF<sub>y</sub>)²)</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: 2D Force Systems, Resolution &amp; Resultant</div><span class="sd-badge">PPTX Deck · Subtopic 1.2</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Parallelogram Law &amp; Triangle Law</h4>
+          <ul>
+            <li><b>Parallelogram Law:</b> If two concurrent forces <i>P</i> and <i>Q</i> act at angle <i>θ</i>, the diagonal of their parallelogram gives resultant <i>R</i> = √(<i>P</i>² + <i>Q</i>² + 2<i>PQ</i> cos<i>θ</i>).</li>
+            <li><b>Direction:</b> tan <i>α</i> = <span class="frac"><span class="num">Q sin θ</span><span class="den">P + Q cos θ</span></span> measured from force <i>P</i>.</li>
+            <li><b>Special Cases:</b> <i>θ = 0°</i> ⇒ <i>R<sub>max</sub> = P + Q</i>; <i>θ = 180°</i> ⇒ <i>R<sub>min</sub> = |P − Q|</i>; <i>θ = 90°</i> ⇒ <i>R = √(P²+Q²)</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="40" y1="135" x2="180" y2="135" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="40" y1="135" x2="105" y2="45" stroke="#818CF8" stroke-width="3"/>
+            <line x1="180" y1="135" x2="245" y2="45" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <line x1="105" y1="45" x2="245" y2="45" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <line x1="40" y1="135" x2="245" y2="45" stroke="#22C55E" stroke-width="3.2"/>
+            <text x="115" y="152" font-size="11" fill="#38BDF8">P</text>
+            <text x="62" y="84" font-size="11" fill="#818CF8">Q</text>
+            <text x="155" y="82" font-size="11" fill="#22C55E" font-weight="700">R (Resultant)</text>
+          </svg>
+          <small>Fig 1.4 — Parallelogram Law of Forces</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Rectangular Resolution (Method of Projection)</h4>
+          <ul>
+            <li><b>Sign Convention:</b> Right (+<i>x</i>), Left (−<i>x</i>), Up (+<i>y</i>), Down (−<i>y</i>).</li>
+            <li><b>Sum Components:</b> <i>R<sub>x</sub> = ΣF<sub>x</sub></i>, <i>R<sub>y</sub> = ΣF<sub>y</sub></i>.</li>
+            <li><b>Resultant &amp; Quadrant:</b> <i>R = √(R<sub>x</sub>² + R<sub>y</sub>²)</i>, tan <i>φ</i> = <span class="frac"><span class="num">|R<sub>y</sub>|</span><span class="den">|R<sub>x</sub>|</span></span>.</li>
+            <li><b>Equilibrant:</b> Equal in magnitude to <i>R</i>, opposite in direction (180°).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="30" y1="135" x2="250" y2="135" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="60" y1="150" x2="60" y2="20" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="60" y1="135" x2="210" y2="45" stroke="#FBBF24" stroke-width="3"/>
+            <line x1="60" y1="135" x2="210" y2="135" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="210" y1="135" x2="210" y2="45" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="135" y="152" font-size="11" fill="#38BDF8">F_x = F cosθ</text>
+            <text x="215" y="95" font-size="11" fill="#22C55E">F_y = F sinθ</text>
+          </svg>
+          <small>Fig 1.5 — Orthogonal Component Resolution</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-1-2">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Parallelogram Law &amp; Resultant Vector Studio</h3></div>
     <p class="bench-note">Type magnitudes F<sub>1</sub>, F<sub>2</sub> and their angles θ<sub>1</sub>, θ<sub>2</sub> to animate the parallelogram construction and step through ΣFx, ΣFy, R, and α.</p>
@@ -197,6 +251,56 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Resultant Line of Action:</strong> For non-concurrent forces, R = √(ΣFₓ²+ΣFᵧ²) acts at perpendicular distance d = |ΣM₀| / R from O."><b>Non-Concurrent Line</b><span>d = <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Moment of a Force:</strong> M<sub>0</sub> = F × d⊥ (depends on reference point O). Positive CCW, negative CW.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Moments, Couples &amp; Varignon's Theorem</div><span class="sd-badge">PPTX Deck · Subtopic 1.3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Moment of a Force &amp; Properties of a Couple</h4>
+          <ul>
+            <li><b>Moment:</b> <i>M<sub>0</sub> = F × d<sub>⊥</sub></i> (N·m). Zero when the line of action passes through pivot <i>O</i>.</li>
+            <li><b>Couple:</b> Two equal, parallel, opposite forces separated by arm <i>d</i>.</li>
+            <li><b>Free Vector:</b> Net force <i>ΣF = 0</i>; moment <i>M = F·d</i> is identical about <b>any</b> point in the plane!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="60" y1="55" x2="200" y2="55" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="200" y1="115" x2="60" y2="115" stroke="#F43F5E" stroke-width="3"/>
+            <line x1="225" y1="55" x2="225" y2="115" stroke="#FBBF24" stroke-dasharray="4 3"/>
+            <text x="130" y="45" text-anchor="middle" font-size="11" fill="#38BDF8">F →</text>
+            <text x="130" y="132" text-anchor="middle" font-size="11" fill="#F43F5E">← F</text>
+            <text x="235" y="88" font-size="11" fill="#FBBF24">d</text>
+          </svg>
+          <small>Fig 1.6 — Pure Couple (M = F · d)</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Varignon's Theorem &amp; Non-Concurrent Resultant</h4>
+          <ul>
+            <li><b>Varignon's Theorem:</b> <i>M<sub>0</sub>(R) = ΣM<sub>0</sub>(F<sub>i</sub>) = x·F<sub>y</sub> − y·F<sub>x</sub></i>.</li>
+            <li><b>Line of Action:</b> For non-concurrent coplanar forces, find <i>R = √(ΣF<sub>x</sub>² + ΣF<sub>y</sub>²)</i> and locate its perpendicular distance <i>d =</i> <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="55" cy="130" r="5" fill="#FBBF24"/>
+            <line x1="55" y1="130" x2="175" y2="70" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="175" y1="70" x2="235" y2="30" stroke="#22C55E" stroke-width="3"/>
+            <line x1="175" y1="70" x2="235" y2="70" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="175" y1="70" x2="175" y2="30" stroke="#818CF8" stroke-width="2"/>
+            <text x="42" y="148" font-size="11" fill="#FBBF24">O</text>
+            <text x="238" y="34" font-size="11" fill="#22C55E">R</text>
+          </svg>
+          <small>Fig 1.7 — Varignon's Moment Decomposition</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-1-3">
@@ -237,6 +341,57 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
     <div class="bd-detail"><strong>1. Position Vector:</strong> AB = (x<sub>2</sub>−x<sub>1</sub>)i + (y<sub>2</sub>−y<sub>1</sub>)j + (z<sub>2</sub>−z<sub>1</sub>)k. Length |AB| = √(Δx²+Δy²+Δz²).</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: 3D Force Vectors &amp; Space Trusses</div><span class="sd-badge">PPTX Deck · Subtopic 1.4</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Cartesian 3D Vectors &amp; Direction Cosines</h4>
+          <ul>
+            <li><b>Position Vector:</b> <i>AB = (x<sub>2</sub>−x<sub>1</sub>)<b>i</b> + (y<sub>2</sub>−y<sub>1</sub>)<b>j</b> + (z<sub>2</sub>−z<sub>1</sub>)<b>k</b></i>.</li>
+            <li><b>Unit Vector:</b> <i>û</i> = <span class="frac"><span class="num">AB</span><span class="den">|AB|</span></span> = cos<i>θ<sub>x</sub><b>i</b></i> + cos<i>θ<sub>y</sub><b>j</b></i> + cos<i>θ<sub>z</sub><b>k</b></i>, with <i>l² + m² + n² = 1</i>.</li>
+            <li><b>Force Vector:</b> <i><b>F</b> = |F| · û = F<sub>x</sub><b>i</b> + F<sub>y</sub><b>j</b> + F<sub>z</sub><b>k</b></i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="65" y1="125" x2="230" y2="125" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="65" y2="20" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="20" y2="160" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="195" y2="45" stroke="#38BDF8" stroke-width="3"/>
+            <text x="200" y="42" font-size="11" fill="#38BDF8">F = |F| û</text>
+            <text x="234" y="128" font-size="10" fill="#94A3B8">X</text>
+            <text x="68" y="24" font-size="10" fill="#94A3B8">Y</text>
+            <text x="14" y="164" font-size="10" fill="#94A3B8">Z</text>
+          </svg>
+          <small>Fig 1.8 — 3D Force Vector in Space</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: 3D Moments (r × F) &amp; Space Equilibrium</h4>
+          <ul>
+            <li><b>3D Moment:</b> <i><b>M</b><sub>0</sub> = <b>r</b> × <b>F</b></i> (3×3 determinant with <b>i, j, k</b>).</li>
+            <li><b>Cyclic Cross Products:</b> <i><b>i</b>×<b>j</b>=<b>k</b></i>, <i><b>j</b>×<b>k</b>=<b>i</b></i>, <i><b>k</b>×<b>i</b>=<b>j</b></i> (reverse gives minus).</li>
+            <li><b>3D Concurrent Equilibrium:</b> <i>ΣF<sub>x</sub> = 0</i>, <i>ΣF<sub>y</sub> = 0</i>, <i>ΣF<sub>z</sub> = 0</i> (solves 3 space truss/cable unknowns).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="45" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="140" y="34" text-anchor="middle" font-size="12" fill="#FBBF24" font-weight="700">i</text>
+            <text x="192" y="112" text-anchor="middle" font-size="12" fill="#22C55E" font-weight="700">j</text>
+            <text x="88" y="112" text-anchor="middle" font-size="12" fill="#818CF8" font-weight="700">k</text>
+            <text x="140" y="88" text-anchor="middle" font-size="11" fill="#CBD5E1">CCW = +</text>
+          </svg>
+          <small>Fig 1.9 — Right-Hand Cyclic Cross Product</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-1-4">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>3D Force Vector &amp; Moment (r × F) Calculator</h3></div>
     <p class="bench-note">Enter magnitude F and vector components (Δx, Δy, Δz) to compute unit vector û, direction cosines, and moment about origin O.</p>
@@ -273,6 +428,55 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c3" data-detail="<strong>Stacked Cylinders / Spheres:</strong> Isolate upper sphere first (2 unknowns: wall normal &amp; contact normal), then solve lower sphere or whole system."><b>3. Contact Spheres</b><span>Solve top sphere first</span></button>
     </div>
     <div class="bd-detail"><strong>Free Body Diagram (FBD):</strong> Sketch the isolated body, remove supports, and draw all active loads + unknown reactions (normal, tension, hinge R<sub>x</sub>/R<sub>y</sub>).</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: FBD, Lami's Theorem &amp; Contact Spheres</div><span class="sd-badge">PPTX Deck · Subtopic 1.5</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Free Body Diagram (FBD) &amp; Lami's Theorem</h4>
+          <ul>
+            <li><b>FBD Rule:</b> Isolate the body from all supports and draw weight <i>W</i> (down), cable tensions <i>T</i> (away along cable), and smooth normal reactions <i>R</i> (⊥ to contact).</li>
+            <li><b>Lami's Theorem:</b> For 3 concurrent coplanar forces in equilibrium: <span class="frac"><span class="num">P</span><span class="den">sin α</span></span> = <span class="frac"><span class="num">Q</span><span class="den">sin β</span></span> = <span class="frac"><span class="num">S</span><span class="den">sin γ</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="5" fill="#FBBF24"/>
+            <line x1="140" y1="85" x2="140" y2="155" stroke="#FBBF24" stroke-width="2.5"/>
+            <line x1="140" y1="85" x2="65" y2="40" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="140" y1="85" x2="215" y2="40" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="148" y="148" font-size="11" fill="#FBBF24">W</text>
+            <text x="58" y="34" font-size="11" fill="#38BDF8">T₁</text>
+            <text x="218" y="34" font-size="11" fill="#22C55E">T₂</text>
+          </svg>
+          <small>Fig 1.10 — 3-Force Concurrent Equilibrium</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Stacked Rollers / Spheres in Channels &amp; Troughs</h4>
+          <ul>
+            <li><b>Top Sphere First:</b> Isolate the upper cylinder/sphere — it has only 2 unknowns (wall normal <i>R<sub>w</sub></i> and inter-sphere contact normal <i>R<sub>c</sub></i>).</li>
+            <li><b>Centerline Angle:</b> Connect centers <i>O<sub>1</sub>O<sub>2</sub></i> (length <i>r<sub>1</sub>+r<sub>2</sub></i>) to find contact angle <i>cosθ =</i> <span class="frac"><span class="num">Width − r<sub>1</sub> − r<sub>2</sub></span><span class="den">r<sub>1</sub> + r<sub>2</sub></span></span>.</li>
+            <li><b>Whole-System Check:</b> Vertical floor reaction always equals <i>W<sub>1</sub> + W<sub>2</sub></i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polyline points="55,15 55,150 225,150 225,15" fill="none" stroke="#64748B" stroke-width="3"/>
+            <circle cx="165" cy="108" r="40" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="95" cy="65" r="32" fill="rgba(129,140,248,0.22)" stroke="#818CF8" stroke-width="2"/>
+            <line x1="95" y1="65" x2="165" y2="108" stroke="#FBBF24" stroke-dasharray="4 3" stroke-width="2"/>
+            <text x="128" y="78" font-size="10" fill="#FBBF24">R_c</text>
+          </svg>
+          <small>Fig 1.11 — Stacked Spheres in Vertical Channel</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-1-5">
@@ -312,6 +516,54 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>UDL Replacement:</strong> Replace UDL of intensity w (kN/m) over length L with single point load W = w·L at centroid <span class="frac"><span class="num">L</span><span class="den">2</span></span>."><b>UDL Equivalent</b><span>W = w·L at mid-span <span class="frac"><span class="num">L</span><span class="den">2</span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Roller Support (1 Unknown):</strong> Reaction R<sub>B</sub> acts perpendicular to the rolling surface. Allows rotation &amp; horizontal translation.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Beams, Supports &amp; UDL Reactions</div><span class="sd-badge">PPTX Deck · Subtopic 1.6</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Types of Beams &amp; Support Reactions</h4>
+          <ul>
+            <li><b>Roller Support:</b> 1 reaction perpendicular to rolling surface (even if surface is inclined at 30°!).</li>
+            <li><b>Hinge / Pin Support:</b> 2 reactions (<i>R<sub>AH</sub>, R<sub>AV</sub></i>); resultant <i>R<sub>A</sub> = √(R<sub>AH</sub>² + R<sub>AV</sub>²)</i>.</li>
+            <li><b>Fixed Support:</b> 3 reactions (<i>R<sub>AH</sub>, R<sub>AV</sub>, M<sub>A</sub></i>) — used in Cantilever beams.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="40" y="65" width="200" height="14" fill="#38BDF8" rx="3"/>
+            <polygon points="40,79 28,105 52,105" fill="#FBBF24"/>
+            <polygon points="240,79 228,99 252,99" fill="#22C55E"/>
+            <circle cx="240" cy="105" r="5" fill="#22C55E"/>
+            <text x="40" y="125" text-anchor="middle" font-size="10" fill="#FBBF24">Hinge (2)</text>
+            <text x="240" y="125" text-anchor="middle" font-size="10" fill="#22C55E">Roller (1)</text>
+          </svg>
+          <small>Fig 1.12 — Hinge &amp; Roller Support Reactions</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Point Loads, Inclined Loads &amp; UDL Conversion</h4>
+          <ul>
+            <li><b>UDL (w kN/m over span L):</b> Convert to equivalent point load <i>W = w · L</i> acting at the midpoint <i>L/2</i> of that UDL segment.</li>
+            <li><b>UVL (Triangular load):</b> <i>W = ½ w · L</i> acting at <i>2L/3</i> from zero end.</li>
+            <li><b>Solution Steps:</b> (1) Draw FBD, (2) Resolve inclined loads, (3) Take <i>ΣM<sub>A</sub> = 0</i> to get <i>R<sub>B</sub></i>, (4) Use <i>ΣF<sub>V</sub> = 0</i> &amp; <i>ΣF<sub>H</sub> = 0</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="35" y="95" width="210" height="10" fill="#64748B"/>
+            <rect x="35" y="55" width="210" height="40" fill="rgba(56,189,248,0.22)" stroke="#38BDF8"/>
+            <line x1="140" y1="30" x2="140" y2="95" stroke="#FBBF24" stroke-width="3"/>
+            <text x="140" y="24" text-anchor="middle" font-size="11" fill="#FBBF24">W = w · L at L/2</text>
+          </svg>
+          <small>Fig 1.13 — UDL Equivalent Concentrated Load</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-1-6">

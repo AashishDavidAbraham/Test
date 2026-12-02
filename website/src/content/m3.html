@@ -18,6 +18,55 @@
     <div class="bd-detail"><strong>Displacement s(t):</strong> Integrate velocity v(t) dt. Area under the v–t curve gives Δs.</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Rectilinear Kinematics &amp; Variable Acceleration</div><span class="sd-badge">PPTX Deck · Subtopic 3.1</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Uniform vs Variable Acceleration</h4>
+          <ul>
+            <li><b>Uniform Acceleration (SUVAT):</b> <i>v = u + at</i>, <i>s = ut + ½at²</i>, <i>v² = u² + 2as</i>, <i>s<sub>n</sub> = u + a(n − ½)</i>.</li>
+            <li><b>Variable Acceleration:</b> Use calculus: <i>v =</i> <span class="frac"><span class="num">ds</span><span class="den">dt</span></span>, <i>a =</i> <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = <span class="frac"><span class="num">d²s</span><span class="den">dt²</span></span> = <i>v</i> <span class="frac"><span class="num">dv</span><span class="den">ds</span></span>.</li>
+            <li><b>Extrema:</b> Max displacement occurs when <i>v = 0</i>; max velocity occurs when <i>a = 0</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="30" y1="140" x2="250" y2="140" stroke="#64748B" stroke-width="2"/>
+            <line x1="30" y1="140" x2="30" y2="20" stroke="#64748B" stroke-width="2"/>
+            <polygon points="30,140 30,95 220,40 220,140" fill="rgba(56,189,248,0.2)"/>
+            <line x1="30" y1="95" x2="220" y2="40" stroke="#38BDF8" stroke-width="3"/>
+            <text x="125" y="110" text-anchor="middle" font-size="11" fill="#22C55E">Area = Δs</text>
+          </svg>
+          <small>Fig 3.0 — v–t Graph Area &amp; Slope</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Relative Motion &amp; Well-Depth Echo Problems</h4>
+          <ul>
+            <li><b>Overtaking Trains (2-Stage):</b> Equate total distance <i>S<sub>A1</sub> + S<sub>A2</sub> = S<sub>B1</sub> + S<sub>B2</sub></i> with delay <i>t<sub>B</sub> = t<sub>A</sub> − Δt</i>.</li>
+            <li><b>Colliding Blocks on Incline:</b> <i>s<sub>B</sub> − s<sub>A</sub> = d<sub>0</sub></i> ⇒ solve <i>½(a<sub>B</sub> − a<sub>A</sub>)t² = d<sub>0</sub></i>.</li>
+            <li><b>Well Depth:</b> <i>t<sub>total</sub> = √(</i><span class="frac"><span class="num">2h</span><span class="den">g</span></span><i>) +</i> <span class="frac"><span class="num">h</span><span class="den">v<sub>sound</sub></span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="25" y1="55" x2="255" y2="55" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="25" y1="110" x2="255" y2="110" stroke="#818CF8" stroke-width="2.5"/>
+            <circle cx="190" cy="55" r="6" fill="#FBBF24"/>
+            <circle cx="190" cy="110" r="6" fill="#22C55E"/>
+            <line x1="190" y1="40" x2="190" y2="135" stroke="#22C55E" stroke-dasharray="4 3"/>
+            <text x="195" y="148" font-size="10" fill="#22C55E">S_A = S_B</text>
+          </svg>
+          <small>Fig 3.0b — Two-Body Overtaking Condition</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-3-1">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Rectilinear Kinematics &amp; Live Motion Curves</h3></div>
     <p class="bench-note">Enter initial velocity u, acceleration a, and time t to plot s(t), v(t), and animate particle motion.</p>
@@ -54,6 +103,57 @@
       <button type="button" class="bd-node bd-c3" data-detail="<strong>3. Acceleration a:</strong> Along motion axis: ΣF_∥ = m·a ⇒ a = (P cosα − mg sinθ − F_k) / m."><b>3. Solve a = <span class="frac"><span class="num">ΣF<sub>∥</sub></span><span class="den">m</span></span></b><span>Newton's 2nd Law</span></button>
     </div>
     <div class="bd-detail"><strong>1. Normal Reaction N:</strong> Sum forces perpendicular to surface: ΣF<sub>⊥</sub> = 0 ⇒ N = mg cosθ − P sinα.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Kinetics — Horizontal &amp; Inclined Surfaces</div><span class="sd-badge">PPTX Deck · Subtopic 3.2</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Force–Mass–Acceleration on Horizontal Surfaces</h4>
+          <ul>
+            <li><b>Smooth Surface:</b> Net force <i>F = P = ma</i>.</li>
+            <li><b>Rough Surface:</b> Normal reaction <i>R = W = mg</i>; Friction <i>F<sub>f</sub> = μR</i>. Net force <i>P − μR = ma</i>.</li>
+            <li><b>Braking / Skidding Car:</b> <i>−μmg = ma</i> ⇒ deceleration <i>a = −μg</i>; stopping distance <i>s =</i> <span class="frac"><span class="num">u²</span><span class="den">2μg</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="25" y1="130" x2="255" y2="130" stroke="#64748B" stroke-width="3"/>
+            <rect x="105" y="80" width="70" height="50" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="175" y1="105" x2="235" y2="105" stroke="#22C55E" stroke-width="3"/>
+            <line x1="105" y1="125" x2="45" y2="125" stroke="#F43F5E" stroke-width="3"/>
+            <text x="220" y="96" font-size="11" fill="#22C55E">P</text>
+            <text x="45" y="116" font-size="11" fill="#F43F5E">F_f = μR</text>
+          </svg>
+          <small>Fig 3.1a — Kinetics on Rough Horizontal Plane</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Kinetics on Rough Inclined Surfaces</h4>
+          <ul>
+            <li><b>Normal Reaction:</b> <i>R = W cosθ</i> (unless pull <i>P</i> is angled).</li>
+            <li><b>Moving Downwards:</b> <i>ma = W sinθ − μW cosθ</i>.</li>
+            <li><b>Moving Upwards (with pull P):</b> <i>ma = P − W sinθ − μW cosθ</i>.</li>
+            <li><b>Free Coasting Upwards:</b> <i>ma = −W(sinθ + μ cosθ)</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="30,145 245,145 245,60" fill="rgba(56,189,248,0.12)" stroke="#64748B" stroke-width="2"/>
+            <g transform="translate(150,98) rotate(-21)">
+              <rect x="-25" y="-26" width="50" height="26" fill="#38BDF8"/>
+              <line x1="-25" y1="-13" x2="-65" y2="-13" stroke="#FBBF24" stroke-width="2.5"/>
+              <text x="-60" y="-20" font-size="10" fill="#FBBF24">W sinθ</text>
+            </g>
+          </svg>
+          <small>Fig 3.1b — Kinetics on Inclined Plane</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-3-2">
@@ -93,6 +193,53 @@
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Free Fall (a = g ↓):</strong> R = m(g − g) = 0 (weightlessness!)."><b>Free Fall (a = g ↓)</b><span>R = 0</span></button>
     </div>
     <div class="bd-detail"><strong>Accelerating Upward (+a ↑):</strong> Inertia force ma acts DOWNWARD ⇒ Tension/Reaction R = m(g + a) (feels heavier!).</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: D'Alembert's Principle &amp; Lift Motion</div><span class="sd-badge">PPTX Deck · Subtopic 3.3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: D'Alembert's Dynamic Equilibrium</h4>
+          <ul>
+            <li><b>Statement:</b> Newton's II Law <i>F = ma</i> rewritten as <b><i>F + (−ma) = 0</i></b>.</li>
+            <li><b>Inertia Force (−ma):</b> Fictitious force of magnitude <i>ma</i> applied <b>opposite to acceleration</b>, converting dynamics into statics!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="105" y="55" width="70" height="60" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="175" y1="85" x2="235" y2="85" stroke="#22C55E" stroke-width="3"/>
+            <line x1="105" y1="85" x2="45" y2="85" stroke="#F43F5E" stroke-width="3" stroke-dasharray="5 3"/>
+            <text x="205" y="75" font-size="11" fill="#22C55E">F (→ a)</text>
+            <text x="35" y="75" font-size="11" fill="#F43F5E">−ma (Inertia)</text>
+          </svg>
+          <small>Fig 3.2a — D'Alembert Inertia Force</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Elevator / Lift Cable Tension &amp; Floor Reaction</h4>
+          <ul>
+            <li><b>Accelerating Up (+a ↑):</b> <i>T = W(1 +</i> <span class="frac"><span class="num">a</span><span class="den">g</span></span><i>)</i> = <i>m(g + a)</i>.</li>
+            <li><b>Accelerating Down (a ↓) or Decelerating Up:</b> <i>T = W(1 −</i> <span class="frac"><span class="num">a</span><span class="den">g</span></span><i>)</i> = <i>m(g − a)</i>.</li>
+            <li><b>Total Cable Tension:</b> Add weight of lift cage + passengers for cable <i>T</i>; use passenger weight only for floor reaction <i>R</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="105" y="45" width="70" height="80" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="140" y1="45" x2="140" y2="12" stroke="#22C55E" stroke-width="3"/>
+            <line x1="140" y1="125" x2="140" y2="160" stroke="#FBBF24" stroke-width="3"/>
+            <text x="148" y="25" font-size="11" fill="#22C55E">T ↑</text>
+            <text x="148" y="154" font-size="11" fill="#FBBF24">W + (W/g)a ↓</text>
+          </svg>
+          <small>Fig 3.2b — Lift Accelerating Upward</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-3-3">

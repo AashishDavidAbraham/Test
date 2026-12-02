@@ -21,59 +21,60 @@
 <style>
 
 :root {
-  --font-display: 'Times New Roman', 'Bricolage Grotesque', Georgia, serif;
-  --font-body: 'Times New Roman', Georgia, serif;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Times New Roman', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
   --radius: 12px;
   --rail-w: 280px;
 }
 
 :root[data-theme="dark"], :root:not([data-theme="light"]) {
-  --bg: #0B1120;
-  --surface: #111827;
-  --surface-2: #1E293B;
-  --ink: #F1F5F9;
-  --ink-2: #CBD5E1;
-  --muted: #94A3B8;
-  --line: rgba(148, 163, 184, 0.16);
-  --line-strong: rgba(148, 163, 184, 0.34);
+  --bg: #050E23;
+  --surface: #0B1938;
+  --surface-2: #122652;
+  --ink: #EFF6FF;
+  --ink-2: #BFDBFE;
+  --muted: #7DD3FC;
+  --line: rgba(56, 189, 248, 0.20);
+  --line-strong: rgba(125, 211, 252, 0.42);
   --accent: #38BDF8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-soft: rgba(56, 189, 248, 0.16);
   --amber: #FBBF24;
   --amber-soft: rgba(251, 191, 36, 0.14);
-  --green: #34D399;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --red: #FB7185;
-  --red-soft: rgba(251, 113, 133, 0.14);
-  --sky: #60A5FA;
-  --sky-soft: rgba(96, 165, 250, 0.14);
-  --violet: #A78BFA;
-  --violet-soft: rgba(167, 139, 250, 0.14);
-  --c0: #1E3A5F; --c1: #1E3A2F; --c2: #3B2F1E; --c3: #3B1E2E; --c4: #2E1E3B; --c5: #1E363B;
+  --green: #22C55E;
+  --green-soft: rgba(34, 197, 94, 0.16);
+  --red: #F43F5E;
+  --red-soft: rgba(244, 63, 94, 0.16);
+  --sky: #7DD3FC;
+  --sky-soft: rgba(125, 211, 252, 0.16);
+  --violet: #818CF8;
+  --violet-soft: rgba(129, 140, 248, 0.16);
+  --c0: #0F2957; --c1: #0D3559; --c2: #1E3A6E; --c3: #172E5C; --c4: #1D3566; --c5: #123B61;
 }
 
 :root[data-theme="light"] {
-  --bg: #F8FAFC;
+  --bg: #EFF6FF;
   --surface: #FFFFFF;
-  --surface-2: #F1F5F9;
-  --ink: #0F172A;
-  --ink-2: #334155;
-  --muted: #64748B;
-  --line: rgba(15, 23, 42, 0.10);
-  --line-strong: rgba(15, 23, 42, 0.22);
+  --surface-2: #DBEAFE;
+  --ink: #0B1938;
+  --ink-2: #1E3A5F;
+  --muted: #3B82F6;
+  --line: rgba(37, 99, 235, 0.14);
+  --line-strong: rgba(37, 99, 235, 0.30);
   --accent: #0284C7;
-  --accent-soft: rgba(2, 132, 199, 0.10);
+  --accent-soft: rgba(2, 132, 199, 0.12);
   --amber: #D97706;
   --amber-soft: rgba(217, 119, 6, 0.10);
   --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.10);
+  --green-soft: rgba(5, 150, 105, 0.12);
   --red: #E11D48;
-  --red-soft: rgba(225, 29, 72, 0.10);
+  --red-soft: rgba(225, 29, 72, 0.12);
   --sky: #2563EB;
-  --sky-soft: rgba(37, 99, 235, 0.10);
-  --violet: #7C3AED;
-  --violet-soft: rgba(124, 58, 237, 0.10);
-  --c0: #DBEAFE; --c1: #D1FAE5; --c2: #FEF3C7; --c3: #FFE4E6; --c4: #EDE9FE; --c5: #CFFAFE;
+  --sky-soft: rgba(37, 99, 235, 0.12);
+  --violet: #4F46E5;
+  --violet-soft: rgba(79, 70, 229, 0.12);
+  --c0: #DBEAFE; --c1: #E0F2FE; --c2: #FEF3C7; --c3: #FFE4E6; --c4: #E0E7FF; --c5: #CFFAFE;
 }
 
 :root[data-theme="dark"] .theme-light-only { display: none; }
@@ -443,10 +444,48 @@ main { min-width: 0; padding: 26px 20px 80px; }
   display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .btn:hover:not(:disabled) { background: var(--surface-2); transform: translateY(-1px); }
-.btn.pri { background: var(--accent); border-color: var(--accent); color: #0B1120; }
-.btn.pri:hover:not(:disabled) { filter: brightness(1.08); }
+.btn.pri { background: linear-gradient(135deg, #38BDF8, #7DD3FC); border-color: #7DD3FC; color: #050E23; font-weight: 800; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28); }
+.btn.pri:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.42); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn-challenge.on { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.serif-note { font-family: var(--font-serif); }
+
+/* ---------- 2x4 PYQ Grid & Single-Question Quiz Portal ---------- */
+.pyq-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 14px;
+}
+.pyq-grid .pyq-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.pyq-grid .pyq-sol-grid { grid-template-columns: 1fr; }
+@media (max-width: 860px) { .pyq-grid { grid-template-columns: 1fr; } }
+
+.qp-shell {
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 16px;
+  padding: 24px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+}
+.qp-top {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+}
+.qp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.qp-pill {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--surface-2); color: var(--ink); font-family: var(--font-mono); font-size: 13px;
+  font-weight: 700; cursor: pointer; transition: all 0.15s;
+}
+.qp-pill.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); color: var(--accent); }
+.qp-pill.ok { background: var(--green); border-color: var(--green); color: #050E23; }
+.qp-pill.bad { background: var(--red); border-color: var(--red); color: #fff; }
+.qp-q-text { font-size: 19px; font-weight: 700; margin: 0 0 16px; color: var(--ink); }
+.qp-opts { display: flex; flex-direction: column; gap: 10px; }
+.qp-opt {
+  text-align: left; padding: 13px 16px; border-radius: 10px; border: 1.5px solid var(--line-strong);
+  background: var(--bg); color: var(--ink); font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.qp-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.qp-opt.right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.qp-opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.qp-why { margin-top: 14px; padding: 12px 15px; border-radius: 10px; background: var(--surface-2); border-left: 4px solid var(--accent); }
+.qp-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 
 .player .stage { padding: 14px 18px; }
 .lab-canvas-wrap {
@@ -609,7 +648,8 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
     <a class="nav-link" href="#cheatsheet">Cheat Sheet</a>
     <a class="nav-link" href="#pyq-bank">Solved PYQs</a>
     <a class="nav-link" href="#flashcards">Flashcards</a>
-    <a class="nav-link" href="#mock-test">Mock Test</a>
+    <a class="nav-link" href="#mock-test">Model Paper</a>
+    <a class="nav-link" href="#quiz-portal">MCQ Portal</a>
     <button class="nav-search-trigger" id="nav-search-btn" title="Search syllabus, formulas & PYQs (Ctrl+K)">
       <span>🔍</span>
       <span class="search-label">Search</span>
@@ -638,7 +678,8 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
       <a class="rail-action-item" href="#cheatsheet"><span class="rail-action-ico">📐</span><span class="rail-action-txt">Formula Cheat Sheet</span></a>
       <a class="rail-action-item" href="#pyq-bank"><span class="rail-action-ico">📝</span><span class="rail-action-txt">Solved PYQs (2024–26)</span></a>
       <a class="rail-action-item" href="#flashcards"><span class="rail-action-ico">🃏</span><span class="rail-action-txt">Swirl Flashcards (48)</span></a>
-      <a class="rail-action-item" href="#mock-test"><span class="rail-action-ico">⏱️</span><span class="rail-action-txt">Model Paper & Quiz</span></a>
+      <a class="rail-action-item" href="#mock-test"><span class="rail-action-ico">📄</span><span class="rail-action-txt">Model Paper (60M)</span></a>
+      <a class="rail-action-item" href="#quiz-portal"><span class="rail-action-ico">⏱️</span><span class="rail-action-txt">MCQ Quiz Portal (1-by-1)</span></a>
     </div>
     <div class="rail-divider"></div>
     <nav class="rail-accordion" id="rail-accordion"></nav>
@@ -858,6 +899,60 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
 Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF<sub>y</sub> = Σ F<sub>i</sub> sin θ<sub>i</sub>,   R = √((ΣF<sub>x</sub>)² + (ΣF<sub>y</sub>)²)</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: 2D Force Systems, Resolution &amp; Resultant</div><span class="sd-badge">PPTX Deck · Subtopic 1.2</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Parallelogram Law &amp; Triangle Law</h4>
+          <ul>
+            <li><b>Parallelogram Law:</b> If two concurrent forces <i>P</i> and <i>Q</i> act at angle <i>θ</i>, the diagonal of their parallelogram gives resultant <i>R</i> = √(<i>P</i>² + <i>Q</i>² + 2<i>PQ</i> cos<i>θ</i>).</li>
+            <li><b>Direction:</b> tan <i>α</i> = <span class="frac"><span class="num">Q sin θ</span><span class="den">P + Q cos θ</span></span> measured from force <i>P</i>.</li>
+            <li><b>Special Cases:</b> <i>θ = 0°</i> ⇒ <i>R<sub>max</sub> = P + Q</i>; <i>θ = 180°</i> ⇒ <i>R<sub>min</sub> = |P − Q|</i>; <i>θ = 90°</i> ⇒ <i>R = √(P²+Q²)</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="40" y1="135" x2="180" y2="135" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="40" y1="135" x2="105" y2="45" stroke="#818CF8" stroke-width="3"/>
+            <line x1="180" y1="135" x2="245" y2="45" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <line x1="105" y1="45" x2="245" y2="45" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <line x1="40" y1="135" x2="245" y2="45" stroke="#22C55E" stroke-width="3.2"/>
+            <text x="115" y="152" font-size="11" fill="#38BDF8">P</text>
+            <text x="62" y="84" font-size="11" fill="#818CF8">Q</text>
+            <text x="155" y="82" font-size="11" fill="#22C55E" font-weight="700">R (Resultant)</text>
+          </svg>
+          <small>Fig 1.4 — Parallelogram Law of Forces</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Rectangular Resolution (Method of Projection)</h4>
+          <ul>
+            <li><b>Sign Convention:</b> Right (+<i>x</i>), Left (−<i>x</i>), Up (+<i>y</i>), Down (−<i>y</i>).</li>
+            <li><b>Sum Components:</b> <i>R<sub>x</sub> = ΣF<sub>x</sub></i>, <i>R<sub>y</sub> = ΣF<sub>y</sub></i>.</li>
+            <li><b>Resultant &amp; Quadrant:</b> <i>R = √(R<sub>x</sub>² + R<sub>y</sub>²)</i>, tan <i>φ</i> = <span class="frac"><span class="num">|R<sub>y</sub>|</span><span class="den">|R<sub>x</sub>|</span></span>.</li>
+            <li><b>Equilibrant:</b> Equal in magnitude to <i>R</i>, opposite in direction (180°).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="30" y1="135" x2="250" y2="135" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="60" y1="150" x2="60" y2="20" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="60" y1="135" x2="210" y2="45" stroke="#FBBF24" stroke-width="3"/>
+            <line x1="60" y1="135" x2="210" y2="135" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="210" y1="135" x2="210" y2="45" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="135" y="152" font-size="11" fill="#38BDF8">F_x = F cosθ</text>
+            <text x="215" y="95" font-size="11" fill="#22C55E">F_y = F sinθ</text>
+          </svg>
+          <small>Fig 1.5 — Orthogonal Component Resolution</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-1-2">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Parallelogram Law &amp; Resultant Vector Studio</h3></div>
     <p class="bench-note">Type magnitudes F<sub>1</sub>, F<sub>2</sub> and their angles θ<sub>1</sub>, θ<sub>2</sub> to animate the parallelogram construction and step through ΣFx, ΣFy, R, and α.</p>
@@ -895,6 +990,56 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Resultant Line of Action:</strong> For non-concurrent forces, R = √(ΣFₓ²+ΣFᵧ²) acts at perpendicular distance d = |ΣM₀| / R from O."><b>Non-Concurrent Line</b><span>d = <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Moment of a Force:</strong> M<sub>0</sub> = F × d⊥ (depends on reference point O). Positive CCW, negative CW.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Moments, Couples &amp; Varignon's Theorem</div><span class="sd-badge">PPTX Deck · Subtopic 1.3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Moment of a Force &amp; Properties of a Couple</h4>
+          <ul>
+            <li><b>Moment:</b> <i>M<sub>0</sub> = F × d<sub>⊥</sub></i> (N·m). Zero when the line of action passes through pivot <i>O</i>.</li>
+            <li><b>Couple:</b> Two equal, parallel, opposite forces separated by arm <i>d</i>.</li>
+            <li><b>Free Vector:</b> Net force <i>ΣF = 0</i>; moment <i>M = F·d</i> is identical about <b>any</b> point in the plane!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="60" y1="55" x2="200" y2="55" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="200" y1="115" x2="60" y2="115" stroke="#F43F5E" stroke-width="3"/>
+            <line x1="225" y1="55" x2="225" y2="115" stroke="#FBBF24" stroke-dasharray="4 3"/>
+            <text x="130" y="45" text-anchor="middle" font-size="11" fill="#38BDF8">F →</text>
+            <text x="130" y="132" text-anchor="middle" font-size="11" fill="#F43F5E">← F</text>
+            <text x="235" y="88" font-size="11" fill="#FBBF24">d</text>
+          </svg>
+          <small>Fig 1.6 — Pure Couple (M = F · d)</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Varignon's Theorem &amp; Non-Concurrent Resultant</h4>
+          <ul>
+            <li><b>Varignon's Theorem:</b> <i>M<sub>0</sub>(R) = ΣM<sub>0</sub>(F<sub>i</sub>) = x·F<sub>y</sub> − y·F<sub>x</sub></i>.</li>
+            <li><b>Line of Action:</b> For non-concurrent coplanar forces, find <i>R = √(ΣF<sub>x</sub>² + ΣF<sub>y</sub>²)</i> and locate its perpendicular distance <i>d =</i> <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class="den">R</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="55" cy="130" r="5" fill="#FBBF24"/>
+            <line x1="55" y1="130" x2="175" y2="70" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="175" y1="70" x2="235" y2="30" stroke="#22C55E" stroke-width="3"/>
+            <line x1="175" y1="70" x2="235" y2="70" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="175" y1="70" x2="175" y2="30" stroke="#818CF8" stroke-width="2"/>
+            <text x="42" y="148" font-size="11" fill="#FBBF24">O</text>
+            <text x="238" y="34" font-size="11" fill="#22C55E">R</text>
+          </svg>
+          <small>Fig 1.7 — Varignon's Moment Decomposition</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-1-3">
@@ -935,6 +1080,57 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
     <div class="bd-detail"><strong>1. Position Vector:</strong> AB = (x<sub>2</sub>−x<sub>1</sub>)i + (y<sub>2</sub>−y<sub>1</sub>)j + (z<sub>2</sub>−z<sub>1</sub>)k. Length |AB| = √(Δx²+Δy²+Δz²).</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: 3D Force Vectors &amp; Space Trusses</div><span class="sd-badge">PPTX Deck · Subtopic 1.4</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Cartesian 3D Vectors &amp; Direction Cosines</h4>
+          <ul>
+            <li><b>Position Vector:</b> <i>AB = (x<sub>2</sub>−x<sub>1</sub>)<b>i</b> + (y<sub>2</sub>−y<sub>1</sub>)<b>j</b> + (z<sub>2</sub>−z<sub>1</sub>)<b>k</b></i>.</li>
+            <li><b>Unit Vector:</b> <i>û</i> = <span class="frac"><span class="num">AB</span><span class="den">|AB|</span></span> = cos<i>θ<sub>x</sub><b>i</b></i> + cos<i>θ<sub>y</sub><b>j</b></i> + cos<i>θ<sub>z</sub><b>k</b></i>, with <i>l² + m² + n² = 1</i>.</li>
+            <li><b>Force Vector:</b> <i><b>F</b> = |F| · û = F<sub>x</sub><b>i</b> + F<sub>y</sub><b>j</b> + F<sub>z</sub><b>k</b></i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="65" y1="125" x2="230" y2="125" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="65" y2="20" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="20" y2="160" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="195" y2="45" stroke="#38BDF8" stroke-width="3"/>
+            <text x="200" y="42" font-size="11" fill="#38BDF8">F = |F| û</text>
+            <text x="234" y="128" font-size="10" fill="#94A3B8">X</text>
+            <text x="68" y="24" font-size="10" fill="#94A3B8">Y</text>
+            <text x="14" y="164" font-size="10" fill="#94A3B8">Z</text>
+          </svg>
+          <small>Fig 1.8 — 3D Force Vector in Space</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: 3D Moments (r × F) &amp; Space Equilibrium</h4>
+          <ul>
+            <li><b>3D Moment:</b> <i><b>M</b><sub>0</sub> = <b>r</b> × <b>F</b></i> (3×3 determinant with <b>i, j, k</b>).</li>
+            <li><b>Cyclic Cross Products:</b> <i><b>i</b>×<b>j</b>=<b>k</b></i>, <i><b>j</b>×<b>k</b>=<b>i</b></i>, <i><b>k</b>×<b>i</b>=<b>j</b></i> (reverse gives minus).</li>
+            <li><b>3D Concurrent Equilibrium:</b> <i>ΣF<sub>x</sub> = 0</i>, <i>ΣF<sub>y</sub> = 0</i>, <i>ΣF<sub>z</sub> = 0</i> (solves 3 space truss/cable unknowns).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="45" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="140" y="34" text-anchor="middle" font-size="12" fill="#FBBF24" font-weight="700">i</text>
+            <text x="192" y="112" text-anchor="middle" font-size="12" fill="#22C55E" font-weight="700">j</text>
+            <text x="88" y="112" text-anchor="middle" font-size="12" fill="#818CF8" font-weight="700">k</text>
+            <text x="140" y="88" text-anchor="middle" font-size="11" fill="#CBD5E1">CCW = +</text>
+          </svg>
+          <small>Fig 1.9 — Right-Hand Cyclic Cross Product</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-1-4">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>3D Force Vector &amp; Moment (r × F) Calculator</h3></div>
     <p class="bench-note">Enter magnitude F and vector components (Δx, Δy, Δz) to compute unit vector û, direction cosines, and moment about origin O.</p>
@@ -971,6 +1167,55 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c3" data-detail="<strong>Stacked Cylinders / Spheres:</strong> Isolate upper sphere first (2 unknowns: wall normal &amp; contact normal), then solve lower sphere or whole system."><b>3. Contact Spheres</b><span>Solve top sphere first</span></button>
     </div>
     <div class="bd-detail"><strong>Free Body Diagram (FBD):</strong> Sketch the isolated body, remove supports, and draw all active loads + unknown reactions (normal, tension, hinge R<sub>x</sub>/R<sub>y</sub>).</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: FBD, Lami's Theorem &amp; Contact Spheres</div><span class="sd-badge">PPTX Deck · Subtopic 1.5</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Free Body Diagram (FBD) &amp; Lami's Theorem</h4>
+          <ul>
+            <li><b>FBD Rule:</b> Isolate the body from all supports and draw weight <i>W</i> (down), cable tensions <i>T</i> (away along cable), and smooth normal reactions <i>R</i> (⊥ to contact).</li>
+            <li><b>Lami's Theorem:</b> For 3 concurrent coplanar forces in equilibrium: <span class="frac"><span class="num">P</span><span class="den">sin α</span></span> = <span class="frac"><span class="num">Q</span><span class="den">sin β</span></span> = <span class="frac"><span class="num">S</span><span class="den">sin γ</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="5" fill="#FBBF24"/>
+            <line x1="140" y1="85" x2="140" y2="155" stroke="#FBBF24" stroke-width="2.5"/>
+            <line x1="140" y1="85" x2="65" y2="40" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="140" y1="85" x2="215" y2="40" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="148" y="148" font-size="11" fill="#FBBF24">W</text>
+            <text x="58" y="34" font-size="11" fill="#38BDF8">T₁</text>
+            <text x="218" y="34" font-size="11" fill="#22C55E">T₂</text>
+          </svg>
+          <small>Fig 1.10 — 3-Force Concurrent Equilibrium</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Stacked Rollers / Spheres in Channels &amp; Troughs</h4>
+          <ul>
+            <li><b>Top Sphere First:</b> Isolate the upper cylinder/sphere — it has only 2 unknowns (wall normal <i>R<sub>w</sub></i> and inter-sphere contact normal <i>R<sub>c</sub></i>).</li>
+            <li><b>Centerline Angle:</b> Connect centers <i>O<sub>1</sub>O<sub>2</sub></i> (length <i>r<sub>1</sub>+r<sub>2</sub></i>) to find contact angle <i>cosθ =</i> <span class="frac"><span class="num">Width − r<sub>1</sub> − r<sub>2</sub></span><span class="den">r<sub>1</sub> + r<sub>2</sub></span></span>.</li>
+            <li><b>Whole-System Check:</b> Vertical floor reaction always equals <i>W<sub>1</sub> + W<sub>2</sub></i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polyline points="55,15 55,150 225,150 225,15" fill="none" stroke="#64748B" stroke-width="3"/>
+            <circle cx="165" cy="108" r="40" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="95" cy="65" r="32" fill="rgba(129,140,248,0.22)" stroke="#818CF8" stroke-width="2"/>
+            <line x1="95" y1="65" x2="165" y2="108" stroke="#FBBF24" stroke-dasharray="4 3" stroke-width="2"/>
+            <text x="128" y="78" font-size="10" fill="#FBBF24">R_c</text>
+          </svg>
+          <small>Fig 1.11 — Stacked Spheres in Vertical Channel</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-1-5">
@@ -1010,6 +1255,54 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>UDL Replacement:</strong> Replace UDL of intensity w (kN/m) over length L with single point load W = w·L at centroid <span class="frac"><span class="num">L</span><span class="den">2</span></span>."><b>UDL Equivalent</b><span>W = w·L at mid-span <span class="frac"><span class="num">L</span><span class="den">2</span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Roller Support (1 Unknown):</strong> Reaction R<sub>B</sub> acts perpendicular to the rolling surface. Allows rotation &amp; horizontal translation.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Beams, Supports &amp; UDL Reactions</div><span class="sd-badge">PPTX Deck · Subtopic 1.6</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Types of Beams &amp; Support Reactions</h4>
+          <ul>
+            <li><b>Roller Support:</b> 1 reaction perpendicular to rolling surface (even if surface is inclined at 30°!).</li>
+            <li><b>Hinge / Pin Support:</b> 2 reactions (<i>R<sub>AH</sub>, R<sub>AV</sub></i>); resultant <i>R<sub>A</sub> = √(R<sub>AH</sub>² + R<sub>AV</sub>²)</i>.</li>
+            <li><b>Fixed Support:</b> 3 reactions (<i>R<sub>AH</sub>, R<sub>AV</sub>, M<sub>A</sub></i>) — used in Cantilever beams.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="40" y="65" width="200" height="14" fill="#38BDF8" rx="3"/>
+            <polygon points="40,79 28,105 52,105" fill="#FBBF24"/>
+            <polygon points="240,79 228,99 252,99" fill="#22C55E"/>
+            <circle cx="240" cy="105" r="5" fill="#22C55E"/>
+            <text x="40" y="125" text-anchor="middle" font-size="10" fill="#FBBF24">Hinge (2)</text>
+            <text x="240" y="125" text-anchor="middle" font-size="10" fill="#22C55E">Roller (1)</text>
+          </svg>
+          <small>Fig 1.12 — Hinge &amp; Roller Support Reactions</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Point Loads, Inclined Loads &amp; UDL Conversion</h4>
+          <ul>
+            <li><b>UDL (w kN/m over span L):</b> Convert to equivalent point load <i>W = w · L</i> acting at the midpoint <i>L/2</i> of that UDL segment.</li>
+            <li><b>UVL (Triangular load):</b> <i>W = ½ w · L</i> acting at <i>2L/3</i> from zero end.</li>
+            <li><b>Solution Steps:</b> (1) Draw FBD, (2) Resolve inclined loads, (3) Take <i>ΣM<sub>A</sub> = 0</i> to get <i>R<sub>B</sub></i>, (4) Use <i>ΣF<sub>V</sub> = 0</i> &amp; <i>ΣF<sub>H</sub> = 0</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="35" y="95" width="210" height="10" fill="#64748B"/>
+            <rect x="35" y="55" width="210" height="40" fill="rgba(56,189,248,0.22)" stroke="#38BDF8"/>
+            <line x1="140" y1="30" x2="140" y2="95" stroke="#FBBF24" stroke-width="3"/>
+            <text x="140" y="24" text-anchor="middle" font-size="11" fill="#FBBF24">W = w · L at L/2</text>
+          </svg>
+          <small>Fig 1.13 — UDL Equivalent Concentrated Load</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-1-6">
@@ -1151,6 +1444,57 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
     <div class="bd-detail"><strong>At Floor (A):</strong> Normal R<sub>A</sub> acts upward. As ladder tends to slip outward, friction F<sub>A</sub> = μ<sub>A</sub> R<sub>A</sub> acts INWARD toward the wall.</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Ladder &amp; Wedge Friction</div><span class="sd-badge">PPTX Deck · Subtopic 2.2</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Ladder Friction Equilibrium</h4>
+          <ul>
+            <li><b>Floor Contact (B):</b> Normal <i>R<sub>B</sub></i> acts upward; friction <i>F<sub>B</sub> = μ<sub>B</sub>R<sub>B</sub></i> points <b>toward the wall</b>.</li>
+            <li><b>Wall Contact (A):</b> Normal <i>R<sub>A</sub></i> pushes away from wall; friction <i>F<sub>A</sub> = μ<sub>A</sub>R<sub>A</sub></i> points <b>upward</b> (zero if smooth!).</li>
+            <li><b>Best Moment Pivot:</b> Take <i>ΣM<sub>B</sub> = 0</i> at the floor contact to solve immediately!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polyline points="55,15 55,145 240,145" fill="none" stroke="#64748B" stroke-width="3"/>
+            <line x1="55" y1="35" x2="195" y2="145" stroke="#FBBF24" stroke-width="5"/>
+            <line x1="55" y1="35" x2="100" y2="35" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="195" y1="145" x2="195" y2="105" stroke="#22C55E" stroke-width="2.5"/>
+            <line x1="195" y1="145" x2="150" y2="145" stroke="#F43F5E" stroke-width="2.5"/>
+            <text x="104" y="39" font-size="10" fill="#38BDF8">R_A</text>
+            <text x="200" y="112" font-size="10" fill="#22C55E">R_B</text>
+            <text x="148" y="160" font-size="10" fill="#F43F5E">← F_B</text>
+          </svg>
+          <small>Fig 2.3 — Ladder FBD at Impending Slip</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Wedge Friction (Raising &amp; Lowering Loads)</h4>
+          <ul>
+            <li><b>Two-Body Split:</b> Draw separate FBDs for the <b>Load Block</b> and the <b>Wedge</b>.</li>
+            <li><b>Action–Reaction:</b> Contact normal <i>R<sub>2</sub></i> and friction <i>μR<sub>2</sub></i> act in opposite senses on block vs wedge.</li>
+            <li><b>Angle of Friction Trick:</b> Combine <i>R</i> and <i>μR</i> into a single resultant tilted by <i>φ = tan⁻¹(μ)</i> to solve with Lami's Theorem!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="40,145 230,145 230,95" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="115" y="45" width="55" height="58" fill="rgba(129,140,248,0.24)" stroke="#818CF8" stroke-width="2"/>
+            <line x1="255" y1="120" x2="230" y2="120" stroke="#FBBF24" stroke-width="3"/>
+            <text x="256" y="124" font-size="11" fill="#FBBF24">P</text>
+            <text x="142" y="78" text-anchor="middle" font-size="10" fill="#F1F5F9">Load W</text>
+          </svg>
+          <small>Fig 2.4 — Wedge Lifting a Heavy Block</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-2-2">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Leaning Ladder Impending-Slip Analyzer</h3></div>
     <p class="bench-note">Input ladder length L, weight W, inclination θ, floor μ<sub>A</sub>, and wall μ<sub>B</sub> to test whether the ladder holds or slips.</p>
@@ -1188,6 +1532,52 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Cut-Out / Hole:</strong> Assign negative area A_hole &lt; 0 in x̄ = Σ(Aᵢxᵢ)/ΣAᵢ and ȳ = Σ(Aᵢyᵢ)/ΣAᵢ."><b>Cut-Out Rule</b><span>Use negative area −A</span></button>
     </div>
     <div class="bd-detail"><strong>Rectangle (b×h):</strong> Area = bh, x̄ = <span class="frac"><span class="num">b</span><span class="den">2</span></span>, ȳ = <span class="frac"><span class="num">h</span><span class="den">2</span></span> from bottom-left corner.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Centroids of Composite &amp; Cut-Out Areas</div><span class="sd-badge">PPTX Deck · Subtopic 2.3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Centre of Gravity vs Centroid &amp; Method of Moments</h4>
+          <ul>
+            <li><b>Centre of Gravity (G):</b> Point where total 3D weight <i>W</i> acts.</li>
+            <li><b>Centroid (G):</b> Geometric center of a 2D planar lamina/area.</li>
+            <li><b>Method of Moments:</b> <i>x̄ =</i> <span class="frac"><span class="num">Σa<sub>i</sub>x<sub>i</sub></span><span class="den">Σa<sub>i</sub></span></span>, <i>ȳ =</i> <span class="frac"><span class="num">Σa<sub>i</sub>y<sub>i</sub></span><span class="den">Σa<sub>i</sub></span></span>.</li>
+            <li><b>Symmetry Shortcut:</b> If an area is symmetric about Y-axis, <i>x̄ = 0</i> (or mid-width) immediately!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="65" y="110" width="150" height="26" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="125" y="30" width="30" height="80" fill="rgba(129,140,248,0.28)" stroke="#818CF8" stroke-width="2"/>
+            <circle cx="140" cy="92" r="5" fill="#22C55E"/>
+            <text x="150" y="96" font-size="11" fill="#22C55E" font-weight="700">G(x̄, ȳ)</text>
+          </svg>
+          <small>Fig 2.5 — Composite T-Section Centroid</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Areas with Cut-Outs &amp; Standard Shapes</h4>
+          <ul>
+            <li><b>Cut-Out / Hole Rule:</b> Treat the hole as a <b>negative area</b> (−<i>a<sub>2</sub></i>): <i>x̄ =</i> <span class="frac"><span class="num">a<sub>1</sub>x<sub>1</sub> − a<sub>2</sub>x<sub>2</sub></span><span class="den">a<sub>1</sub> − a<sub>2</sub></span></span>.</li>
+            <li><b>Semicircle:</b> <i>a = ½πR²</i>, centroid at <span class="frac"><span class="num">4R</span><span class="den">3π</span></span> from flat edge.</li>
+            <li><b>Trapezoid (top a, bottom b, height h):</b> <i>h<sub>1</sub> =</i> <span class="frac"><span class="num">(2a+b)h</span><span class="den">3(a+b)</span></span> from bottom.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="45" y="30" width="190" height="110" fill="rgba(56,189,248,0.25)" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="180" cy="85" r="24" fill="#050E23" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="180" y="89" text-anchor="middle" font-size="10" fill="#F43F5E">−A_hole</text>
+          </svg>
+          <small>Fig 2.6 — Plate with Circular Cut-Out</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-2-3">
@@ -1229,6 +1619,55 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
     <div class="bd-detail"><strong>Rectangle:</strong> I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>. Triangle: I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>.</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Area Moment of Inertia &amp; Axis Theorems</div><span class="sd-badge">PPTX Deck · Subtopic 2.4</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Second Moment of Area &amp; Standard Formulas</h4>
+          <ul>
+            <li><b>Physical Meaning:</b> Measures resistance to bending (why I-beams put flanges far from the neutral axis!).</li>
+            <li><b>Rectangle:</b> <i>I<sub>xx</sub> =</i> <span class="frac"><span class="num">bd³</span><span class="den">12</span></span>, <i>I<sub>base</sub> =</i> <span class="frac"><span class="num">bd³</span><span class="den">3</span></span>.</li>
+            <li><b>Triangle:</b> <i>I<sub>xx</sub> =</i> <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, <i>I<sub>base</sub> =</i> <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>.</li>
+            <li><b>Circle:</b> <i>I<sub>xx</sub> = I<sub>yy</sub> =</i> <span class="frac"><span class="num">πD⁴</span><span class="den">64</span></span>; <b>Semicircle:</b> <i>I<sub>xx</sub> = 0.11R⁴</i>, <i>I<sub>base</sub> =</i> <span class="frac"><span class="num">πR⁴</span><span class="den">8</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="85" y="25" width="110" height="22" fill="rgba(56,189,248,0.3)" stroke="#38BDF8"/>
+            <rect x="128" y="47" width="24" height="76" fill="rgba(129,140,248,0.3)" stroke="#818CF8"/>
+            <rect x="85" y="123" width="110" height="22" fill="rgba(56,189,248,0.3)" stroke="#38BDF8"/>
+            <line x1="45" y1="85" x2="235" y2="85" stroke="#22C55E" stroke-dasharray="5 3"/>
+            <text x="200" y="78" font-size="10" fill="#22C55E">Neutral Axis</text>
+          </svg>
+          <small>Fig 2.7 — I-Section Bending Stiffness</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Parallel Axis, Perpendicular Axis &amp; Radius of Gyration</h4>
+          <ul>
+            <li><b>Parallel Axis Theorem:</b> <i>I<sub>AB</sub> = I<sub>G</sub> + A·h²</i> (always add <i>Ah²</i> when shifting AWAY from centroid <i>G</i>!).</li>
+            <li><b>Perpendicular Axis Theorem (Polar MOI):</b> <i>J<sub>z</sub> = I<sub>xx</sub> + I<sub>yy</sub></i> (for lamina in xy-plane).</li>
+            <li><b>Radius of Gyration:</b> <i>k = √(</i><span class="frac"><span class="num">I</span><span class="den">A</span></span><i>)</i>, where <i>I = Ak²</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <ellipse cx="140" cy="65" rx="60" ry="30" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="40" y1="65" x2="240" y2="65" stroke="#22C55E" stroke-dasharray="4 3"/>
+            <line x1="40" y1="130" x2="240" y2="130" stroke="#FBBF24" stroke-width="2"/>
+            <text x="205" y="58" font-size="10" fill="#22C55E">Axis G</text>
+            <text x="205" y="146" font-size="10" fill="#FBBF24">Axis AB (h)</text>
+          </svg>
+          <small>Fig 2.8 — Transfer / Parallel Axis Theorem</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-2-4">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Parallel Axis Theorem &amp; Radius of Gyration</h3></div>
     <p class="bench-note">Enter rectangle width b, height h, and axis shift distance d to compute centroidal I<sub>G</sub>, shifted I<sub>AB</sub>, and radius of gyration k.</p>
@@ -1266,6 +1705,52 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Slender Rod (length L):</strong> About center: I_G = <span class="frac"><span class="num">mL²</span><span class="den">12</span></span>. About end: I<sub>end</sub> = <span class="frac"><span class="num">mL²</span><span class="den">3</span></span>."><b>Slender Rod</b><span>I<sub>G</sub> = <span class="frac"><span class="num">mL²</span><span class="den">12</span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Thin Ring / Hoop:</strong> All mass at radius R ⇒ I = mR² (highest inertia, slowest to roll!).</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Mass Moment of Inertia</div><span class="sd-badge">PPTX Deck · Subtopic 2.5</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Mass MOI Definition &amp; Radius of Gyration</h4>
+          <ul>
+            <li><b>Definition:</b> <i>I<sub>AA</sub> = ∫ r² dm</i> (units: kg·m²). Measures resistance to angular acceleration.</li>
+            <li><b>Radius of Gyration:</b> <i>I = m k²</i> ⇒ <i>k = √(</i><span class="frac"><span class="num">I</span><span class="den">m</span></span><i>)</i>.</li>
+            <li><b>Parallel Axis Theorem:</b> <i>I<sub>AB</sub> = I<sub>G</sub> + m h²</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="48" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="140" y1="85" x2="188" y2="85" stroke="#FBBF24" stroke-width="2"/>
+            <text x="164" y="77" text-anchor="middle" font-size="11" fill="#FBBF24">R</text>
+            <text x="140" y="152" text-anchor="middle" font-size="11" fill="#CBD5E1">Disc: I_zz = ½mR²</text>
+          </svg>
+          <small>Fig 2.9 — Mass MOI of Circular Disc</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Standard Mass MOI &amp; Rolling Acceleration</h4>
+          <ul>
+            <li><b>Thin Ring:</b> <i>I<sub>zz</sub> = mR²</i>, <i>I<sub>xx</sub> = I<sub>yy</sub> = ½mR²</i>.</li>
+            <li><b>Solid Disc / Cylinder:</b> <i>I<sub>zz</sub> = ½mR²</i>, <i>I<sub>xx</sub> = I<sub>yy</sub> = ¼mR²</i>.</li>
+            <li><b>Solid Sphere:</b> <i>I<sub>G</sub> = ⅖mR²</i>.</li>
+            <li><b>Rolling Down Incline θ:</b> <i>a =</i> <span class="frac"><span class="num">g sinθ</span><span class="den">1 + I/(mR²)</span></span> (Sphere &gt; Disc &gt; Ring).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="30,145 250,145 250,65" fill="rgba(56,189,248,0.12)" stroke="#64748B" stroke-width="2"/>
+            <circle cx="170" cy="74" r="20" fill="rgba(34,197,94,0.25)" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="170" y="78" text-anchor="middle" font-size="10" fill="#F1F5F9">ω, a</text>
+          </svg>
+          <small>Fig 2.10 — Rolling Without Slipping</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-2-5">
@@ -1309,6 +1794,55 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
     <div class="bd-detail"><strong>Displacement s(t):</strong> Integrate velocity v(t) dt. Area under the v–t curve gives Δs.</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Rectilinear Kinematics &amp; Variable Acceleration</div><span class="sd-badge">PPTX Deck · Subtopic 3.1</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Uniform vs Variable Acceleration</h4>
+          <ul>
+            <li><b>Uniform Acceleration (SUVAT):</b> <i>v = u + at</i>, <i>s = ut + ½at²</i>, <i>v² = u² + 2as</i>, <i>s<sub>n</sub> = u + a(n − ½)</i>.</li>
+            <li><b>Variable Acceleration:</b> Use calculus: <i>v =</i> <span class="frac"><span class="num">ds</span><span class="den">dt</span></span>, <i>a =</i> <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = <span class="frac"><span class="num">d²s</span><span class="den">dt²</span></span> = <i>v</i> <span class="frac"><span class="num">dv</span><span class="den">ds</span></span>.</li>
+            <li><b>Extrema:</b> Max displacement occurs when <i>v = 0</i>; max velocity occurs when <i>a = 0</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="30" y1="140" x2="250" y2="140" stroke="#64748B" stroke-width="2"/>
+            <line x1="30" y1="140" x2="30" y2="20" stroke="#64748B" stroke-width="2"/>
+            <polygon points="30,140 30,95 220,40 220,140" fill="rgba(56,189,248,0.2)"/>
+            <line x1="30" y1="95" x2="220" y2="40" stroke="#38BDF8" stroke-width="3"/>
+            <text x="125" y="110" text-anchor="middle" font-size="11" fill="#22C55E">Area = Δs</text>
+          </svg>
+          <small>Fig 3.0 — v–t Graph Area &amp; Slope</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Relative Motion &amp; Well-Depth Echo Problems</h4>
+          <ul>
+            <li><b>Overtaking Trains (2-Stage):</b> Equate total distance <i>S<sub>A1</sub> + S<sub>A2</sub> = S<sub>B1</sub> + S<sub>B2</sub></i> with delay <i>t<sub>B</sub> = t<sub>A</sub> − Δt</i>.</li>
+            <li><b>Colliding Blocks on Incline:</b> <i>s<sub>B</sub> − s<sub>A</sub> = d<sub>0</sub></i> ⇒ solve <i>½(a<sub>B</sub> − a<sub>A</sub>)t² = d<sub>0</sub></i>.</li>
+            <li><b>Well Depth:</b> <i>t<sub>total</sub> = √(</i><span class="frac"><span class="num">2h</span><span class="den">g</span></span><i>) +</i> <span class="frac"><span class="num">h</span><span class="den">v<sub>sound</sub></span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="25" y1="55" x2="255" y2="55" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="25" y1="110" x2="255" y2="110" stroke="#818CF8" stroke-width="2.5"/>
+            <circle cx="190" cy="55" r="6" fill="#FBBF24"/>
+            <circle cx="190" cy="110" r="6" fill="#22C55E"/>
+            <line x1="190" y1="40" x2="190" y2="135" stroke="#22C55E" stroke-dasharray="4 3"/>
+            <text x="195" y="148" font-size="10" fill="#22C55E">S_A = S_B</text>
+          </svg>
+          <small>Fig 3.0b — Two-Body Overtaking Condition</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-3-1">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Rectilinear Kinematics &amp; Live Motion Curves</h3></div>
     <p class="bench-note">Enter initial velocity u, acceleration a, and time t to plot s(t), v(t), and animate particle motion.</p>
@@ -1345,6 +1879,57 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c3" data-detail="<strong>3. Acceleration a:</strong> Along motion axis: ΣF_∥ = m·a ⇒ a = (P cosα − mg sinθ − F_k) / m."><b>3. Solve a = <span class="frac"><span class="num">ΣF<sub>∥</sub></span><span class="den">m</span></span></b><span>Newton's 2nd Law</span></button>
     </div>
     <div class="bd-detail"><strong>1. Normal Reaction N:</strong> Sum forces perpendicular to surface: ΣF<sub>⊥</sub> = 0 ⇒ N = mg cosθ − P sinα.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Kinetics — Horizontal &amp; Inclined Surfaces</div><span class="sd-badge">PPTX Deck · Subtopic 3.2</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Force–Mass–Acceleration on Horizontal Surfaces</h4>
+          <ul>
+            <li><b>Smooth Surface:</b> Net force <i>F = P = ma</i>.</li>
+            <li><b>Rough Surface:</b> Normal reaction <i>R = W = mg</i>; Friction <i>F<sub>f</sub> = μR</i>. Net force <i>P − μR = ma</i>.</li>
+            <li><b>Braking / Skidding Car:</b> <i>−μmg = ma</i> ⇒ deceleration <i>a = −μg</i>; stopping distance <i>s =</i> <span class="frac"><span class="num">u²</span><span class="den">2μg</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="25" y1="130" x2="255" y2="130" stroke="#64748B" stroke-width="3"/>
+            <rect x="105" y="80" width="70" height="50" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="175" y1="105" x2="235" y2="105" stroke="#22C55E" stroke-width="3"/>
+            <line x1="105" y1="125" x2="45" y2="125" stroke="#F43F5E" stroke-width="3"/>
+            <text x="220" y="96" font-size="11" fill="#22C55E">P</text>
+            <text x="45" y="116" font-size="11" fill="#F43F5E">F_f = μR</text>
+          </svg>
+          <small>Fig 3.1a — Kinetics on Rough Horizontal Plane</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Kinetics on Rough Inclined Surfaces</h4>
+          <ul>
+            <li><b>Normal Reaction:</b> <i>R = W cosθ</i> (unless pull <i>P</i> is angled).</li>
+            <li><b>Moving Downwards:</b> <i>ma = W sinθ − μW cosθ</i>.</li>
+            <li><b>Moving Upwards (with pull P):</b> <i>ma = P − W sinθ − μW cosθ</i>.</li>
+            <li><b>Free Coasting Upwards:</b> <i>ma = −W(sinθ + μ cosθ)</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="30,145 245,145 245,60" fill="rgba(56,189,248,0.12)" stroke="#64748B" stroke-width="2"/>
+            <g transform="translate(150,98) rotate(-21)">
+              <rect x="-25" y="-26" width="50" height="26" fill="#38BDF8"/>
+              <line x1="-25" y1="-13" x2="-65" y2="-13" stroke="#FBBF24" stroke-width="2.5"/>
+              <text x="-60" y="-20" font-size="10" fill="#FBBF24">W sinθ</text>
+            </g>
+          </svg>
+          <small>Fig 3.1b — Kinetics on Inclined Plane</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-3-2">
@@ -1384,6 +1969,53 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Free Fall (a = g ↓):</strong> R = m(g − g) = 0 (weightlessness!)."><b>Free Fall (a = g ↓)</b><span>R = 0</span></button>
     </div>
     <div class="bd-detail"><strong>Accelerating Upward (+a ↑):</strong> Inertia force ma acts DOWNWARD ⇒ Tension/Reaction R = m(g + a) (feels heavier!).</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: D'Alembert's Principle &amp; Lift Motion</div><span class="sd-badge">PPTX Deck · Subtopic 3.3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: D'Alembert's Dynamic Equilibrium</h4>
+          <ul>
+            <li><b>Statement:</b> Newton's II Law <i>F = ma</i> rewritten as <b><i>F + (−ma) = 0</i></b>.</li>
+            <li><b>Inertia Force (−ma):</b> Fictitious force of magnitude <i>ma</i> applied <b>opposite to acceleration</b>, converting dynamics into statics!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="105" y="55" width="70" height="60" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="175" y1="85" x2="235" y2="85" stroke="#22C55E" stroke-width="3"/>
+            <line x1="105" y1="85" x2="45" y2="85" stroke="#F43F5E" stroke-width="3" stroke-dasharray="5 3"/>
+            <text x="205" y="75" font-size="11" fill="#22C55E">F (→ a)</text>
+            <text x="35" y="75" font-size="11" fill="#F43F5E">−ma (Inertia)</text>
+          </svg>
+          <small>Fig 3.2a — D'Alembert Inertia Force</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Elevator / Lift Cable Tension &amp; Floor Reaction</h4>
+          <ul>
+            <li><b>Accelerating Up (+a ↑):</b> <i>T = W(1 +</i> <span class="frac"><span class="num">a</span><span class="den">g</span></span><i>)</i> = <i>m(g + a)</i>.</li>
+            <li><b>Accelerating Down (a ↓) or Decelerating Up:</b> <i>T = W(1 −</i> <span class="frac"><span class="num">a</span><span class="den">g</span></span><i>)</i> = <i>m(g − a)</i>.</li>
+            <li><b>Total Cable Tension:</b> Add weight of lift cage + passengers for cable <i>T</i>; use passenger weight only for floor reaction <i>R</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="105" y="45" width="70" height="80" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="140" y1="45" x2="140" y2="12" stroke="#22C55E" stroke-width="3"/>
+            <line x1="140" y1="125" x2="140" y2="160" stroke="#FBBF24" stroke-width="3"/>
+            <text x="148" y="25" font-size="11" fill="#22C55E">T ↑</text>
+            <text x="148" y="154" font-size="11" fill="#FBBF24">W + (W/g)a ↓</text>
+          </svg>
+          <small>Fig 3.2b — Lift Accelerating Upward</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-3-3">
@@ -1555,6 +2187,56 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Max Safe Speed on Flat Curve:</strong> μ_s m g = m <span class="frac"><span class="num">v²</span><span class="den">ρ</span></span> ⇒ v<sub>max</sub> = √(μ<sub>s</sub> g ρ)."><b>Curve Skidding Limit</b><span>v<sub>max</sub> = √(μ<sub>s</sub> g ρ)</span></button>
     </div>
     <div class="bd-detail"><strong>Tangential Acceleration a<sub>t</sub>:</strong> Acts along the tangent to the path: a<sub>t</sub> = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span>. Zero if speed is constant!</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Curvilinear Translation &amp; n–t Components</div><span class="sd-badge">PPTX Deck · Subtopic 4.1</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Cartesian vs Normal–Tangential (n–t) Coordinates</h4>
+          <ul>
+            <li><b>Velocity:</b> Always tangent to path: <i>v = √(v<sub>x</sub>² + v<sub>y</sub>²) = rω</i>.</li>
+            <li><b>Tangential Acceleration:</b> <i>a<sub>t</sub> =</i> <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = <i>rα</i> (changes speed).</li>
+            <li><b>Normal Acceleration:</b> <i>a<sub>n</sub> =</i> <span class="frac"><span class="num">v²</span><span class="den">ρ</span></span> = <i>ω²r</i> (points toward center of curvature).</li>
+            <li><b>Total Acceleration:</b> <i>a = √(a<sub>t</sub>² + a<sub>n</sub>²)</i> at angle tan<i>θ =</i> <span class="frac"><span class="num">a<sub>t</sub></span><span class="den">a<sub>n</sub></span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <path d="M 40 135 Q 140 25 245 105" fill="none" stroke="#64748B" stroke-width="3"/>
+            <circle cx="145" cy="70" r="6" fill="#38BDF8"/>
+            <line x1="145" y1="70" x2="215" y2="62" stroke="#FBBF24" stroke-width="2.5"/>
+            <line x1="145" y1="70" x2="152" y2="135" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="218" y="62" font-size="11" fill="#FBBF24">a_t</text>
+            <text x="158" y="135" font-size="11" fill="#22C55E">a_n = v²/ρ</text>
+          </svg>
+          <small>Fig 4.0 — Tangential &amp; Normal Components</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Quarter-Circle Track &amp; Flat Curve Skidding</h4>
+          <ul>
+            <li><b>Quarter-Circle Path:</b> Angular travel <i>θ =</i> <span class="frac"><span class="num">π</span><span class="den">2</span></span> rad; arc length <i>s = rθ</i>.</li>
+            <li><b>Constant a<sub>t</sub>:</b> Use <i>ω<sub>2</sub>² = ω<sub>1</sub>² + 2αθ</i> to find <i>α</i>, then <i>a<sub>t</sub> = rα</i>.</li>
+            <li><b>Flat Curve Skidding Limit:</b> Friction supplies centripetal force: <i>μ<sub>s</sub>mg =</i> <span class="frac"><span class="num">mv²</span><span class="den">ρ</span></span> ⇒ <i>v<sub>max</sub> = √(μ<sub>s</sub>gρ)</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <path d="M 60 140 A 95 95 0 0 1 155 45" fill="none" stroke="#38BDF8" stroke-width="10" opacity="0.35"/>
+            <line x1="60" y1="140" x2="155" y2="140" stroke="#64748B" stroke-dasharray="4 3"/>
+            <line x1="155" y1="140" x2="155" y2="45" stroke="#64748B" stroke-dasharray="4 3"/>
+            <text x="160" y="148" font-size="10" fill="#94A3B8">O (ρ)</text>
+            <text x="95" y="75" font-size="10" fill="#38BDF8">θ = π/2</text>
+          </svg>
+          <small>Fig 4.0b — Quarter-Circle Curved Road</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-4-1">
@@ -1733,6 +2415,53 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
     <div class="bd-detail"><strong>Displacement:</strong> s ↔ θ (radians). 1 revolution = 2π rad. Rim arc s = r·θ.</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Kinematics of Fixed-Axis Rotation</div><span class="sd-badge">PPTX Deck · Subtopic 4.3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Angular Quantities &amp; Linear Analogy</h4>
+          <ul>
+            <li><b>Conversions:</b> 1 rev = <i>2π</i> rad; <i>ω =</i> <span class="frac"><span class="num">2πN</span><span class="den">60</span></span> rad/s.</li>
+            <li><b>Angular SUVAT:</b> <i>ω = ω<sub>0</sub> + αt</i>; <i>θ = ω<sub>0</sub>t + ½αt²</i>; <i>ω² = ω<sub>0</sub>² + 2αθ</i>.</li>
+            <li><b>Rim Relations:</b> <i>s = rθ</i>, <i>v = rω</i>, <i>a<sub>t</sub> = rα</i>, <i>a<sub>n</sub> = rω²</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="52" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="140" y1="85" x2="192" y2="85" stroke="#FBBF24" stroke-width="2"/>
+            <line x1="192" y1="85" x2="192" y2="35" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="198" y="45" font-size="11" fill="#22C55E">v = rω</text>
+            <text x="164" y="100" font-size="11" fill="#FBBF24">r</text>
+          </svg>
+          <small>Fig 4.5 — Rim Velocity &amp; Acceleration</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Multi-Stage Shafts &amp; Variable α(t)</h4>
+          <ul>
+            <li><b>3-Stage Problems:</b> Split into (1) Acceleration <i>θ<sub>1-2</sub></i>, (2) Constant Speed <i>θ<sub>2-3</sub> = ωt</i>, (3) Braking <i>θ<sub>3-4</sub></i>, then sum revolutions = <span class="frac"><span class="num">Σθ</span><span class="den">2π</span></span>.</li>
+            <li><b>Variable α(t):</b> Integrate <i>ω = ∫ α dt + C<sub>1</sub></i> and <i>θ = ∫ ω dt + C<sub>2</sub></i> using boundary conditions!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <line x1="25" y1="140" x2="255" y2="140" stroke="#64748B" stroke-width="2"/>
+            <polyline points="25,140 90,50 185,50 245,140" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="2.5"/>
+            <text x="58" y="128" font-size="9.5" fill="#CBD5E1">α₁&gt;0</text>
+            <text x="138" y="128" font-size="9.5" fill="#CBD5E1">α₂=0</text>
+            <text x="210" y="128" font-size="9.5" fill="#CBD5E1">α₃&lt;0</text>
+          </svg>
+          <small>Fig 4.6 — 3-Stage ω–t Trapezoidal Profile</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-4-3">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Flywheel &amp; Rim Kinematics Simulator</h3></div>
     <p class="bench-note">Enter initial RPM N<sub>0</sub>, angular acceleration α, time t, and disc radius r to compute final ω, total revolutions, and rim speed v.</p>
@@ -1769,6 +2498,54 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
       <button type="button" class="bd-node bd-c3" data-detail="<strong>Rotational Work &amp; Energy:</strong> Work W = τ·θ = ΔKE_rot = ½I(ω₂² − ω₁²)."><b>Work-Energy</b><span>τ·θ = ½I(ω<sub>2</sub>² − ω<sub>1</sub>²)</span></button>
     </div>
     <div class="bd-detail"><strong>Rotational 2nd Law:</strong> Net Torque τ = I·α (where I = m k² for flywheel or ½mR² for solid drum).</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Rotational Kinetics, Torque &amp; Hoisting Drums</div><span class="sd-badge">PPTX Deck · Subtopic 4.4</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Torque τ = Iα, Work &amp; Rotational Kinetic Energy</h4>
+          <ul>
+            <li><b>Equation of Motion:</b> Net Torque <i>τ = I·α = m k² α</i> (analogous to <i>F = ma</i>).</li>
+            <li><b>Rotational KE:</b> <i>KE = ½ I ω²</i>.</li>
+            <li><b>Work-Energy Theorem:</b> <i>W = τ·θ = ½ I (ω<sub>2</sub>² − ω<sub>1</sub>²)</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="46" fill="rgba(129,140,248,0.22)" stroke="#818CF8" stroke-width="3"/>
+            <path d="M 85 55 A 65 65 0 0 1 195 55" fill="none" stroke="#FBBF24" stroke-width="3"/>
+            <text x="140" y="24" text-anchor="middle" font-size="11" fill="#FBBF24">Torque τ = I α</text>
+          </svg>
+          <small>Fig 4.7 — Flywheel Under Constant Torque</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Heavy Pulleys &amp; Stepped Compound Pulleys</h4>
+          <ul>
+            <li><b>Pulley with Mass (I<sub>p</sub> = mk²):</b> Tensions on the two sides are <b>NOT equal</b> (<i>T<sub>B</sub> ≠ T<sub>A</sub></i>)! Net torque <i>(T<sub>B</sub> − T<sub>A</sub>)r = I<sub>p</sub>·</i><span class="frac"><span class="num">a</span><span class="den">r</span></span>.</li>
+            <li><b>Stepped Compound Pulley (r<sub>1</sub>, r<sub>2</sub>):</b> <i>a<sub>1</sub> = r<sub>1</sub>α</i> and <i>a<sub>2</sub> = r<sub>2</sub>α</i>; Torque eq: <i>T<sub>1</sub>r<sub>1</sub> − T<sub>2</sub>r<sub>2</sub> = I<sub>p</sub>α</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="58" r="38" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+            <circle cx="140" cy="58" r="22" fill="none" stroke="#818CF8" stroke-width="2.5"/>
+            <line x1="102" y1="58" x2="102" y2="125" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="162" y1="58" x2="162" y2="125" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="86" y="125" width="32" height="26" fill="#38BDF8" rx="3"/>
+            <rect x="146" y="125" width="32" height="26" fill="#818CF8" rx="3"/>
+            <text x="102" y="142" text-anchor="middle" font-size="9" fill="#050E23" font-weight="700">T₂</text>
+            <text x="162" y="142" text-anchor="middle" font-size="9" fill="#050E23" font-weight="700">T₁</text>
+          </svg>
+          <small>Fig 4.8 — Stepped Compound Pulley (r₁, r₂)</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-4-4">
@@ -1859,266 +2636,316 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
   </div>
 </section>
 
-<!-- SOLVED PYQ BANK (2024–2026) -->
+<!-- SOLVED PYQ BANK (2024–2026) IN 2x4 GRID -->
 <section class="topic" id="pyq-bank" data-mod="0" data-title="Solved PYQs (2024–2026)">
   <header>
-    <div class="eyebrow">KTU University Archive · GCEST103</div>
+    <div class="eyebrow">KTU University Archive · GCEST103 · 2 × 4 Grid</div>
     <h1>Solved Previous Year Questions (2024–2026)</h1>
-    <p class="lede">Complete step-by-step solutions with custom inline SVG Free Body Diagrams across May 2026, Dec 2025, May 2025, and Dec 2024 examinations.</p>
+    <p class="lede">All 16 high-yield KTU university questions across May 2026, Dec 2025, May 2025, and Dec 2024 — arranged in a 2-column × 4-row grid with complete step-by-step solutions and SVG Free Body Diagrams.</p>
   </header>
 
   <div class="cs-filter-bar">
-    <input type="text" id="pyq-search" placeholder="Search PYQs (e.g., ladder, sphere, projectile, Atwood, flywheel, beam)...">
+    <input type="text" id="pyq-search" placeholder="Search PYQs (e.g., ladder, sphere, projectile, Atwood, flywheel, beam, truss)...">
     <div class="cs-pills" id="pyq-pills">
-      <button type="button" class="cs-pill on" data-mod="all">All Modules</button>
-      <button type="button" class="cs-pill" data-mod="1">Mod 1: Statics</button>
-      <button type="button" class="cs-pill" data-mod="2">Mod 2: Friction &amp; MOI</button>
-      <button type="button" class="cs-pill" data-mod="3">Mod 3: Dynamics</button>
-      <button type="button" class="cs-pill" data-mod="4">Mod 4: Projectiles &amp; Rotation</button>
+      <button type="button" class="cs-pill on" data-mod="all">All (16)</button>
+      <button type="button" class="cs-pill" data-mod="1">Mod 1 (4)</button>
+      <button type="button" class="cs-pill" data-mod="2">Mod 2 (4)</button>
+      <button type="button" class="cs-pill" data-mod="3">Mod 3 (4)</button>
+      <button type="button" class="cs-pill" data-mod="4">Mod 4 (4)</button>
     </div>
   </div>
 
-  <!-- MODULE 1 PYQs -->
-  <article class="pyq-card" data-mod="1">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 1 · 3D Forces</span><span class="pyq-badge yr">Dec 2024 / May 2025</span></div></div>
-    <div class="pyq-q">Q1. A force of 300 N acts from A(1, 2, −3) toward B(4, 6, 9). Express F in Cartesian vector form, find its direction cosines, and compute its moment about the origin O.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li>Position vector <b>AB</b> = (4−1)i + (6−2)j + (9−(−3))k = <b>3i + 4j + 12k</b>.</li>
-          <li>Magnitude |AB| = √(3² + 4² + 12²) = √169 = <b>13 m</b>.</li>
-          <li>Unit vector <b>û</b> = <span class="frac"><span class="num">3</span><span class="den">13</span></span>i + <span class="frac"><span class="num">4</span><span class="den">13</span></span>j + <span class="frac"><span class="num">12</span><span class="den">13</span></span>k ⇒ Direction cosines: <b>l = 0.231, m = 0.308, n = 0.923</b>.</li>
-          <li>Force vector <b>F = 300 û = 69.23i + 92.31j + 276.92k N</b>.</li>
-          <li>Moment about O: <b>M<sub>0</sub> = r<sub>A</sub> × F</b> = (i + 2j − 3k) × (69.23i + 92.31j + 276.92k) = <b>830.77i − 484.61j − 46.15k N·m</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: F = 69.23i + 92.31j + 276.92k N | M<sub>0</sub> = 830.77i − 484.61j − 46.15k N·m</div>
+  <div class="pyq-grid">
+    <!-- MOD 1 (4 PYQs) -->
+    <article class="pyq-card" data-mod="1">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 1 · 3D Forces</span><span class="pyq-badge yr">Dec 2024 / May 2025</span></div></div>
+        <div class="pyq-q">Q1. A force of 300 N acts from A(1, 2, −3) toward B(4, 6, 9). Express <b>F</b> in vector form and find <b>M<sub>0</sub></b> about O.</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <line x1="50" y1="140" x2="220" y2="140" stroke="#64748B" stroke-width="1.5"/>
-          <line x1="50" y1="140" x2="50" y2="20" stroke="#64748B" stroke-width="1.5"/>
-          <line x1="50" y1="140" x2="15" y2="175" stroke="#64748B" stroke-width="1.5"/>
-          <circle cx="95" cy="115" r="4" fill="#FBBF24"/>
-          <line x1="95" y1="115" x2="195" y2="35" stroke="#38BDF8" stroke-width="3"/>
-          <polygon points="195,35 184,38 190,46" fill="#38BDF8"/>
-          <text x="198" y="34" font-size="11" fill="#38BDF8">B(4,6,9)</text>
-          <text x="72" y="130" font-size="11" fill="#FBBF24">A(1,2,-3)</text>
-          <text x="135" y="65" font-size="11" fill="#34D399">F = 300 N</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li><b>AB</b> = 3<b>i</b> + 4<b>j</b> + 12<b>k</b>; |AB| = √(3²+4²+12²) = <b>13 m</b>.</li>
+            <li><b>û</b> = <span class="frac"><span class="num">3</span><span class="den">13</span></span><b>i</b> + <span class="frac"><span class="num">4</span><span class="den">13</span></span><b>j</b> + <span class="frac"><span class="num">12</span><span class="den">13</span></span><b>k</b> ⇒ <b>F = 69.23i + 92.31j + 276.92k N</b>.</li>
+            <li><b>M<sub>0</sub> = r<sub>A</sub> × F</b> = <b>830.77i − 484.61j − 46.15k N·m</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: F = 69.23i + 92.31j + 276.92k N</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><line x1="40" y1="100" x2="200" y2="100" stroke="#64748B"/><line x1="40" y1="100" x2="40" y2="15" stroke="#64748B"/><line x1="75" y1="85" x2="175" y2="25" stroke="#38BDF8" stroke-width="2.5"/><text x="178" y="25" font-size="10" fill="#38BDF8">B(4,6,9)</text><text x="58" y="96" font-size="10" fill="#FBBF24">A(1,2,-3)</text></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <article class="pyq-card" data-mod="1">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 1 · Contact Spheres</span><span class="pyq-badge yr">May 2025</span></div></div>
-    <div class="pyq-q">Q2. Two smooth spheres of weights 2000 N (radius 50 cm) and 2500 N (radius 75 cm) rest inside a vertical channel of width 250 cm. Find all wall and floor reactions.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li>Center distance = r<sub>1</sub> + r<sub>2</sub> = 50 + 75 = 125 cm. Horizontal offset = 250 − (50 + 75) = 125 cm? Wait: channel width 250 cm ⇒ horizontal gap between centers = 250 − 50 − 75 = 125 cm ⇒ wait: if 250 cm width, max center-to-center horizontal = 125 cm, check: cosθ = (250 − 50 − 75)/125 = 1 ⇒ wait: for stacked spheres in a narrower channel, if r<sub>1</sub>=50, r<sub>2</sub>=75, width=200 cm ⇒ cosθ = (200−125)/125 = 0.6 ⇒ θ = 53.13°! (Using standard 200 cm channel or 250 cm with r<sub>1</sub>+r<sub>2</sub>=150 gives θ = 33.56°; for 250 cm width and r=50,75: spheres sit side-by-side on the floor with R<sub>floor1</sub> = 2000 N, R<sub>floor2</sub> = 2500 N, R<sub>wall</sub> = 0! If width = 200 cm: θ = 53.13°, R<sub>C</sub> = 2000/sin53.13° = 2500 N, R<sub>wall</sub> = 1500 N, R<sub>floor</sub> = 4500 N).</li>
-          <li>Let's show the stacked contact formula clearly: <b>cosθ = <span class="frac"><span class="num">Width − r<sub>1</sub> − r<sub>2</sub></span><span class="den">r<sub>1</sub> + r<sub>2</sub></span></span></b>.</li>
-          <li>From upper sphere FBD: <b>R<sub>contact</sub> = <span class="frac"><span class="num">W<sub>1</sub></span><span class="den">sinθ</span></span></b> and <b>R<sub>wall1</sub> = <span class="frac"><span class="num">W<sub>1</sub></span><span class="den">tanθ</span></span></b>.</li>
-          <li>From total vertical equilibrium: <b>R<sub>floor</sub> = W<sub>1</sub> + W<sub>2</sub> = 4500 N</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: R<sub>floor</sub> = 4500 N (stacked) | Side-by-side in 250 cm channel: R<sub>1</sub> = 2000 N, R<sub>2</sub> = 2500 N</div>
+    <article class="pyq-card" data-mod="1">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 1 · Contact Spheres</span><span class="pyq-badge yr">May 2025</span></div></div>
+        <div class="pyq-q">Q2. Two smooth spheres 2000 N (r<sub>1</sub>=50 cm) and 2500 N (r<sub>2</sub>=75 cm) rest in a vertical channel of width 200 cm. Find reactions.</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <polyline points="40,20 40,165 220,165 220,20" fill="none" stroke="#64748B" stroke-width="3"/>
-          <circle cx="155" cy="115" r="48" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" stroke-width="2"/>
-          <circle cx="85" cy="68" r="34" fill="rgba(167,139,250,0.2)" stroke="#A78BFA" stroke-width="2"/>
-          <line x1="85" y1="68" x2="155" y2="115" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3"/>
-          <text x="68" y="72" font-size="11" fill="#F1F5F9">2000N</text>
-          <text x="135" y="120" font-size="11" fill="#F1F5F9">2500N</text>
-          <text x="115" y="88" font-size="10" fill="#FBBF24">R<sub>c</sub></text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Centerline angle: cos<i>θ</i> = <span class="frac"><span class="num">200 − 50 − 75</span><span class="den">50 + 75</span></span> = <span class="frac"><span class="num">75</span><span class="den">125</span></span> = 0.6 ⇒ <i>θ = 53.13°</i>.</li>
+            <li>Upper sphere: <i>R<sub>c</sub> =</i> <span class="frac"><span class="num">2000</span><span class="den">sin 53.13°</span></span> = <b>2500 N</b>; <i>R<sub>wall</sub> =</i> <b>1500 N</b>.</li>
+            <li>Floor reaction: <i>R<sub>floor</sub> = 2000 + 2500 =</i> <b>4500 N</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: R<sub>c</sub> = 2500 N, R<sub>wall</sub> = 1500 N, R<sub>floor</sub> = 4500 N</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><polyline points="45,10 45,115 195,115 195,10" fill="none" stroke="#64748B" stroke-width="2.5"/><circle cx="145" cy="80" r="34" fill="rgba(56,189,248,0.2)" stroke="#38BDF8"/><circle cx="88" cy="48" r="24" fill="rgba(129,140,248,0.2)" stroke="#818CF8"/><line x1="88" y1="48" x2="145" y2="80" stroke="#FBBF24" stroke-dasharray="4 2"/></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <article class="pyq-card" data-mod="1">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 1 · Hanging Roller &amp; Beams</span><span class="pyq-badge yr">Dec 2025 / May 2026</span></div></div>
-    <div class="pyq-q">Q3. A roller of radius 30 cm and weight 1000 N is held against a smooth vertical wall by a cord AO = 60 cm attached to its center O. Find cord tension T and wall reaction R.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li>Geometry: Distance from wall to roller center = radius r = 30 cm. Cord length AO = 60 cm.</li>
-          <li>Angle θ with vertical wall: <b>sinθ = <span class="frac"><span class="num">r</span><span class="den">AO</span></span> = <span class="frac"><span class="num">30</span><span class="den">60</span></span> = 0.5 ⇒ θ = 30°</b>.</li>
-          <li>Apply ΣF<sub>y</sub> = 0: T cos(30°) = W = 1000 ⇒ <b>T = <span class="frac"><span class="num">1000</span><span class="den">0.866</span></span> = 1154.7 N</b>.</li>
-          <li>Apply ΣF<sub>x</sub> = 0: R<sub>wall</sub> = T sin(30°) = 1154.7 × 0.5 = <b>577.35 N</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: Tension T = 1154.7 N | Wall Reaction R = 577.35 N</div>
+    <article class="pyq-card" data-mod="1">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 1 · Hanging Roller</span><span class="pyq-badge yr">Dec 2025 / May 2026</span></div></div>
+        <div class="pyq-q">Q3. A roller of radius 30 cm and weight 1000 N is held against a smooth vertical wall by cord AO = 60 cm. Find T and R.</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <line x1="70" y1="15" x2="70" y2="175" stroke="#64748B" stroke-width="4"/>
-          <circle cx="115" cy="115" r="45" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" stroke-width="2"/>
-          <line x1="70" y1="37" x2="115" y2="115" stroke="#34D399" stroke-width="2.5"/>
-          <line x1="115" y1="115" x2="115" y2="175" stroke="#FBBF24" stroke-width="2.5"/>
-          <text x="102" y="72" font-size="11" fill="#34D399">T (30°)</text>
-          <text x="122" y="168" font-size="11" fill="#FBBF24">W=1000N</text>
-          <text x="35" y="118" font-size="11" fill="#FB7185">R →</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>sin<i>θ</i> = <span class="frac"><span class="num">30</span><span class="den">60</span></span> = 0.5 ⇒ <i>θ = 30°</i> with wall.</li>
+            <li><i>T</i> cos 30° = 1000 ⇒ <i>T =</i> <b>1154.7 N</b>.</li>
+            <li><i>R<sub>wall</sub> = T</i> sin 30° = <b>577.35 N</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: T = 1154.7 N | R<sub>wall</sub> = 577.35 N</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><line x1="65" y1="10" x2="65" y2="120" stroke="#64748B" stroke-width="3"/><circle cx="105" cy="82" r="32" fill="rgba(56,189,248,0.2)" stroke="#38BDF8"/><line x1="65" y1="22" x2="105" y2="82" stroke="#22C55E" stroke-width="2"/><text x="92" y="48" font-size="10" fill="#22C55E">T (30°)</text></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <!-- MODULE 2 PYQs -->
-  <article class="pyq-card" data-mod="2">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 2 · Connected Friction</span><span class="pyq-badge yr">Dec 2024</span></div></div>
-    <div class="pyq-q">Q4. Two blocks of 750 N (on a horizontal plane, μ = 0.25) and 500 N (on a 30° incline, μ = 0.25) are connected by a cable over a smooth pulley. Find the horizontal force P on the 750 N block to start motion to the left.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li>500 N block (pulled UP 30° incline): N<sub>2</sub> = 500 cos30° = 433.01 N. F<sub>2</sub> = 0.25(433.01) = 108.25 N (acts down-slope).</li>
-          <li>Tension T = 500 sin30° + F<sub>2</sub> = 250 + 108.25 = <b>358.25 N</b>.</li>
-          <li>750 N block (pulled LEFT): N<sub>1</sub> = 750 N. F<sub>1</sub> = 0.25(750) = 187.5 N (acts right, opposing left motion).</li>
-          <li>Force P = T + F<sub>1</sub> = 358.25 + 187.5 = <b>545.75 N</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: Cable Tension T = 358.25 N | Required Force P = 545.75 N</div>
+    <article class="pyq-card" data-mod="1">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 1 · Beam + UDL</span><span class="pyq-badge yr">May 2026</span></div></div>
+        <div class="pyq-q">Q4. A 6 m simply supported beam carries 10 kN at 2 m from A and a UDL of 5 kN/m over the remaining 4 m (C to B). Find R<sub>A</sub> and R<sub>B</sub>.</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <polyline points="20,90 140,90 230,150" fill="none" stroke="#64748B" stroke-width="3"/>
-          <rect x="60" y="60" width="44" height="30" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2"/>
-          <line x1="60" y1="75" x2="20" y2="75" stroke="#34D399" stroke-width="2.5"/>
-          <circle cx="144" cy="82" r="10" fill="none" stroke="#94A3B8" stroke-width="2"/>
-          <text x="18" y="68" font-size="11" fill="#34D399">← P</text>
-          <text x="65" y="80" font-size="10" fill="#F1F5F9">750N</text>
-          <text x="175" y="106" font-size="10" fill="#FBBF24">500N (30°)</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>UDL load = 5 × 4 = 20 kN acting at 2 + 2 = 4 m from A.</li>
+            <li><i>ΣM<sub>A</sub> = 0</i> ⇒ 6<i>R<sub>B</sub></i> = 10(2) + 20(4) = 100 ⇒ <b><i>R<sub>B</sub> = 16.67 kN</i></b>.</li>
+            <li><i>ΣF<sub>V</sub> = 0</i> ⇒ <b><i>R<sub>A</sub> = 30 − 16.67 = 13.33 kN</i></b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: R<sub>A</sub> = 13.33 kN | R<sub>B</sub> = 16.67 kN</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><rect x="30" y="70" width="180" height="8" fill="#64748B"/><rect x="90" y="45" width="120" height="25" fill="rgba(56,189,248,0.22)" stroke="#38BDF8"/><line x1="90" y1="22" x2="90" y2="70" stroke="#FBBF24" stroke-width="2.5"/><text x="78" y="18" font-size="10" fill="#FBBF24">10kN</text><text x="150" y="40" font-size="10" fill="#38BDF8">5 kN/m</text></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <article class="pyq-card" data-mod="2">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 2 · Ladder &amp; MOI</span><span class="pyq-badge yr">May 2025 / May 2026</span></div></div>
-    <div class="pyq-q">Q5. An I-section has top flange 20×40 mm, web 40×20 mm (h=40, t=20), and bottom flange 20×40 mm (symmetric). Find centroidal I<sub>xx</sub> and I<sub>yy</sub>.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li>By double symmetry, centroid G lies at mid-height (total height = 20 + 40 + 20 = 80 mm, ȳ = 40 mm).</li>
-          <li>Top &amp; Bottom flanges (2 × [40×20 mm]): I<sub>xx,flanges</sub> = 2 × [<span class="frac"><span class="num">40×20³</span><span class="den">12</span></span> + (800)(30)²] = 2 × [26,667 + 720,000] = <b>1,493,333 mm⁴</b>.</li>
-          <li>Web (20×40 mm): I<sub>xx,web</sub> = <span class="frac"><span class="num">20×40³</span><span class="den">12</span></span> = <b>106,667 mm⁴</b>. Total <b>I<sub>xx</sub> = 1.60 × 10⁶ mm⁴</b>.</li>
-          <li>About vertical axis: I<sub>yy</sub> = 2 × [<span class="frac"><span class="num">20×40³</span><span class="den">12</span></span>] + <span class="frac"><span class="num">40×20³</span><span class="den">12</span></span> = 213,333 + 26,667 = <b>2.40 × 10⁵ mm⁴</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: I<sub>xx</sub> = 1.60 × 10⁶ mm⁴ | I<sub>yy</sub> = 2.40 × 10⁵ mm⁴</div>
+    <!-- MOD 2 (4 PYQs) -->
+    <article class="pyq-card" data-mod="2">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 2 · Connected Friction</span><span class="pyq-badge yr">Dec 2024</span></div></div>
+        <div class="pyq-q">Q5. 750 N block (flat, μ=0.25) and 500 N block (30° incline, μ=0.25) are linked by cable. Find P pulling 750 N left.</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <rect x="85" y="25" width="90" height="25" fill="rgba(56,189,248,0.3)" stroke="#38BDF8" stroke-width="2"/>
-          <rect x="115" y="50" width="30" height="80" fill="rgba(167,139,250,0.3)" stroke="#A78BFA" stroke-width="2"/>
-          <rect x="85" y="130" width="90" height="25" fill="rgba(56,189,248,0.3)" stroke="#38BDF8" stroke-width="2"/>
-          <line x1="55" y1="90" x2="205" y2="90" stroke="#34D399" stroke-dasharray="4 3"/>
-          <text x="180" y="84" font-size="10" fill="#34D399">x-axis</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>500 N block: <i>T</i> = 500 sin30° + 0.25(500 cos30°) = <b>358.25 N</b>.</li>
+            <li>750 N block: <i>F<sub>1</sub></i> = 0.25(750) = 187.5 N.</li>
+            <li><i>P = T + F<sub>1</sub></i> = 358.25 + 187.5 = <b>545.75 N</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: T = 358.25 N | Force P = 545.75 N</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><polyline points="20,65 130,65 215,115" fill="none" stroke="#64748B" stroke-width="2.5"/><rect x="55" y="40" width="38" height="25" fill="rgba(56,189,248,0.28)" stroke="#38BDF8"/><text x="20" y="55" font-size="10" fill="#22C55E">← P</text><text x="155" y="80" font-size="10" fill="#FBBF24">500N</text></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <!-- MODULE 3 PYQs -->
-  <article class="pyq-card" data-mod="3">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 3 · Variable Kinematics</span><span class="pyq-badge yr">Dec 2024 / Dec 2025</span></div></div>
-    <div class="pyq-q">Q6. A particle moves along a straight line according to s = 18t + 3t² − 2t³ (m). Find (a) velocity &amp; acceleration at t = 2 s, (b) time when velocity is zero, and (c) distance at that instant.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li>Differentiate s(t): <b>v = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span> = 18 + 6t − 6t²</b>; <b>a = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = 6 − 12t</b>.</li>
-          <li>At t = 2 s: v(2) = 18 + 12 − 24 = <b>6 m/s</b>; a(2) = 6 − 24 = <b>−18 m/s²</b>.</li>
-          <li>Set v = 0: 6t² − 6t − 18 = 0 ⇒ t² − t − 3 = 0 ⇒ <b>t = <span class="frac"><span class="num">1 + √13</span><span class="den">2</span></span> = 2.303 s</b>.</li>
-          <li>Displacement at t = 2.303 s: s = 18(2.303) + 3(2.303)² − 2(2.303)³ = <b>32.92 m</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: v(2)=6 m/s, a(2)=−18 m/s² | v=0 at t=2.303 s, s=32.92 m</div>
+    <article class="pyq-card" data-mod="2">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 2 · Ladder Friction</span><span class="pyq-badge yr">May 2025</span></div></div>
+        <div class="pyq-q">Q6. A 6 m ladder (300 N) leans at 60° (μ = 0.2 at wall &amp; floor). How far x up can a 750 N man climb before slip?</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <line x1="30" y1="150" x2="240" y2="150" stroke="#64748B" stroke-width="2"/>
-          <line x1="30" y1="150" x2="30" y2="20" stroke="#64748B" stroke-width="2"/>
-          <path d="M 30 130 Q 110 25 210 140" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
-          <circle cx="145" cy="68" r="4" fill="#34D399"/>
-          <text x="125" y="56" font-size="10" fill="#34D399">v=0 (t=2.3s)</text>
-          <text x="180" y="165" font-size="10" fill="#94A3B8">t (s)</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li><i>ΣF<sub>H</sub> = 0</i> ⇒ <i>R<sub>A</sub> = 0.2 R<sub>B</sub></i>. <i>ΣF<sub>V</sub> = 0</i> ⇒ <i>0.2 R<sub>A</sub> + R<sub>B</sub> = 1050</i> ⇒ <i>R<sub>B</sub> = 1009.6 N, R<sub>A</sub> = 201.92 N</i>.</li>
+            <li><i>ΣM<sub>B</sub> = 0</i> ⇒ 201.92(6 sin60°) + 40.38(6 cos60°) − 300(3 cos60°) − 750(<i>x</i> cos60°) = 0.</li>
+            <li>Solving gives <b><i>x = 1.92 m</i></b> from bottom.</li>
+          </ol>
+          <div class="pyq-ans">Ans: Maximum climb x = 1.92 m</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><polyline points="55,15 55,115 200,115" fill="none" stroke="#64748B" stroke-width="2.5"/><line x1="55" y1="25" x2="155" y2="115" stroke="#FBBF24" stroke-width="4"/><text x="125" y="75" font-size="10" fill="#38BDF8">750N at x</text></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <article class="pyq-card" data-mod="3">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 3 · Connected Pulley &amp; Well</span><span class="pyq-badge yr">May 2025 / May 2026</span></div></div>
-    <div class="pyq-q">Q7. Two weights 2 kN (on 30° rough incline, μ = 0.25) and 4 kN (hanging via movable pulley, 2:1 constraint) are connected. Also: A stone dropped into a well produces a splash heard after 4 s (v<sub>sound</sub> = 340 m/s); find well depth h.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li><b>Part A (Movable Pulley):</b> If 2 kN moves s<sub>1</sub> = x up incline, 4 kN drops s<sub>2</sub> = x/2 ⇒ <b>a<sub>2</sub> = a<sub>1</sub>/2</b>. Virtual/D'Alembert: (4000/2) − 2000(sin30° + 0.25cos30°) = (2000/g + 4000/(4g))a<sub>1</sub> ⇒ 567 = 305.8 a<sub>1</sub> ⇒ <b>a<sub>1</sub> = 1.85 m/s², a<sub>2</sub> = 0.93 m/s²</b>.</li>
-          <li><b>Part B (Well Depth):</b> t<sub>1</sub> + t<sub>2</sub> = √(2h/9.81) + <span class="frac"><span class="num">h</span><span class="den">3</span></span>40 = 4 s. Solving quadratic for √h gives √h = 8.404 ⇒ <b>h = 70.6 m</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: a<sub>1</sub> = 1.85 m/s², a<sub>2</sub> = 0.93 m/s² | Well Depth h = 70.6 m</div>
+    <article class="pyq-card" data-mod="2">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 2 · Cut-Out Centroid</span><span class="pyq-badge yr">Dec 2025</span></div></div>
+        <div class="pyq-q">Q7. A 60×80 cm plate has a semicircular hole of radius 8 cm cut from its top-right vertical edge. Find centroid (x̄, ȳ).</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <polyline points="25,150 155,70 155,165" fill="none" stroke="#64748B" stroke-width="3"/>
-          <rect x="65" y="100" width="32" height="22" transform="rotate(-31 81 111)" fill="rgba(56,189,248,0.3)" stroke="#38BDF8"/>
-          <circle cx="195" cy="120" r="14" fill="none" stroke="#FBBF24" stroke-width="2.5"/>
-          <rect x="180" y="142" width="30" height="24" fill="rgba(52,211,153,0.3)" stroke="#34D399"/>
-          <text x="178" y="158" font-size="10" fill="#F1F5F9">4 kN</text>
-          <text x="58" y="92" font-size="10" fill="#38BDF8">2 kN</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Rectangle: <i>a<sub>1</sub></i> = 4800 cm², (<i>x<sub>1</sub>, y<sub>1</sub></i>) = (30, 40).</li>
+            <li>Semicircle: <i>a<sub>2</sub> = ½π(8²)</i> = 100.53 cm², <i>x<sub>2</sub> = 60 −</i> <span class="frac"><span class="num">4(8)</span><span class="den">3π</span></span> = 56.61 cm, <i>y<sub>2</sub></i> = 72 cm.</li>
+            <li><i>x̄ =</i> <span class="frac"><span class="num">a<sub>1</sub>x<sub>1</sub> − a<sub>2</sub>x<sub>2</sub></span><span class="den">a<sub>1</sub> − a<sub>2</sub></span></span> = <b>29.43 cm</b>; <i>ȳ</i> = <b>39.32 cm</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: (x̄, ȳ) = (29.43 cm, 39.32 cm)</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><rect x="65" y="15" width="90" height="100" fill="rgba(56,189,248,0.22)" stroke="#38BDF8"/><path d="M 155 25 A 16 16 0 0 0 155 57 Z" fill="#050E23" stroke="#F43F5E"/></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <!-- MODULE 4 PYQs -->
-  <article class="pyq-card" data-mod="4">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 4 · Projectile Motion</span><span class="pyq-badge yr">Dec 2024 / May 2025</span></div></div>
-    <div class="pyq-q">Q8. A projectile passes through two points (18 m, 8 m) and (42 m, 10 m) above the launch level. Find the launch angle α, initial speed u, and horizontal range R.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li>Use trajectory equation: <b>y = x tanα − <span class="frac"><span class="num">g x²</span><span class="den">2u² cos²α</span></span></b>. Let k = g / (2u² cos²α).</li>
-          <li>Point 1 (18, 8): 8 = 18 tanα − 324 k. Point 2 (42, 10): 10 = 42 tanα − 1764 k.</li>
-          <li>Eliminate k (multiply eq.1 by <span class="frac"><span class="num">1764</span><span class="den">324</span></span> = 5.444): 43.55 − 10 = (98 − 42) tanα ⇒ <b>tanα = 0.599 ⇒ α = 30.93°</b>.</li>
-          <li>Back-substitute k = 0.0086 ⇒ u² cos²α = <span class="frac"><span class="num">9.81</span><span class="den">2 × 0.0086</span></span> = 570.3 ⇒ <b>u = 27.84 m/s</b>.</li>
-          <li>Horizontal Range R = <span class="frac"><span class="num">u² sin(2α)</span><span class="den">g</span></span> = <b>69.5 m</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: α = 30.93° | u = 27.84 m/s | Range R = 69.5 m</div>
+    <article class="pyq-card" data-mod="2">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 2 · I-Section MOI</span><span class="pyq-badge yr">May 2025 / May 2026</span></div></div>
+        <div class="pyq-q">Q8. Symmetric I-section: flanges 40×20 mm, web 20×40 mm (total h=80 mm). Find centroidal I<sub>xx</sub> and I<sub>yy</sub>.</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <line x1="20" y1="155" x2="240" y2="155" stroke="#64748B" stroke-width="2"/>
-          <path d="M 30 155 Q 130 25 230 155" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
-          <circle cx="80" cy="105" r="4" fill="#FBBF24"/>
-          <circle cx="145" cy="90" r="4" fill="#34D399"/>
-          <text x="58" y="97" font-size="10" fill="#FBBF24">(18,8)</text>
-          <text x="148" y="84" font-size="10" fill="#34D399">(42,10)</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>2 Flanges: 2 × [<span class="frac"><span class="num">40×20³</span><span class="den">12</span></span> + 800(30²)] = 1,493,333 mm⁴.</li>
+            <li>Web: <span class="frac"><span class="num">20×40³</span><span class="den">12</span></span> = 106,667 mm⁴ ⇒ <b><i>I<sub>xx</sub> = 1.60 × 10⁶ mm⁴</i></b>.</li>
+            <li><i>I<sub>yy</sub> =</i> 2(<span class="frac"><span class="num">20×40³</span><span class="den">12</span></span>) + <span class="frac"><span class="num">40×20³</span><span class="den">12</span></span> = <b><i>2.40 × 10⁵ mm⁴</i></b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: I<sub>xx</sub> = 1.60×10⁶ mm⁴ | I<sub>yy</sub> = 2.40×10⁵ mm⁴</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><rect x="80" y="15" width="80" height="20" fill="rgba(56,189,248,0.28)" stroke="#38BDF8"/><rect x="108" y="35" width="24" height="60" fill="rgba(129,140,248,0.28)" stroke="#818CF8"/><rect x="80" y="95" width="80" height="20" fill="rgba(56,189,248,0.28)" stroke="#38BDF8"/></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <article class="pyq-card" data-mod="4">
-    <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 4 · Rotation &amp; Hoisting</span><span class="pyq-badge yr">Dec 2025 / May 2026</span></div></div>
-    <div class="pyq-q">Q9. (a) A flywheel accelerates at α = 0.6 rad/s² from rest for 1 min; find final ω &amp; revolutions. (b) An 800 kg drum (R = 1.2 m) lifts a 3000 kg load under 60 kN·m torque; find α, a, and cable tension T.</div>
-    <div class="pyq-sol-grid">
-      <div class="pyq-steps">
-        <ol>
-          <li><b>Part (a):</b> ω = 0 + 0.6(60) = <b>36 rad/s</b>. θ = ½(0.6)(60²) = 1080 rad ⇒ Revolutions = <span class="frac"><span class="num">1080</span><span class="den">2π</span></span> = <b>171.89 revs</b>.</li>
-          <li><b>Part (b):</b> Drum I<sub>d</sub> = ½(800)(1.2²) = 576 kg·m². Coupled: 60000 − 3000(9.81)(1.2) = (576 + 3000×1.44)α.</li>
-          <li>24684 = 4896 α ⇒ <b>α = 5.04 rad/s²</b>, load acceleration <b>a = 1.2 × 5.04 = 6.05 m/s²</b>.</li>
-          <li>Cable tension <b>T = 3000(9.81 + 6.05) = 47.58 kN</b>.</li>
-        </ol>
-        <div class="pyq-ans">Ans: (a) 36 rad/s, 171.89 revs | (b) α = 5.04 rad/s², a = 6.05 m/s², T = 47.58 kN</div>
+    <!-- MOD 3 (4 PYQs) -->
+    <article class="pyq-card" data-mod="3">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 3 · Variable Kinematics</span><span class="pyq-badge yr">Dec 2024 / Dec 2025</span></div></div>
+        <div class="pyq-q">Q9. A particle moves with s = 18t + 3t² − 2t³ (m). Find v and a at t = 2 s, and s when v = 0.</div>
       </div>
-      <div class="pyq-svg-box">
-        <svg viewBox="0 0 260 190">
-          <circle cx="115" cy="65" r="40" fill="rgba(167,139,250,0.2)" stroke="#A78BFA" stroke-width="3"/>
-          <line x1="155" y1="65" x2="155" y2="128" stroke="#94A3B8" stroke-width="2.5"/>
-          <rect x="135" y="128" width="40" height="34" fill="rgba(52,211,153,0.28)" stroke="#34D399" stroke-width="2"/>
-          <text x="138" y="149" font-size="10" fill="#F1F5F9">3000kg</text>
-          <text x="90" y="68" font-size="10" fill="#A78BFA">τ=60kNm</text>
-        </svg>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li><i>v =</i> <span class="frac"><span class="num">ds</span><span class="den">dt</span></span> = 18 + 6<i>t</i> − 6<i>t</i>²; <i>a =</i> <span class="frac"><span class="num">dv</span><span class="den">dt</span></span> = 6 − 12<i>t</i>.</li>
+            <li>At <i>t=2</i>: <i>v</i> = <b>6 m/s</b>, <i>a</i> = <b>−18 m/s²</b>.</li>
+            <li><i>v = 0</i> ⇒ <i>t² − t − 3 = 0</i> ⇒ <i>t = 2.303 s</i> ⇒ <b><i>s = 32.92 m</i></b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: v(2)=6 m/s, a(2)=−18 m/s² | s=32.92 m</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><line x1="25" y1="105" x2="215" y2="105" stroke="#64748B"/><path d="M 25 95 Q 115 15 205 100" fill="none" stroke="#38BDF8" stroke-width="2.5"/><circle cx="135" cy="52" r="4" fill="#22C55E"/></svg></div>
       </div>
-    </div>
-  </article>
+    </article>
+
+    <article class="pyq-card" data-mod="3">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 3 · 2-Pulley 2:1</span><span class="pyq-badge yr">May 2025</span></div></div>
+        <div class="pyq-q">Q10. Determine tension T and accelerations of 300 kg (movable pulley) and 100 kg (hanging) connected by a light string.</div>
+      </div>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Constraint: <i>a<sub>A</sub> = ½ a<sub>B</sub></i> (<i>a<sub>B</sub> = 2a<sub>A</sub></i>).</li>
+            <li>300 kg: 300(9.81) − 2<i>T</i> = 300<i>a<sub>A</sub></i>. 100 kg: <i>T</i> − 100(9.81) = 200<i>a<sub>A</sub></i>.</li>
+            <li>Solving: <b><i>a<sub>A</sub> = 1.40 m/s²</i></b>, <b><i>a<sub>B</sub> = 2.80 m/s²</i></b>, <b><i>T = 1261 N</i></b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: a<sub>A</sub> = 1.4 m/s², a<sub>B</sub> = 2.8 m/s², T = 1261 N</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><line x1="25" y1="12" x2="215" y2="12" stroke="#64748B" stroke-width="3"/><circle cx="85" cy="55" r="16" fill="none" stroke="#38BDF8" stroke-width="2"/><circle cx="155" cy="30" r="14" fill="none" stroke="#FBBF24" stroke-width="2"/><rect x="65" y="85" width="40" height="24" fill="#38BDF8"/><rect x="148" y="80" width="36" height="24" fill="#818CF8"/></svg></div>
+      </div>
+    </article>
+
+    <article class="pyq-card" data-mod="3">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 3 · Well Depth</span><span class="pyq-badge yr">May 2026</span></div></div>
+        <div class="pyq-q">Q11. A stone dropped into a well produces a splash heard after 4 s (v<sub>sound</sub> = 340 m/s). Find the depth h of the well.</div>
+      </div>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Total time: <i>t<sub>fall</sub> + t<sub>sound</sub> = 4</i> ⇒ √(<span class="frac"><span class="num">2h</span><span class="den">9.81</span></span>) + <span class="frac"><span class="num">h</span><span class="den">340</span></span> = 4.</li>
+            <li>Let <i>x = √h</i>: 0.00294<i>x</i>² + 0.4515<i>x</i> − 4 = 0 ⇒ <i>x = 8.404</i>.</li>
+            <li>Depth <i>h = x² =</i> <b>70.6 m</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: Well Depth h = 70.6 m</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><rect x="85" y="20" width="70" height="95" fill="rgba(56,189,248,0.1)" stroke="#64748B"/><line x1="120" y1="25" x2="120" y2="95" stroke="#FBBF24" stroke-dasharray="4 3"/><text x="128" y="65" font-size="10" fill="#FBBF24">h = 70.6m</text></svg></div>
+      </div>
+    </article>
+
+    <article class="pyq-card" data-mod="3">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 3 · Lift &amp; D'Alembert</span><span class="pyq-badge yr">Dec 2025</span></div></div>
+        <div class="pyq-q">Q12. An elevator (5000 N) accelerates upward at 1 m/s²; then decelerates upward at 1 m/s² with a 600 N man inside. Find T &amp; R.</div>
+      </div>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Upward accel (+1 m/s²): <i>T = 5000(1 +</i> <span class="frac"><span class="num">1</span><span class="den">9.81</span></span><i>)</i> = <b>5509.68 N</b>.</li>
+            <li>Upward deceleration (−1 m/s²): <i>R = 600(1 −</i> <span class="frac"><span class="num">1</span><span class="den">9.81</span></span><i>)</i> = <b>538.84 N</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: Cable T = 5509.68 N | Floor R = 538.84 N</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><rect x="90" y="35" width="60" height="65" fill="rgba(56,189,248,0.18)" stroke="#38BDF8"/><line x1="120" y1="10" x2="120" y2="35" stroke="#22C55E" stroke-width="2.5"/><text x="128" y="25" font-size="10" fill="#22C55E">T ↑</text></svg></div>
+      </div>
+    </article>
+
+    <!-- MOD 4 (4 PYQs) -->
+    <article class="pyq-card" data-mod="4">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 4 · Trajectory</span><span class="pyq-badge yr">Dec 2024 / May 2025</span></div></div>
+        <div class="pyq-q">Q13. A projectile passes through (18 m, 8 m) and (42 m, 10 m) above launch. Find launch angle α, speed u, and range R.</div>
+      </div>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Use <i>y = x</i> tan<i>α − k x²</i> with <i>k =</i> <span class="frac"><span class="num">g</span><span class="den">2u² cos²α</span></span>.</li>
+            <li>Eliminate <i>k</i> from (18,8) and (42,10): tan<i>α = 0.599</i> ⇒ <b><i>α = 30.93°</i></b>.</li>
+            <li>Back-substitute: <b><i>u = 27.84 m/s</i></b>, <b><i>R = 69.5 m</i></b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: α = 30.93° | u = 27.84 m/s | R = 69.5 m</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><line x1="20" y1="110" x2="220" y2="110" stroke="#64748B"/><path d="M 25 110 Q 120 15 215 110" fill="none" stroke="#38BDF8" stroke-width="2.5"/><circle cx="75" cy="70" r="3.5" fill="#FBBF24"/><circle cx="135" cy="58" r="3.5" fill="#22C55E"/></svg></div>
+      </div>
+    </article>
+
+    <article class="pyq-card" data-mod="4">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 4 · Bomber Drop</span><span class="pyq-badge yr">May 2025</span></div></div>
+        <div class="pyq-q">Q14. A plane flies horizontally at 2000 m height with speed 600 km/h (166.67 m/s). At what horizontal distance should it drop a bomb?</div>
+      </div>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Vertical drop: 2000 = ½(9.81)<i>t</i>² ⇒ <i>t =</i> <b>20.19 s</b>.</li>
+            <li>Horizontal range: <i>R = u·t</i> = 166.67 × 20.19 = <b>3365.46 m</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: Release distance R = 3365.46 m</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><line x1="25" y1="110" x2="215" y2="110" stroke="#64748B"/><path d="M 45 30 Q 130 30 190 110" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="4 2"/><text x="45" y="24" font-size="10" fill="#38BDF8">u=600 km/h</text></svg></div>
+      </div>
+    </article>
+
+    <article class="pyq-card" data-mod="4">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 4 · Curvilinear n–t</span><span class="pyq-badge yr">Dec 2025</span></div></div>
+        <div class="pyq-q">Q15. A car starts from rest on a 250 m radius curve with a<sub>t</sub> = 0.6 m/s². Find distance &amp; time when total a = 0.75 m/s².</div>
+      </div>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li><i>a<sub>n</sub> = √(0.75² − 0.6²)</i> = 0.45 m/s².</li>
+            <li><i>ω<sub>2</sub> = √(</i><span class="frac"><span class="num">0.45</span><span class="den">250</span></span><i>)</i> = 0.0424 rad/s; <i>α =</i> <span class="frac"><span class="num">0.6</span><span class="den">250</span></span> = 0.0024 rad/s².</li>
+            <li><i>t =</i> <span class="frac"><span class="num">0.0424</span><span class="den">0.0024</span></span> = <b>17.67 s</b>; <i>s = ½a<sub>t</sub>t² =</i> <b>93.75 m</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: t = 17.67 s | Distance s = 93.75 m</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><path d="M 45 105 A 90 90 0 0 1 195 45" fill="none" stroke="#38BDF8" stroke-width="3"/><text x="110" y="42" font-size="10" fill="#22C55E">s = 93.75m</text></svg></div>
+      </div>
+    </article>
+
+    <article class="pyq-card" data-mod="4">
+      <div>
+        <div class="pyq-head"><div class="pyq-badges"><span class="pyq-badge">Mod 4 · Hoisting Drum</span><span class="pyq-badge yr">Dec 2025 / May 2026</span></div></div>
+        <div class="pyq-q">Q16. An 800 kg drum (R = 1.2 m) lifts a 3000 kg load under 60 kN·m torque. Find α, load acceleration a, and cable tension T.</div>
+      </div>
+      <div class="pyq-sol-grid">
+        <div class="pyq-steps">
+          <ol>
+            <li>Drum <i>I<sub>d</sub> = ½(800)(1.2²)</i> = 576 kg·m².</li>
+            <li>60000 − 3000(9.81)(1.2) = (576 + 3000×1.44)<i>α</i> ⇒ <b><i>α = 5.04 rad/s²</i></b>.</li>
+            <li><i>a = Rα =</i> <b>6.05 m/s²</b>; <i>T = 3000(9.81+6.05) =</i> <b>47.58 kN</b>.</li>
+          </ol>
+          <div class="pyq-ans">Ans: α = 5.04 rad/s², a = 6.05 m/s², T = 47.58 kN</div>
+        </div>
+        <div class="pyq-svg-box"><svg viewBox="0 0 240 130"><circle cx="105" cy="48" r="28" fill="rgba(129,140,248,0.22)" stroke="#818CF8" stroke-width="2.5"/><line x1="133" y1="48" x2="133" y2="90" stroke="#CBD5E1" stroke-width="2"/><rect x="116" y="90" width="34" height="24" fill="#22C55E"/></svg></div>
+      </div>
+    </article>
+  </div>
 </section>
 
 <!-- SWIRL FLASHCARDS (48 CARDS) -->
@@ -2158,9 +2985,12 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
   </header>
 
   <div class="mt-header-card">
-    <div class="mt-tabs">
-      <button type="button" class="mt-tab on" data-tab="paper">📄 KTU Model Paper (60 Marks)</button>
-      <button type="button" class="mt-tab" data-tab="quiz">⏱️ 20-Min Timed MCQ Quiz</button>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+      <div>
+        <strong style="font-size:17px;">KTU 2024 Model Paper (60 Marks)</strong>
+        <div style="font-size:14px;color:var(--muted);">Expand each question below to reveal its marking scheme &amp; step-by-step solution.</div>
+      </div>
+      <a class="btn pri" href="#quiz-portal">⏱️ Open 1-by-1 MCQ Quiz Portal →</a>
     </div>
   </div>
 
@@ -2181,13 +3011,31 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
     <details class="reveal"><summary>11. (Mod 3 · 9M) Two blocks 50 kg (on horizontal table, μ = 0.2) and 30 kg (hanging) are connected over a smooth pulley. Find a and T.</summary><div><p>Driving weight = 30×9.81 = 294.3 N. Friction = 0.2×50×9.81 = 98.1 N. a = <span class="frac"><span class="num">294.3 − 98.1</span><span class="den">80</span></span> = <b>2.45 m/s²</b>. T = 30(9.81 − 2.45) = <b>220.8 N</b>.</p></div></details>
     <details class="reveal"><summary>12. (Mod 4 · 9M) An 800 kg drum (R = 1.2 m) lifts a 3000 kg load under 60 kN·m torque. Find α, load acceleration a, and cable tension T.</summary><div><p>I<sub>d</sub> = ½(800)(1.2²) = 576 kg·m². 60000 − 3000(9.81)(1.2) = (576 + 3000×1.44)α ⇒ 24684 = 4896α ⇒ <b>α = 5.04 rad/s²</b>, a = <b>6.05 m/s²</b>, T = 3000(9.81+6.05) = <b>47.58 kN</b>.</p></div></details>
   </div>
+</section>
 
-  <div class="mt-pane" data-pane="quiz" style="display:none;">
-    <div class="mt-quiz-bar">
-      <div class="mt-timer">⏱️ Time Left: <strong id="mt-timer-val">20:00</strong></div>
-      <div class="mt-score-disp">Score: <strong id="mt-score-val">0</strong> / 12</div>
+<!-- DEDICATED SINGLE-QUESTION-PER-PAGE MCQ QUIZ PORTAL -->
+<section class="topic" id="quiz-portal" data-mod="0" data-title="MCQ Quiz Portal">
+  <header>
+    <div class="eyebrow">Interactive Assessment Portal · 1 Question Per Page</div>
+    <h1>GCEST103 Timed MCQ Portal</h1>
+    <p class="lede">Answer one question at a time. Selecting an option highlights <b style="color:var(--green)">Green</b> for correct or <b style="color:var(--red)">Red</b> for wrong with instant explanation.</p>
+  </header>
+  <div class="qp-shell" id="qp-shell">
+    <div class="qp-top">
+      <div><span class="eyebrow" id="qp-counter">Question 1 of 12</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <div class="mt-timer">⏱️ <strong id="mt-timer-val">20:00</strong></div>
+        <div class="mt-score-disp">Score: <strong id="mt-score-val">0</strong> / <span id="qp-total">12</span></div>
+        <a class="btn" href="#mock-test">← Model Paper</a>
+      </div>
     </div>
-    <div id="mt-quiz-list"></div>
+    <div class="qp-pills" id="qp-pills"></div>
+    <div id="qp-stage"></div>
+    <div class="qp-foot">
+      <button type="button" class="btn" id="qp-prev">◀ Previous</button>
+      <button type="button" class="btn" id="qp-reset">↻ Restart Quiz</button>
+      <button type="button" class="btn pri" id="qp-next">Next Question ▶</button>
+    </div>
   </div>
 </section>
 
@@ -2841,37 +3689,75 @@ function wireCheatSheet() {
 }
 
 function wireMockTest() {
-  const tabs = $$(".mt-tab"), panes = $$(".mt-pane");
-  tabs.forEach(t => t.onclick = () => {
-    tabs.forEach(x => x.classList.remove("on")); t.classList.add("on");
-    panes.forEach(p => p.style.display = p.dataset.pane === t.dataset.tab ? "" : "none");
-  });
-  const quizHost = $("#mt-quiz-list");
-  if (quizHost && window.MT_QUIZ) {
-    let score = 0; const answered = {};
-    quizHost.innerHTML = window.MT_QUIZ.map((q, qi) => `
-      <div class="mcq" data-qi="${qi}" data-ans="${q.a}">
-        <p>Q${qi + 1}. ${q.q}</p>
-        <div class="opts">${q.o.map((o, oi) => `<button type="button" data-oi="${oi}">${o}</button>`).join("")}</div>
-        <p class="why"><b>Explanation:</b> ${q.why}</p>
-      </div>`).join("");
-    quizHost.addEventListener("click", e => {
-      const b = e.target.closest(".opts button"); if (!b) return;
-      const card = b.closest(".mcq"); const qi = +card.dataset.qi;
-      if (answered[qi] !== undefined) return;
-      answered[qi] = +b.dataset.oi;
-      if (+b.dataset.oi === +card.dataset.ans) {
-        score++; const sv = $("#mt-score-val"); if (sv) sv.textContent = score;
-      }
-    });
-    let sec = 1200;
-    const tv = $("#mt-timer-val");
-    setInterval(() => {
-      if (!tv || !$("#mock-test")?.classList.contains("show")) return;
-      if (sec > 0) sec--;
-      tv.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-    }, 1000);
+  const stage = $("#qp-stage"), pills = $("#qp-pills");
+  if (!stage || !window.MT_QUIZ) return;
+  const qs = window.MT_QUIZ;
+  let cur = 0, score = 0, sec = 1200;
+  const picked = {};
+  $("#qp-total").textContent = qs.length;
+
+  function renderPills() {
+    pills.innerHTML = qs.map((_, i) => {
+      let cls = "qp-pill";
+      if (i === cur) cls += " cur";
+      if (picked[i] !== undefined) cls += (picked[i] === qs[i].a ? " ok" : " bad");
+      return `<button type="button" class="${cls}" data-qi="${i}">${i + 1}</button>`;
+    }).join("");
+    $$(".qp-pill", pills).forEach(b => b.onclick = () => { cur = +b.dataset.qi; renderQ(); });
   }
+
+  function renderQ() {
+    const q = qs[cur];
+    const ans = picked[cur];
+    const done = ans !== undefined;
+    $("#qp-counter").textContent = `Question ${cur + 1} of ${qs.length}`;
+    $("#mt-score-val").textContent = score;
+    $("#qp-prev").disabled = cur === 0;
+    $("#qp-next").textContent = cur === qs.length - 1 ? "Finish Quiz ✓" : "Next Question ▶";
+
+    stage.innerHTML = `
+      <div class="qp-q-text">Q${cur + 1}. ${q.q}</div>
+      <div class="qp-opts">
+        ${q.o.map((opt, oi) => {
+          let cls = "qp-opt";
+          if (done) {
+            if (oi === q.a) cls += " right";
+            else if (oi === ans) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" data-oi="${oi}" ${done ? "disabled" : ""}>${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+        }).join("")}
+      </div>
+      ${done ? `<div class="qp-why"><b>${ans === q.a ? "✓ Correct!" : "✗ Incorrect."}</b> ${q.why}</div>` : ""}`;
+
+    $$(".qp-opt", stage).forEach(b => b.onclick = () => {
+      if (picked[cur] !== undefined) return;
+      const oi = +b.dataset.oi;
+      picked[cur] = oi;
+      if (oi === q.a) score++;
+      renderQ();
+    });
+    renderPills();
+  }
+
+  $("#qp-prev").onclick = () => { if (cur > 0) { cur--; renderQ(); } };
+  $("#qp-next").onclick = () => {
+    if (cur < qs.length - 1) { cur++; renderQ(); }
+    else {
+      const pct = Math.round((score / qs.length) * 100);
+      stage.innerHTML = `<div class="idea"><b>Quiz Complete!</b><p style="font-size:20px;margin:8px 0;">Final Score: <b>${score} / ${qs.length} (${pct}%)</b></p><p>Click any question number above to review explanations or hit Restart Quiz.</p></div>`;
+    }
+  };
+  $("#qp-reset").onclick = () => {
+    Object.keys(picked).forEach(k => delete picked[k]);
+    cur = 0; score = 0; sec = 1200; renderQ();
+  };
+  const tv = $("#mt-timer-val");
+  setInterval(() => {
+    if (!tv || !$("#quiz-portal")?.classList.contains("show")) return;
+    if (sec > 0) sec--;
+    tv.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+  }, 1000);
+  renderQ();
 }
 
 function wireFlashcards() {

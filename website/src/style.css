@@ -1,57 +1,58 @@
 :root {
-  --font-display: 'Times New Roman', 'Bricolage Grotesque', Georgia, serif;
-  --font-body: 'Times New Roman', Georgia, serif;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Times New Roman', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
   --radius: 12px;
   --rail-w: 280px;
 }
 
 :root[data-theme="dark"], :root:not([data-theme="light"]) {
-  --bg: #0B1120;
-  --surface: #111827;
-  --surface-2: #1E293B;
-  --ink: #F1F5F9;
-  --ink-2: #CBD5E1;
-  --muted: #94A3B8;
-  --line: rgba(148, 163, 184, 0.16);
-  --line-strong: rgba(148, 163, 184, 0.34);
+  --bg: #050E23;
+  --surface: #0B1938;
+  --surface-2: #122652;
+  --ink: #EFF6FF;
+  --ink-2: #BFDBFE;
+  --muted: #7DD3FC;
+  --line: rgba(56, 189, 248, 0.20);
+  --line-strong: rgba(125, 211, 252, 0.42);
   --accent: #38BDF8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-soft: rgba(56, 189, 248, 0.16);
   --amber: #FBBF24;
   --amber-soft: rgba(251, 191, 36, 0.14);
-  --green: #34D399;
-  --green-soft: rgba(52, 211, 153, 0.14);
-  --red: #FB7185;
-  --red-soft: rgba(251, 113, 133, 0.14);
-  --sky: #60A5FA;
-  --sky-soft: rgba(96, 165, 250, 0.14);
-  --violet: #A78BFA;
-  --violet-soft: rgba(167, 139, 250, 0.14);
-  --c0: #1E3A5F; --c1: #1E3A2F; --c2: #3B2F1E; --c3: #3B1E2E; --c4: #2E1E3B; --c5: #1E363B;
+  --green: #22C55E;
+  --green-soft: rgba(34, 197, 94, 0.16);
+  --red: #F43F5E;
+  --red-soft: rgba(244, 63, 94, 0.16);
+  --sky: #7DD3FC;
+  --sky-soft: rgba(125, 211, 252, 0.16);
+  --violet: #818CF8;
+  --violet-soft: rgba(129, 140, 248, 0.16);
+  --c0: #0F2957; --c1: #0D3559; --c2: #1E3A6E; --c3: #172E5C; --c4: #1D3566; --c5: #123B61;
 }
 
 :root[data-theme="light"] {
-  --bg: #F8FAFC;
+  --bg: #EFF6FF;
   --surface: #FFFFFF;
-  --surface-2: #F1F5F9;
-  --ink: #0F172A;
-  --ink-2: #334155;
-  --muted: #64748B;
-  --line: rgba(15, 23, 42, 0.10);
-  --line-strong: rgba(15, 23, 42, 0.22);
+  --surface-2: #DBEAFE;
+  --ink: #0B1938;
+  --ink-2: #1E3A5F;
+  --muted: #3B82F6;
+  --line: rgba(37, 99, 235, 0.14);
+  --line-strong: rgba(37, 99, 235, 0.30);
   --accent: #0284C7;
-  --accent-soft: rgba(2, 132, 199, 0.10);
+  --accent-soft: rgba(2, 132, 199, 0.12);
   --amber: #D97706;
   --amber-soft: rgba(217, 119, 6, 0.10);
   --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.10);
+  --green-soft: rgba(5, 150, 105, 0.12);
   --red: #E11D48;
-  --red-soft: rgba(225, 29, 72, 0.10);
+  --red-soft: rgba(225, 29, 72, 0.12);
   --sky: #2563EB;
-  --sky-soft: rgba(37, 99, 235, 0.10);
-  --violet: #7C3AED;
-  --violet-soft: rgba(124, 58, 237, 0.10);
-  --c0: #DBEAFE; --c1: #D1FAE5; --c2: #FEF3C7; --c3: #FFE4E6; --c4: #EDE9FE; --c5: #CFFAFE;
+  --sky-soft: rgba(37, 99, 235, 0.12);
+  --violet: #4F46E5;
+  --violet-soft: rgba(79, 70, 229, 0.12);
+  --c0: #DBEAFE; --c1: #E0F2FE; --c2: #FEF3C7; --c3: #FFE4E6; --c4: #E0E7FF; --c5: #CFFAFE;
 }
 
 :root[data-theme="dark"] .theme-light-only { display: none; }
@@ -421,10 +422,48 @@ main { min-width: 0; padding: 26px 20px 80px; }
   display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .btn:hover:not(:disabled) { background: var(--surface-2); transform: translateY(-1px); }
-.btn.pri { background: var(--accent); border-color: var(--accent); color: #0B1120; }
-.btn.pri:hover:not(:disabled) { filter: brightness(1.08); }
+.btn.pri { background: linear-gradient(135deg, #38BDF8, #7DD3FC); border-color: #7DD3FC; color: #050E23; font-weight: 800; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28); }
+.btn.pri:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.42); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn-challenge.on { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.serif-note { font-family: var(--font-serif); }
+
+/* ---------- 2x4 PYQ Grid & Single-Question Quiz Portal ---------- */
+.pyq-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 14px;
+}
+.pyq-grid .pyq-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.pyq-grid .pyq-sol-grid { grid-template-columns: 1fr; }
+@media (max-width: 860px) { .pyq-grid { grid-template-columns: 1fr; } }
+
+.qp-shell {
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 16px;
+  padding: 24px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+}
+.qp-top {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+}
+.qp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.qp-pill {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--surface-2); color: var(--ink); font-family: var(--font-mono); font-size: 13px;
+  font-weight: 700; cursor: pointer; transition: all 0.15s;
+}
+.qp-pill.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); color: var(--accent); }
+.qp-pill.ok { background: var(--green); border-color: var(--green); color: #050E23; }
+.qp-pill.bad { background: var(--red); border-color: var(--red); color: #fff; }
+.qp-q-text { font-size: 19px; font-weight: 700; margin: 0 0 16px; color: var(--ink); }
+.qp-opts { display: flex; flex-direction: column; gap: 10px; }
+.qp-opt {
+  text-align: left; padding: 13px 16px; border-radius: 10px; border: 1.5px solid var(--line-strong);
+  background: var(--bg); color: var(--ink); font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.qp-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.qp-opt.right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.qp-opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.qp-why { margin-top: 14px; padding: 12px 15px; border-radius: 10px; background: var(--surface-2); border-left: 4px solid var(--accent); }
+.qp-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 
 .player .stage { padding: 14px 18px; }
 .lab-canvas-wrap {

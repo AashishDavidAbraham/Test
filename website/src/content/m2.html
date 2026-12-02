@@ -116,6 +116,57 @@
     <div class="bd-detail"><strong>At Floor (A):</strong> Normal R<sub>A</sub> acts upward. As ladder tends to slip outward, friction F<sub>A</sub> = μ<sub>A</sub> R<sub>A</sub> acts INWARD toward the wall.</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Ladder &amp; Wedge Friction</div><span class="sd-badge">PPTX Deck · Subtopic 2.2</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Ladder Friction Equilibrium</h4>
+          <ul>
+            <li><b>Floor Contact (B):</b> Normal <i>R<sub>B</sub></i> acts upward; friction <i>F<sub>B</sub> = μ<sub>B</sub>R<sub>B</sub></i> points <b>toward the wall</b>.</li>
+            <li><b>Wall Contact (A):</b> Normal <i>R<sub>A</sub></i> pushes away from wall; friction <i>F<sub>A</sub> = μ<sub>A</sub>R<sub>A</sub></i> points <b>upward</b> (zero if smooth!).</li>
+            <li><b>Best Moment Pivot:</b> Take <i>ΣM<sub>B</sub> = 0</i> at the floor contact to solve immediately!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polyline points="55,15 55,145 240,145" fill="none" stroke="#64748B" stroke-width="3"/>
+            <line x1="55" y1="35" x2="195" y2="145" stroke="#FBBF24" stroke-width="5"/>
+            <line x1="55" y1="35" x2="100" y2="35" stroke="#38BDF8" stroke-width="2.5"/>
+            <line x1="195" y1="145" x2="195" y2="105" stroke="#22C55E" stroke-width="2.5"/>
+            <line x1="195" y1="145" x2="150" y2="145" stroke="#F43F5E" stroke-width="2.5"/>
+            <text x="104" y="39" font-size="10" fill="#38BDF8">R_A</text>
+            <text x="200" y="112" font-size="10" fill="#22C55E">R_B</text>
+            <text x="148" y="160" font-size="10" fill="#F43F5E">← F_B</text>
+          </svg>
+          <small>Fig 2.3 — Ladder FBD at Impending Slip</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Wedge Friction (Raising &amp; Lowering Loads)</h4>
+          <ul>
+            <li><b>Two-Body Split:</b> Draw separate FBDs for the <b>Load Block</b> and the <b>Wedge</b>.</li>
+            <li><b>Action–Reaction:</b> Contact normal <i>R<sub>2</sub></i> and friction <i>μR<sub>2</sub></i> act in opposite senses on block vs wedge.</li>
+            <li><b>Angle of Friction Trick:</b> Combine <i>R</i> and <i>μR</i> into a single resultant tilted by <i>φ = tan⁻¹(μ)</i> to solve with Lami's Theorem!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="40,145 230,145 230,95" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="115" y="45" width="55" height="58" fill="rgba(129,140,248,0.24)" stroke="#818CF8" stroke-width="2"/>
+            <line x1="255" y1="120" x2="230" y2="120" stroke="#FBBF24" stroke-width="3"/>
+            <text x="256" y="124" font-size="11" fill="#FBBF24">P</text>
+            <text x="142" y="78" text-anchor="middle" font-size="10" fill="#F1F5F9">Load W</text>
+          </svg>
+          <small>Fig 2.4 — Wedge Lifting a Heavy Block</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-2-2">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Leaning Ladder Impending-Slip Analyzer</h3></div>
     <p class="bench-note">Input ladder length L, weight W, inclination θ, floor μ<sub>A</sub>, and wall μ<sub>B</sub> to test whether the ladder holds or slips.</p>
@@ -153,6 +204,52 @@
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Cut-Out / Hole:</strong> Assign negative area A_hole &lt; 0 in x̄ = Σ(Aᵢxᵢ)/ΣAᵢ and ȳ = Σ(Aᵢyᵢ)/ΣAᵢ."><b>Cut-Out Rule</b><span>Use negative area −A</span></button>
     </div>
     <div class="bd-detail"><strong>Rectangle (b×h):</strong> Area = bh, x̄ = <span class="frac"><span class="num">b</span><span class="den">2</span></span>, ȳ = <span class="frac"><span class="num">h</span><span class="den">2</span></span> from bottom-left corner.</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Centroids of Composite &amp; Cut-Out Areas</div><span class="sd-badge">PPTX Deck · Subtopic 2.3</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Centre of Gravity vs Centroid &amp; Method of Moments</h4>
+          <ul>
+            <li><b>Centre of Gravity (G):</b> Point where total 3D weight <i>W</i> acts.</li>
+            <li><b>Centroid (G):</b> Geometric center of a 2D planar lamina/area.</li>
+            <li><b>Method of Moments:</b> <i>x̄ =</i> <span class="frac"><span class="num">Σa<sub>i</sub>x<sub>i</sub></span><span class="den">Σa<sub>i</sub></span></span>, <i>ȳ =</i> <span class="frac"><span class="num">Σa<sub>i</sub>y<sub>i</sub></span><span class="den">Σa<sub>i</sub></span></span>.</li>
+            <li><b>Symmetry Shortcut:</b> If an area is symmetric about Y-axis, <i>x̄ = 0</i> (or mid-width) immediately!</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="65" y="110" width="150" height="26" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2"/>
+            <rect x="125" y="30" width="30" height="80" fill="rgba(129,140,248,0.28)" stroke="#818CF8" stroke-width="2"/>
+            <circle cx="140" cy="92" r="5" fill="#22C55E"/>
+            <text x="150" y="96" font-size="11" fill="#22C55E" font-weight="700">G(x̄, ȳ)</text>
+          </svg>
+          <small>Fig 2.5 — Composite T-Section Centroid</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Areas with Cut-Outs &amp; Standard Shapes</h4>
+          <ul>
+            <li><b>Cut-Out / Hole Rule:</b> Treat the hole as a <b>negative area</b> (−<i>a<sub>2</sub></i>): <i>x̄ =</i> <span class="frac"><span class="num">a<sub>1</sub>x<sub>1</sub> − a<sub>2</sub>x<sub>2</sub></span><span class="den">a<sub>1</sub> − a<sub>2</sub></span></span>.</li>
+            <li><b>Semicircle:</b> <i>a = ½πR²</i>, centroid at <span class="frac"><span class="num">4R</span><span class="den">3π</span></span> from flat edge.</li>
+            <li><b>Trapezoid (top a, bottom b, height h):</b> <i>h<sub>1</sub> =</i> <span class="frac"><span class="num">(2a+b)h</span><span class="den">3(a+b)</span></span> from bottom.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="45" y="30" width="190" height="110" fill="rgba(56,189,248,0.25)" stroke="#38BDF8" stroke-width="2"/>
+            <circle cx="180" cy="85" r="24" fill="#050E23" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="180" y="89" text-anchor="middle" font-size="10" fill="#F43F5E">−A_hole</text>
+          </svg>
+          <small>Fig 2.6 — Plate with Circular Cut-Out</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-2-3">
@@ -194,6 +291,55 @@
     <div class="bd-detail"><strong>Rectangle:</strong> I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>. Triangle: I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>.</div>
   </div>
 
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Area Moment of Inertia &amp; Axis Theorems</div><span class="sd-badge">PPTX Deck · Subtopic 2.4</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Second Moment of Area &amp; Standard Formulas</h4>
+          <ul>
+            <li><b>Physical Meaning:</b> Measures resistance to bending (why I-beams put flanges far from the neutral axis!).</li>
+            <li><b>Rectangle:</b> <i>I<sub>xx</sub> =</i> <span class="frac"><span class="num">bd³</span><span class="den">12</span></span>, <i>I<sub>base</sub> =</i> <span class="frac"><span class="num">bd³</span><span class="den">3</span></span>.</li>
+            <li><b>Triangle:</b> <i>I<sub>xx</sub> =</i> <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, <i>I<sub>base</sub> =</i> <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>.</li>
+            <li><b>Circle:</b> <i>I<sub>xx</sub> = I<sub>yy</sub> =</i> <span class="frac"><span class="num">πD⁴</span><span class="den">64</span></span>; <b>Semicircle:</b> <i>I<sub>xx</sub> = 0.11R⁴</i>, <i>I<sub>base</sub> =</i> <span class="frac"><span class="num">πR⁴</span><span class="den">8</span></span>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <rect x="85" y="25" width="110" height="22" fill="rgba(56,189,248,0.3)" stroke="#38BDF8"/>
+            <rect x="128" y="47" width="24" height="76" fill="rgba(129,140,248,0.3)" stroke="#818CF8"/>
+            <rect x="85" y="123" width="110" height="22" fill="rgba(56,189,248,0.3)" stroke="#38BDF8"/>
+            <line x1="45" y1="85" x2="235" y2="85" stroke="#22C55E" stroke-dasharray="5 3"/>
+            <text x="200" y="78" font-size="10" fill="#22C55E">Neutral Axis</text>
+          </svg>
+          <small>Fig 2.7 — I-Section Bending Stiffness</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Parallel Axis, Perpendicular Axis &amp; Radius of Gyration</h4>
+          <ul>
+            <li><b>Parallel Axis Theorem:</b> <i>I<sub>AB</sub> = I<sub>G</sub> + A·h²</i> (always add <i>Ah²</i> when shifting AWAY from centroid <i>G</i>!).</li>
+            <li><b>Perpendicular Axis Theorem (Polar MOI):</b> <i>J<sub>z</sub> = I<sub>xx</sub> + I<sub>yy</sub></i> (for lamina in xy-plane).</li>
+            <li><b>Radius of Gyration:</b> <i>k = √(</i><span class="frac"><span class="num">I</span><span class="den">A</span></span><i>)</i>, where <i>I = Ak²</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <ellipse cx="140" cy="65" rx="60" ry="30" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="40" y1="65" x2="240" y2="65" stroke="#22C55E" stroke-dasharray="4 3"/>
+            <line x1="40" y1="130" x2="240" y2="130" stroke="#FBBF24" stroke-width="2"/>
+            <text x="205" y="58" font-size="10" fill="#22C55E">Axis G</text>
+            <text x="205" y="146" font-size="10" fill="#FBBF24">Axis AB (h)</text>
+          </svg>
+          <small>Fig 2.8 — Transfer / Parallel Axis Theorem</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
+  </div>
+
   <div class="bench" data-bench="b-2-4">
     <div class="bench-top"><span class="tag">Interactive Lab</span><h3>Parallel Axis Theorem &amp; Radius of Gyration</h3></div>
     <p class="bench-note">Enter rectangle width b, height h, and axis shift distance d to compute centroidal I<sub>G</sub>, shifted I<sub>AB</sub>, and radius of gyration k.</p>
@@ -231,6 +377,52 @@
       <button type="button" class="bd-node bd-c4" data-detail="<strong>Slender Rod (length L):</strong> About center: I_G = <span class="frac"><span class="num">mL²</span><span class="den">12</span></span>. About end: I<sub>end</sub> = <span class="frac"><span class="num">mL²</span><span class="den">3</span></span>."><b>Slender Rod</b><span>I<sub>G</sub> = <span class="frac"><span class="num">mL²</span><span class="den">12</span></span></span></button>
     </div>
     <div class="bd-detail"><strong>Thin Ring / Hoop:</strong> All mass at radius R ⇒ I = mR² (highest inertia, slowest to roll!).</div>
+  </div>
+
+  
+  <div class="slide-deck">
+    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Mass Moment of Inertia</div><span class="sd-badge">PPTX Deck · Subtopic 2.5</span></div>
+    <div class="sd-viewport">
+      <div class="sd-slide on">
+        <div class="sd-text">
+          <h4>Slide 1: Mass MOI Definition &amp; Radius of Gyration</h4>
+          <ul>
+            <li><b>Definition:</b> <i>I<sub>AA</sub> = ∫ r² dm</i> (units: kg·m²). Measures resistance to angular acceleration.</li>
+            <li><b>Radius of Gyration:</b> <i>I = m k²</i> ⇒ <i>k = √(</i><span class="frac"><span class="num">I</span><span class="den">m</span></span><i>)</i>.</li>
+            <li><b>Parallel Axis Theorem:</b> <i>I<sub>AB</sub> = I<sub>G</sub> + m h²</i>.</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <circle cx="140" cy="85" r="48" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="140" y1="85" x2="188" y2="85" stroke="#FBBF24" stroke-width="2"/>
+            <text x="164" y="77" text-anchor="middle" font-size="11" fill="#FBBF24">R</text>
+            <text x="140" y="152" text-anchor="middle" font-size="11" fill="#CBD5E1">Disc: I_zz = ½mR²</text>
+          </svg>
+          <small>Fig 2.9 — Mass MOI of Circular Disc</small>
+        </div>
+      </div>
+      <div class="sd-slide">
+        <div class="sd-text">
+          <h4>Slide 2: Standard Mass MOI &amp; Rolling Acceleration</h4>
+          <ul>
+            <li><b>Thin Ring:</b> <i>I<sub>zz</sub> = mR²</i>, <i>I<sub>xx</sub> = I<sub>yy</sub> = ½mR²</i>.</li>
+            <li><b>Solid Disc / Cylinder:</b> <i>I<sub>zz</sub> = ½mR²</i>, <i>I<sub>xx</sub> = I<sub>yy</sub> = ¼mR²</i>.</li>
+            <li><b>Solid Sphere:</b> <i>I<sub>G</sub> = ⅖mR²</i>.</li>
+            <li><b>Rolling Down Incline θ:</b> <i>a =</i> <span class="frac"><span class="num">g sinθ</span><span class="den">1 + I/(mR²)</span></span> (Sphere &gt; Disc &gt; Ring).</li>
+          </ul>
+        </div>
+        <div class="sd-visual">
+          <svg viewBox="0 0 280 170">
+            <polygon points="30,145 250,145 250,65" fill="rgba(56,189,248,0.12)" stroke="#64748B" stroke-width="2"/>
+            <circle cx="170" cy="74" r="20" fill="rgba(34,197,94,0.25)" stroke="#22C55E" stroke-width="2.5"/>
+            <text x="170" y="78" text-anchor="middle" font-size="10" fill="#F1F5F9">ω, a</text>
+          </svg>
+          <small>Fig 2.10 — Rolling Without Slipping</small>
+        </div>
+      </div>
+    </div>
+    <div class="sd-foot"><button type="button" class="btn sd-prev">◀ Prev Slide</button><div class="sd-dots"></div><span class="sd-cnt">Slide 1 / 2</span><button type="button" class="btn pri sd-next">Next Slide ▶</button></div>
   </div>
 
   <div class="bench" data-bench="b-2-5">
