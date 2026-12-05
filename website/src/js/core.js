@@ -257,7 +257,7 @@ function createPhysicsBench(id, cfg) {
 
       function rebuild() {
         const frames = cfg.frames(state);
-        player.set(frames, frames.length - 1);
+        player.set(frames, 0);
       }
       rebuild();
     }
@@ -465,6 +465,11 @@ function route() {
   const activeId = target.id;
 
   $$(`a[href="#${activeId}"]`).forEach(a => a.classList.add("on"));
+  const activeRailLink = $(`.rail-mod-topics a[href="#${activeId}"]`);
+  if (activeRailLink) {
+    activeRailLink.closest(".rail-mod-group")?.classList.add("open");
+    activeRailLink.scrollIntoView({ block: "nearest" });
+  }
 
   const bc = $("#page-breadcrumbs");
   if (bc) {
@@ -635,12 +640,68 @@ function wireCheatSheet() {
 }
 
 function wireMockTest() {
-  const stage = $("#qp-stage"), pills = $("#qp-pills");
+  const stage = $("#qp-stage"), pills = $("#qp-pills"), lbHost = $("#qp-leaderboard");
   if (!stage || !window.MT_QUIZ) return;
-  const qs = window.MT_QUIZ;
-  let cur = 0, score = 0, sec = 1200;
+  const LB_KEY = "em-leaderboard-v1";
+  const pick12 = () => {
+    const copy = window.MT_QUIZ.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, 12);
+  };
+  let qs = pick12();
+  let cur = 0, score = 0, sec = 900, submitted = false;
   const picked = {};
   $("#qp-total").textContent = qs.length;
+
+  function loadLocalLb() {
+    try { return JSON.parse(localStorage.getItem(LB_KEY) || "[]"); } catch { return []; }
+  }
+  function saveLocalLb(arr) {
+    try { localStorage.setItem(LB_KEY, JSON.stringify(arr)); } catch {}
+  }
+  const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+  async function renderLeaderboard() {
+    if (!lbHost) return;
+    let list = loadLocalLb();
+    try {
+      const res = await fetch("/api/leaderboard");
+      if (res.ok) {
+        const remote = await res.json();
+        if (Array.isArray(remote)) { list = remote; saveLocalLb(remote); }
+      }
+    } catch {}
+    list.sort((a, b) => (b.score - a.score) || (a.timeSec - b.timeSec));
+    lbHost.innerHTML = `
+      <div class="qp-shell">
+        <div class="qp-top" style="margin-bottom:12px;">
+          <div><span class="eyebrow">Ranked by Score &amp; Speed</span><h3 style="margin:2px 0 0;">Quiz Leaderboard (Top Players)</h3></div>
+          <span class="badge">${list.length} Recorded Attempts</span>
+        </div>
+        ${list.length ? `
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:14px;">
+              <thead><tr style="border-bottom:1px solid var(--line);color:var(--muted);text-align:left;">
+                <th style="padding:8px 6px;">#</th><th style="padding:8px 6px;">Name</th><th style="padding:8px 6px;">College</th><th style="padding:8px 6px;">Score</th><th style="padding:8px 6px;">Time</th><th style="padding:8px 6px;">Date</th>
+              </tr></thead>
+              <tbody>
+                ${list.slice(0, 20).map((r, idx) => `
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:8px 6px;font-family:var(--font-mono);font-weight:700;color:var(--accent);">${idx + 1}</td>
+                    <td style="padding:8px 6px;font-weight:700;">${r.name}</td>
+                    <td style="padding:8px 6px;color:var(--ink-2);">${r.college || "KTU"}</td>
+                    <td style="padding:8px 6px;font-family:var(--font-mono);color:var(--green);font-weight:700;">${r.score} / 12</td>
+                    <td style="padding:8px 6px;font-family:var(--font-mono);">${fmtTime(r.timeSec)}</td>
+                    <td style="padding:8px 6px;font-size:12px;color:var(--muted);">${r.date || ""}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>` : `<p style="margin:0;color:var(--muted);font-size:14px;">Complete a 12-question attempt and submit your name to appear on the leaderboard.</p>`}
+      </div>`;
+  }
 
   function renderPills() {
     pills.innerHTML = qs.map((_, i) => {
@@ -656,7 +717,7 @@ function wireMockTest() {
     const q = qs[cur];
     const ans = picked[cur];
     const done = ans !== undefined;
-    $("#qp-counter").textContent = `Question ${cur + 1} of ${qs.length}`;
+    $("#qp-counter").textContent = `Question ${cur + 1} of ${qs.length} (Bank: ${window.MT_QUIZ.length})`;
     $("#mt-score-val").textContent = score;
     $("#qp-prev").disabled = cur === 0;
     $("#qp-next").textContent = cur === qs.length - 1 ? "Finish Quiz ✓" : "Next Question ▶";
@@ -690,20 +751,47 @@ function wireMockTest() {
     if (cur < qs.length - 1) { cur++; renderQ(); }
     else {
       const pct = Math.round((score / qs.length) * 100);
-      stage.innerHTML = `<div class="idea"><b>Quiz Complete!</b><p style="font-size:20px;margin:8px 0;">Final Score: <b>${score} / ${qs.length} (${pct}%)</b></p><p>Click any question number above to review explanations or hit Restart Quiz.</p></div>`;
+      const timeSec = Math.max(1, 900 - sec);
+      stage.innerHTML = `
+        <div class="idea">
+          <b>Quiz Complete!</b>
+          <p style="font-size:20px;margin:8px 0;">Final Score: <b>${score} / ${qs.length} (${pct}%)</b> · Time: <b>${fmtTime(timeSec)}</b></p>
+          ${submitted ? `<p style="color:var(--green);font-weight:700;">✓ Score recorded on the leaderboard!</p>` : `
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+              <input type="text" id="lb-name" placeholder="Your Name" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);">
+              <input type="text" id="lb-college" placeholder="College / Dept (e.g. CET)" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);">
+              <button type="button" class="btn pri" id="lb-submit">Save to Leaderboard</button>
+            </div>`}
+        </div>`;
+      $("#lb-submit")?.addEventListener("click", async () => {
+        const name = ($("#lb-name")?.value || "").trim() || "Student";
+        const college = ($("#lb-college")?.value || "").trim() || "KTU";
+        const entry = { name, college, score, total: 12, timeSec, date: new Date().toISOString().slice(0, 10) };
+        const local = loadLocalLb(); local.push(entry); saveLocalLb(local);
+        try {
+          await fetch("/api/leaderboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) });
+        } catch {}
+        submitted = true;
+        renderLeaderboard();
+        $("#qp-next").click();
+      });
     }
   };
   $("#qp-reset").onclick = () => {
+    qs = pick12();
     Object.keys(picked).forEach(k => delete picked[k]);
-    cur = 0; score = 0; sec = 1200; renderQ();
+    cur = 0; score = 0; sec = 900; submitted = false;
+    $("#mt-timer-val").textContent = "15:00";
+    renderQ();
   };
   const tv = $("#mt-timer-val");
   setInterval(() => {
     if (!tv || !$("#quiz-portal")?.classList.contains("show")) return;
     if (sec > 0) sec--;
-    tv.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    tv.textContent = fmtTime(sec);
   }, 1000);
   renderQ();
+  renderLeaderboard();
 }
 
 function wireFlashcards() {

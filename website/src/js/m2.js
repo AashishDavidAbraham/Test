@@ -29,6 +29,8 @@ createPhysicsBench("b-2-1", {
     const cx = x0 + len * 0.65 - slide * Math.cos(r), cy = y0 - (len * 0.65 - slide * Math.cos(r)) * Math.tan(r) * 0.6;
     ctx.translate(cx, cy); ctx.rotate(-Math.atan(Math.tan(r) * 0.6));
     ctx.fillStyle = "#38BDF8"; ctx.fillRect(-35, -40, 70, 40);
+    ctx.fillStyle = "#0B1120"; ctx.font = "700 11.5px 'JetBrains Mono'";
+    ctx.fillText(`W:${s.W}N`, -28, -16);
     drawVec(ctx, 0, -20, 0, -100, "#34D399", "N", 3);
     drawVec(ctx, 0, -20, 70, -20, "#FBBF24", "F", 3);
     ctx.restore();
@@ -137,6 +139,7 @@ createPhysicsBench("b-2-5", {
   subcases: [
     { id: "disc", label: "Solid Disc (I = ½mR²)" },
     { id: "ring", label: "Thin Ring (I = mR²)" },
+    { id: "both", label: "Both Ring & Disc (Compare)" },
     { id: "sphere", label: "Solid Sphere (I = ⅖mR²)" }
   ],
   params: [
@@ -145,10 +148,19 @@ createPhysicsBench("b-2-5", {
     { k: "th", l: "Incline θ (°)", min: 5, max: 45, step: 5, val: 30 }
   ],
   frames: s => {
+    const r = s.th * Math.PI / 180;
+    if (s.subcase === "both") {
+      const Id = 0.5 * s.m * s.R * s.R, Ir = s.m * s.R * s.R;
+      const ad = (9.81 * Math.sin(r)) / 1.5, ar = (9.81 * Math.sin(r)) / 2.0;
+      return [
+        { t: 0, cap: `Compare Solid Disc (c = 0.5, I<sub>disc</sub> = <b>${Id.toFixed(3)} kg·m²</b>) vs Thin Ring (c = 1.0, I<sub>ring</sub> = <b>${Ir.toFixed(3)} kg·m²</b>).`, challenge: `Which reaches the bottom first on a ${s.th}° incline?`, readouts: [{ k: "I<sub>disc</sub>", v: Id.toFixed(3) + " kg·m²" }, { k: "I<sub>ring</sub>", v: Ir.toFixed(3) + " kg·m²" }] },
+        { t: 1, cap: `Disc wins! <b>a<sub>disc</sub> = ${ad.toFixed(2)} m/s²</b> vs <b>a<sub>ring</sub> = ${ar.toFixed(2)} m/s²</b> (smaller I/mR² accelerates faster).`, readouts: [{ k: "a<sub>disc</sub>", v: ad.toFixed(2) + " m/s²" }, { k: "a<sub>ring</sub>", v: ar.toFixed(2) + " m/s²" }] }
+      ];
+    }
     const c = s.subcase === "ring" ? 1 : s.subcase === "sphere" ? 0.4 : 0.5;
     const I = c * s.m * s.R * s.R;
     const k = Math.sqrt(c) * s.R;
-    const a = (9.81 * Math.sin(s.th * Math.PI / 180)) / (1 + c);
+    const a = (9.81 * Math.sin(r)) / (1 + c);
     return [
       { t: 0, cap: `Inertia coefficient c = ${c} ⇒ <b>I = ${I.toFixed(3)} kg·m²</b>, gyration <b>k = ${k.toFixed(3)} m</b>.`, challenge: `Compute rolling acceleration a = <span class='frac'><span class='num'>g sinθ</span><span class='den'>1 + c</span></span>.`, readouts: [{ k: "Mass MOI I", v: I.toFixed(3) + " kg·m²" }, { k: "k", v: k.toFixed(3) + " m" }] },
       { t: 1, cap: `Rolling down ${s.th}° incline without slipping: <b>a = ${a.toFixed(2)} m/s²</b>.`, readouts: [{ k: "Accel a", v: a.toFixed(2) + " m/s²" }] }
@@ -159,15 +171,25 @@ createPhysicsBench("b-2-5", {
     const x0 = 140, y0 = 310, len = 540;
     ctx.strokeStyle = "#475569"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(x0, y0 - len * Math.tan(r) * 0.5); ctx.lineTo(x0 + len, y0); ctx.stroke();
-    const prog = (animT * 0.45) % 1;
-    const cx = x0 + 60 + prog * (len - 120);
-    const cy = y0 - (len - (cx - x0)) * Math.tan(r) * 0.5 - 28;
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(prog * 12);
-    ctx.strokeStyle = s.subcase === "ring" ? "#FBBF24" : "#38BDF8";
-    ctx.lineWidth = s.subcase === "ring" ? 8 : 3;
-    ctx.fillStyle = s.subcase === "ring" ? "transparent" : "rgba(56,189,248,0.28)";
-    ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(26, 0); ctx.stroke();
-    ctx.restore();
+    const drawRoller = (prog, color, isRing, label) => {
+      const cx = x0 + 60 + prog * (len - 120);
+      const cy = y0 - (len - (cx - x0)) * Math.tan(r) * 0.5 - 28;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(prog * 12);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = isRing ? 7 : 3;
+      ctx.fillStyle = isRing ? "transparent" : "rgba(56,189,248,0.28)";
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(26, 0); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = color; ctx.font = "700 12px 'JetBrains Mono'";
+      ctx.fillText(label, cx - 28, cy - 36);
+    };
+    if (s.subcase === "both") {
+      drawRoller((animT * 0.48) % 1, "#38BDF8", false, `Disc (${s.m}kg)`);
+      drawRoller((animT * 0.34) % 1, "#FBBF24", true, `Ring (${s.m}kg)`);
+    } else {
+      const lbl = s.subcase === "ring" ? `Ring (${s.m}kg)` : s.subcase === "sphere" ? `Sphere (${s.m}kg)` : `Disc (${s.m}kg)`;
+      drawRoller((animT * 0.45) % 1, s.subcase === "ring" ? "#FBBF24" : "#38BDF8", s.subcase === "ring", lbl);
+    }
   }
 });

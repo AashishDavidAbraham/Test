@@ -66,6 +66,8 @@ createPhysicsBench("b-3-2", {
     const cx = x0 + 120 + prog * 240, cy = y0 - (cx - x0) * Math.tan(r) * 0.55;
     ctx.translate(cx, cy); ctx.rotate(-Math.atan(Math.tan(r) * 0.55));
     ctx.fillStyle = "#A78BFA"; ctx.fillRect(-32, -38, 64, 38);
+    ctx.fillStyle = "#0B1120"; ctx.font = "700 12px 'JetBrains Mono'";
+    ctx.fillText(s.m + "kg", -20, -14);
     if (s.P > 0) drawVec(ctx, 32, -19, 105, -19, "#34D399", `P=${s.P}N`, 3);
     drawVec(ctx, 0, -19, 0, -90, "#38BDF8", "N", 3);
     ctx.restore();
@@ -168,8 +170,10 @@ createPhysicsBench("b-3-4", {
       ctx.strokeStyle = "#94A3B8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(568, 165, 18, 0, 7); ctx.stroke();
       const x1 = 230 + off, y2 = 220 + off;
       ctx.beginPath(); ctx.moveTo(x1 + 55, 155); ctx.lineTo(568, 147); ctx.moveTo(586, 165); ctx.lineTo(586, y2); ctx.stroke();
-      ctx.fillStyle = "#38BDF8"; ctx.fillRect(x1, 130, 55, 45);
-      ctx.fillStyle = "#FBBF24"; ctx.fillRect(560, y2, 52, 46);
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(x1, 130, 58, 45);
+      ctx.fillStyle = "#FBBF24"; ctx.fillRect(560, y2, 58, 46);
+      ctx.fillStyle = "#0B1120"; ctx.font = "700 11px 'JetBrains Mono'";
+      ctx.fillText(`m₁:${s.m1}kg`, x1 + 4, 156); ctx.fillText(`m₂:${s.m2}kg`, 564, y2 + 27);
     } else if (s.subcase === "incline_back") {
       const peakX = W / 2, peakY = 95, baseY = 305;
       ctx.fillStyle = "rgba(56,189,248,0.12)"; ctx.strokeStyle = "#64748B"; ctx.lineWidth = 2.5;
@@ -179,8 +183,10 @@ createPhysicsBench("b-3-4", {
       const x1 = peakX - (peakX - 140) * t1, y1 = peakY + (baseY - peakY) * t1;
       const x2 = peakX + (720 - peakX) * t2, y2 = peakY + (baseY - peakY) * t2;
       ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x1, y1 - 14); ctx.lineTo(peakX, peakY - 24); ctx.lineTo(x2, y2 - 14); ctx.stroke();
-      ctx.fillStyle = "#38BDF8"; ctx.fillRect(x1 - 24, y1 - 36, 48, 28);
-      ctx.fillStyle = "#A78BFA"; ctx.fillRect(x2 - 24, y2 - 36, 48, 28);
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(x1 - 26, y1 - 36, 52, 28);
+      ctx.fillStyle = "#A78BFA"; ctx.fillRect(x2 - 26, y2 - 36, 52, 28);
+      ctx.fillStyle = "#0B1120"; ctx.font = "700 10.5px 'JetBrains Mono'";
+      ctx.fillText(`m₁:${s.m1}`, x1 - 21, y1 - 18); ctx.fillText(`m₂:${s.m2}`, x2 - 21, y2 - 18);
     } else if (s.subcase === "movable_2") {
       ctx.strokeStyle = "#64748B"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(180, 35); ctx.lineTo(680, 35); ctx.stroke();
       const y1 = 155 + off * 0.5, y2 = 215 - off;
@@ -188,23 +194,30 @@ createPhysicsBench("b-3-4", {
       ctx.strokeStyle = "#FBBF24"; ctx.beginPath(); ctx.arc(510, 75, 24, 0, 7); ctx.stroke();
       ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(292, 35); ctx.lineTo(292, y1); ctx.moveTo(348, y1); ctx.lineTo(486, 75); ctx.moveTo(534, 75); ctx.lineTo(534, y2); ctx.stroke();
-      ctx.fillStyle = "#38BDF8"; ctx.fillRect(290, y1 + 38, 60, 46);
-      ctx.fillStyle = "#A78BFA"; ctx.fillRect(506, y2, 56, 46);
-      ctx.fillStyle = "#0B1120"; ctx.font = "700 12px 'JetBrains Mono'";
-      ctx.fillText(s.m1 + "kg", 298, y1 + 65); ctx.fillText(s.m2 + "kg", 514, y2 + 27);
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(288, y1 + 38, 64, 46);
+      ctx.fillStyle = "#A78BFA"; ctx.fillRect(504, y2, 62, 46);
+      ctx.fillStyle = "#0B1120"; ctx.font = "700 11px 'JetBrains Mono'";
+      ctx.fillText(`m₁:${s.m1}kg`, 294, y1 + 65); ctx.fillText(`m₂:${s.m2}kg`, 509, y2 + 27);
     } else {
       ctx.strokeStyle = "#64748B"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(160, 35); ctx.lineTo(700, 35); ctx.stroke();
-      const y1 = 165 + off * 0.33, y2 = 220 - off;
+      const dir = (s.m1 >= 3 * s.m2) ? 1 : -1;
+      const y1 = 160 + dir * off * 0.33, y2 = 205 - dir * off;
       ctx.strokeStyle = "#FBBF24"; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(270, 70, 20, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(285, 70, 20, 0, 7); ctx.stroke();
       ctx.beginPath(); ctx.arc(520, 70, 20, 0, 7); ctx.stroke();
-      ctx.strokeStyle = "#38BDF8"; ctx.beginPath(); ctx.arc(335, y1, 24, 0, 7); ctx.stroke();
+      ctx.strokeStyle = "#38BDF8"; ctx.beginPath(); ctx.arc(325, y1, 22, 0, 7); ctx.stroke();
       ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(250, 70); ctx.lineTo(250, y1 + 36); ctx.moveTo(290, 70); ctx.lineTo(311, y1); ctx.moveTo(359, y1); ctx.lineTo(500, 70); ctx.moveTo(540, 70); ctx.lineTo(540, y2); ctx.stroke();
-      ctx.fillStyle = "#38BDF8"; ctx.fillRect(280, y1 + 36, 70, 44);
-      ctx.fillStyle = "#34D399"; ctx.fillRect(512, y2, 56, 44);
-      ctx.fillStyle = "#0B1120"; ctx.font = "700 12px 'JetBrains Mono'";
-      ctx.fillText(s.m1 + "kg", 292, y1 + 62); ctx.fillText(s.m2 + "kg", 520, y2 + 26);
+      ctx.beginPath();
+      ctx.moveTo(265, 35); ctx.lineTo(265, 70);
+      ctx.moveTo(265, 70); ctx.lineTo(265, y1 + 36);
+      ctx.moveTo(305, 70); ctx.lineTo(303, y1);
+      ctx.moveTo(347, y1); ctx.lineTo(500, 70);
+      ctx.moveTo(540, 70); ctx.lineTo(540, y2);
+      ctx.stroke();
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(275, y1 + 36, 74, 44);
+      ctx.fillStyle = "#34D399"; ctx.fillRect(508, y2, 66, 44);
+      ctx.fillStyle = "#0B1120"; ctx.font = "700 11px 'JetBrains Mono'";
+      ctx.fillText(`m₁:${s.m1}kg`, 284, y1 + 62); ctx.fillText(`m₂:${s.m2}kg`, 514, y2 + 26);
     }
   }
 });
