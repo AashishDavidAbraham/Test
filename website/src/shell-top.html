@@ -4,7 +4,9 @@
 
 <header class="atlas-nav">
   <div class="nav-left">
-    <button class="nav-icon-btn nav-menu-trigger" id="menu-btn" title="Open navigation" aria-label="Open navigation">☰</button>
+    <button class="nav-icon-btn nav-menu-trigger" id="menu-btn" title="Open navigation" aria-label="Open navigation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
     <a class="nav-brand" href="#home">
       <img class="brand-ksu theme-dark-only" src="assets/ksucet-dark.png" alt="KSU CET">
       <img class="brand-ksu theme-light-only" src="assets/ksucet-light.png" alt="KSU CET">
@@ -13,19 +15,29 @@
       <img class="brand-logo theme-light-only" src="assets/logo-light.png" alt="SAC Learn">
       <div class="brand-meta">
         <span class="brand-name">GCEST103 · Mechanics</span>
-        <span class="brand-sub">KTU 2024 Scheme · Interactive Atlas</span>
+        <span class="brand-sub">KTU 2024 Scheme</span>
       </div>
     </a>
   </div>
-  <div class="nav-right">
+  <nav class="nav-right" aria-label="Primary navigation">
+    <a class="nav-link nav-back-sac" href="https://saclearn.ksucet.in/" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to SAC
+    </a>
     <a class="nav-link" href="#home">Overview</a>
+    <div class="nav-mod-pills">
+      <a class="nav-link nav-mod-pill" href="#t-1-1">Mod 1</a>
+      <a class="nav-link nav-mod-pill" href="#t-2-1">Mod 2</a>
+      <a class="nav-link nav-mod-pill" href="#t-3-1">Mod 3</a>
+      <a class="nav-link nav-mod-pill" href="#t-4-1">Mod 4</a>
+    </div>
     <a class="nav-link" href="#mindmap">Mind Map</a>
-    <a class="nav-link" href="#cheatsheet">Cheat Sheet</a>
-    <a class="nav-link" href="#pyq-bank">Solved PYQs</a>
+    <a class="nav-link" href="#mech-labs">Mech Labs</a>
+    <a class="nav-link" href="#pyq-bank">PYQs</a>
+    <a class="nav-link" href="#quiz-portal">Quiz</a>
+    <a class="nav-link" href="#cheatsheet">Formula Sheet</a>
     <a class="nav-link" href="#flashcards">Flashcards</a>
-    <a class="nav-link" href="#mock-test">Model Paper</a>
-    <a class="nav-link" href="#quiz-portal">MCQ Portal</a>
-    <button class="nav-search-trigger" id="nav-search-btn" title="Search syllabus, formulas & PYQs (Ctrl+K)">
+    <button class="nav-search-trigger" id="nav-search-btn" title="Search syllabus, formulas &amp; PYQs (Ctrl+K)">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <span class="search-label">Search</span>
       <kbd>Ctrl+K</kbd>
@@ -34,7 +46,7 @@
       <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
-  </div>
+  </nav>
 </header>
 
 <div class="shell" id="shell">
@@ -49,18 +61,50 @@
       <small id="prog-text">0 / 19 topics completed</small>
     </div>
     <div class="rail-actions">
-      <a class="rail-action-item rail-home-mobile" href="#home"><span class="rail-action-ico">🏠</span><span class="rail-action-txt">Overview</span></a>
-      <a class="rail-action-item" href="#mindmap"><span class="rail-action-ico">🧠</span><span class="rail-action-txt">Interactive Mind Map</span></a>
-      <a class="rail-action-item" href="#cheatsheet"><span class="rail-action-ico">📐</span><span class="rail-action-txt">Formula Cheat Sheet</span></a>
-      <a class="rail-action-item" href="#pyq-bank"><span class="rail-action-ico">📝</span><span class="rail-action-txt">Solved PYQs (2024–26)</span></a>
-      <a class="rail-action-item" href="#flashcards"><span class="rail-action-ico">🃏</span><span class="rail-action-txt">Swirl Flashcards (48)</span></a>
-      <a class="rail-action-item" href="#mock-test"><span class="rail-action-ico">📄</span><span class="rail-action-txt">Model Paper (60M)</span></a>
-      <a class="rail-action-item" href="#quiz-portal"><span class="rail-action-ico">⏱️</span><span class="rail-action-txt">MCQ Quiz Portal (1-by-1)</span></a>
+      <a class="rail-action-item rail-home-mobile" href="#home">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        <span class="rail-action-txt">Overview</span>
+      </a>
+      <a class="rail-action-item" href="https://saclearn.ksucet.in/" target="_blank" rel="noopener">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
+        <span class="rail-action-txt">Back to SAC Learn</span>
+      </a>
+      <a class="rail-action-item" href="#mindmap">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><line x1="9.5" y1="10.2" x2="5.6" y2="7.2"/><line x1="14.5" y1="10.2" x2="18.4" y2="7.2"/><line x1="9.5" y1="13.8" x2="5.6" y2="16.8"/><line x1="14.5" y1="13.8" x2="18.4" y2="16.8"/></svg></span>
+        <span class="rail-action-txt">Mind Map</span>
+      </a>
+      <a class="rail-action-item" href="#mech-labs">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l4 8a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 15l4-8V3z"/><line x1="7" y1="13" x2="17" y2="13"/></svg></span>
+        <span class="rail-action-txt">Mech Interactive Labs</span>
+      </a>
+      <a class="rail-action-item" href="#cheatsheet">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span class="rail-action-txt">Formula Sheet</span>
+      </a>
+      <a class="rail-action-item" href="#pyq-bank">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <span class="rail-action-txt">Solved PYQs (2024–26)</span>
+      </a>
+      <a class="rail-action-item" href="#flashcards">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/></svg></span>
+        <span class="rail-action-txt">Flashcards (48)</span>
+      </a>
+      <a class="rail-action-item" href="#mock-test">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <span class="rail-action-txt">Model Paper (60M)</span>
+      </a>
+      <a class="rail-action-item" href="#quiz-portal">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="rail-action-txt">MCQ Quiz Portal</span>
+      </a>
     </div>
     <div class="rail-divider"></div>
     <nav class="rail-accordion" id="rail-accordion"></nav>
     <div class="rail-divider"></div>
-    <button class="btn sync-btn" id="open-sync-btn">☁️ Backup / Sync Progress</button>
+    <button class="btn sync-btn" id="open-sync-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      Backup &amp; Sync Progress
+    </button>
   </aside>
 
   <button class="rail-edge-btn" id="rail-edge-btn" title="Toggle sidebar (Ctrl+B)" aria-label="Toggle sidebar">
@@ -74,41 +118,93 @@
       <!-- HOME OVERVIEW -->
       <section class="home show" id="home">
         <div class="hero-parallax" id="hero-parallax">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="hero-kinetic-ring ring-1" aria-hidden="true"></div>
+          <div class="hero-kinetic-ring ring-2" aria-hidden="true"></div>
           <div class="hero-orb orb-1" data-depth="0.18"></div>
           <div class="hero-orb orb-2" data-depth="0.32"></div>
           <div class="hero-orb orb-3" data-depth="0.12"></div>
           <div class="hero-inner" data-depth="0.06">
-            <div class="eyebrow">KTU 2024 SCHEME · GROUP C · GCEST103</div>
-            <h1>Engineering Mechanics<br><span class="hero-grad">Interactive Visual Atlas</span></h1>
-            <p class="lede">Master Statics, Friction, Centroids, Moments of Inertia, Rectilinear &amp; Curvilinear Dynamics, Projectiles, and Rigid-Body Rotation — with <strong>19 subdivided topics</strong>, <strong>numeric-input physics labs</strong>, <strong>colorful block diagrams</strong>, <strong>48 swirl flashcards</strong>, and <strong>every 2024–2026 PYQ solved step-by-step</strong>.</p>
+            <div class="eyebrow">KTU 2024 SCHEME · GCEST103</div>
+            <h1>Engineering Mechanics<br><span class="hero-grad">Course Hub</span></h1>
+            <p class="lede">Master Statics, Friction, Centroids, Moments of Inertia, Rectilinear &amp; Curvilinear Dynamics, Projectiles, and Rigid-Body Rotation — with <strong>19 structured topics</strong>, <strong>interactive physics labs</strong>, <strong>48 flashcards</strong>, and <strong>every 2024–2026 university PYQ solved step-by-step</strong>.</p>
             <div class="hero-cta-row">
               <a class="btn pri" href="#t-1-1">Start Module 1 →</a>
-              <a class="btn" href="#pyq-bank">📝 Browse Solved PYQs</a>
-              <a class="btn" href="#flashcards">🃏 Swirl Flashcards</a>
-              <a class="btn" href="#cheatsheet">📐 Formula Sheet</a>
+              <a class="btn" href="#mech-labs">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l4 8a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 15l4-8V3z"/></svg>
+                Mech Labs
+              </a>
+              <a class="btn" href="#pyq-bank">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Solved PYQs
+              </a>
+              <a class="btn" href="#cheatsheet">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Formula Sheet
+              </a>
+              <a class="btn" href="#quiz-portal">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                MCQ Quiz
+              </a>
             </div>
-          </div>
-        </div>
-
-        <div class="how">
-          <div class="how-card">
-            <b>1. Colorful Block Diagrams</b>
-            <p>Every subtopic opens with an interactive visual taxonomy or force-flow block diagram so you see the big picture before equations.</p>
-          </div>
-          <div class="how-card">
-            <b>2. Direct Numeric Physics Labs</b>
-            <p>Enter exact forces, angles, masses, and coefficients directly in number boxes (no fussy sliders) and step through the live FBD &amp; animation.</p>
-          </div>
-          <div class="how-card">
-            <b>3. Challenge &amp; Focus Modes</b>
-            <p>Toggle <code>💡 Challenge</code> inside any stepper to predict the next value before revealing it, or hit <code>⛶ Focus</code> for full-screen labs.</p>
-          </div>
-          <div class="how-card">
-            <b>4. Complete 2024–26 PYQ Bank</b>
-            <p>Every May 2026, Dec 2025, May 2025, and Dec 2024 university question is solved in full with custom SVG free-body diagrams.</p>
           </div>
         </div>
 
         <h2 class="home-sec-title">Course Modules &amp; Subtopics</h2>
         <div class="mods" id="home-mods"></div>
+
+        <h2 class="home-sec-title">Syllabus, Marks Distribution &amp; Course Outcomes</h2>
+        <div class="eval-grid">
+          <div class="eval-card">
+            <div class="eval-head">
+              <span class="eval-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+              <strong>Internal Evaluation · 40 Marks</strong>
+            </div>
+            <div class="eval-rows">
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Attendance</span><strong>5</strong></div>
+                <div class="eval-bar"><i style="--w:33%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Assignment &amp; Continuous Assessment</span><strong>5</strong></div>
+                <div class="eval-bar"><i style="--w:33%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Internal Series Exam 1 (Modules 1 &amp; 2)</span><strong>15</strong></div>
+                <div class="eval-bar"><i style="--w:100%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Internal Series Exam 2 (Modules 3 &amp; 4)</span><strong>15</strong></div>
+                <div class="eval-bar"><i style="--w:100%"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eval-card">
+            <div class="eval-head">
+              <span class="eval-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <strong>End Semester Exam · 60 Marks (Total 100)</strong>
+            </div>
+            <div class="eval-rows">
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Part A — 8 Short Questions (8 × 3M)</span><strong>24</strong></div>
+                <div class="eval-bar"><i style="--w:67%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Part B — 4 Analytical Problems (4 × 9M)</span><strong>36</strong></div>
+                <div class="eval-bar"><i style="--w:100%"></i></div>
+              </div>
+            </div>
+            <div class="co-list">
+              <div class="co-pill"><b>CO1</b><span>Apply 2D/3D statics &amp; equilibrium to beams &amp; frames</span></div>
+              <div class="co-pill"><b>CO2</b><span>Analyze friction, centroids &amp; area/mass MOI</span></div>
+              <div class="co-pill"><b>CO3</b><span>Solve rectilinear kinematics &amp; D'Alembert kinetics</span></div>
+              <div class="co-pill"><b>CO4</b><span>Model curvilinear, projectile &amp; rigid-body rotation</span></div>
+            </div>
+          </div>
+        </div>
       </section>

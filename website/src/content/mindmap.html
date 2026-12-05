@@ -1,9 +1,9 @@
-<!-- INTERACTIVE COLORFUL MIND MAP -->
-<section class="topic" id="mindmap" data-mod="0" data-title="Interactive Mind Map">
+<!-- INTERACTIVE MIND MAP -->
+<section class="topic" id="mindmap" data-mod="0" data-title="Mind Map">
   <header>
     <div class="eyebrow">Visual Roadmap · All 4 Modules</div>
-    <h1>GCEST103 Interactive Mind Map</h1>
-    <p class="lede">Switch between Modules 1–4, zoom in/out, and click any colorful branch node to inspect key formulas, exam points, and jump directly to the lesson.</p>
+    <h1>GCEST103 Mind Map</h1>
+    <p class="lede">Switch between Modules 1–4 and click any branch node to inspect key formulas, exam points, and jump directly to the lesson.</p>
   </header>
 
   <div class="mm-toolbar">
@@ -14,15 +14,15 @@
       <button type="button" class="cs-pill" data-mm="4">Module 4 · Rotation</button>
     </div>
     <div class="mm-zoom">
-      <button type="button" class="btn" id="mm-zout">−</button>
+      <button type="button" class="btn" id="mm-zout" aria-label="Scale down">−</button>
       <span class="cnt" id="mm-zval" style="min-width:48px;text-align:center;font-family:var(--font-mono);font-size:13px;">100%</span>
-      <button type="button" class="btn" id="mm-zin">+</button>
+      <button type="button" class="btn" id="mm-zin" aria-label="Scale up">+</button>
       <button type="button" class="btn" id="mm-zrst">Reset View</button>
     </div>
   </div>
 
   <div class="mm-layout">
-    <div class="mm-canvas-box">
+    <div class="mm-canvas-box" id="mm-canvas-box">
       <div class="mm-stage" id="mm-stage"></div>
     </div>
     <aside class="mm-inspector" id="mm-inspector"></aside>

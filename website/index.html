@@ -501,42 +501,66 @@ main { min-width: 0; padding: 26px 20px 80px; }
 .cs-card[data-mod="4"] { border-top-color: #F43F5E; background: linear-gradient(160deg, var(--surface), rgba(244, 63, 94, 0.08)); }
 .cs-card[data-mod="4"] h4 { color: #FB7185; }
 
-/* ---------- Interactive Colorful Mind Map ---------- */
+/* ---------- Radial Curved Mind Map ---------- */
 .mm-toolbar {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 16px 0;
 }
 .mm-zoom { display: flex; align-items: center; gap: 6px; }
-.mm-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr); gap: 16px; align-items: start; }
+.mm-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, 0.85fr); gap: 16px; align-items: start; }
 .mm-canvas-box {
-  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.08), var(--surface));
-  border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 16px; overflow: auto; min-height: 460px;
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  border: 1.5px solid var(--line-strong); border-radius: 16px; padding: 10px;
+  overflow: hidden; position: relative;
 }
-.mm-stage { transform-origin: top center; transition: transform 0.2s ease; min-width: 620px; }
-.mm-hub {
-  margin: 0 auto 22px; max-width: 300px; text-align: center; padding: 14px 18px; border-radius: 14px;
-  background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(129,140,248,0.24));
-  border: 2px solid #38BDF8; box-shadow: 0 0 24px rgba(56, 189, 248, 0.25); cursor: pointer;
+.mm-stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 360px;
+  transform-origin: center center; transition: transform 0.2s ease;
 }
-.mm-hub b { display: block; font-size: 16px; color: var(--ink); }
-.mm-hub span { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
-.mm-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.mm-branch {
-  border-radius: 12px; padding: 12px; border: 1.5px solid transparent; cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+.mm-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
-.mm-branch:hover, .mm-branch.on { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
-.mm-b-blue { background: rgba(56, 189, 248, 0.14); border-color: #38BDF8; }
-.mm-b-green { background: rgba(34, 197, 94, 0.14); border-color: #22C55E; }
-.mm-b-amber { background: rgba(251, 191, 36, 0.14); border-color: #FBBF24; }
-.mm-b-rose { background: rgba(244, 63, 94, 0.14); border-color: #F43F5E; }
-.mm-b-violet { background: rgba(167, 139, 250, 0.14); border-color: #A78BFA; }
-.mm-b-teal { background: rgba(20, 184, 166, 0.14); border-color: #14B8A6; }
-.mm-branch-title { font-weight: 800; font-size: 14.5px; margin-bottom: 6px; color: var(--ink); }
-.mm-leaf-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.mm-leaf {
-  font-size: 12px; font-family: var(--font-mono); padding: 3px 8px; border-radius: 6px;
-  background: var(--bg); border: 1px solid var(--line-strong); color: var(--ink-2);
+.mm-curve {
+  fill: none; stroke-width: 2.8; stroke-linecap: round; opacity: 0.88;
+}
+.mm-sub-curve {
+  fill: none; stroke-width: 1.6; stroke-linecap: round; opacity: 0.65;
+}
+.mm-node-hub {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 25%; min-width: 140px; max-width: 230px; text-align: center;
+  padding: 10px 12px; border-radius: 12px;
+  background: linear-gradient(135deg, #0EA5E9, #0284C7);
+  border: 2px solid #FBBF24;
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.42);
+  color: #FFFFFF; z-index: 4; cursor: pointer;
+}
+.mm-node-hub b { display: block; font-size: clamp(10px, 1.25vw, 13.5px); line-height: 1.25; }
+.mm-node-hub span { display: block; font-size: clamp(8.5px, 0.95vw, 10.5px); opacity: 0.92; margin-top: 2px; font-family: var(--font-mono); }
+.mm-node-branch {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 21%; min-width: 110px; max-width: 195px;
+  padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--bc, #38BDF8);
+  background: color-mix(in srgb, var(--surface) 92%, var(--bc, #38BDF8) 8%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  text-align: center; cursor: pointer; z-index: 3;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.mm-node-branch:hover, .mm-node-branch.on {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 0 0 2px var(--bc, #38BDF8), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.mm-node-branch b { display: block; font-size: clamp(9px, 1.05vw, 12px); line-height: 1.2; color: var(--ink); }
+.mm-node-branch span { display: block; font-size: clamp(7.5px, 0.85vw, 10px); color: var(--muted); font-family: var(--font-mono); margin-top: 2px; }
+.mm-node-leaf {
+  position: absolute; transform: translate(-50%, -50%);
+  max-width: 150px; padding: 4px 8px; border-radius: 8px;
+  border: 1px solid var(--bc, #38BDF8);
+  background: color-mix(in srgb, var(--bg) 90%, var(--bc, #38BDF8) 10%);
+  color: var(--ink-2); font-size: clamp(7.5px, 0.85vw, 10px); font-weight: 700;
+  text-align: center; white-space: nowrap; z-index: 2; pointer-events: none;
 }
 .mm-inspector {
   background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 18px;
@@ -546,14 +570,26 @@ main { min-width: 0; padding: 26px 20px 80px; }
   margin: 12px 0; padding: 10px 12px; border-radius: 9px; background: var(--surface-2);
   border-left: 4px solid #38BDF8; font-family: var(--font-mono); font-size: 13.5px;
 }
-@media (max-width: 900px) { .mm-layout { grid-template-columns: 1fr; } .mm-branches { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .mm-layout { grid-template-columns: 1fr; }
+  .mm-inspector { position: static; }
+  .mm-stage { aspect-ratio: 16 / 11; min-height: 250px; }
+}
 
 /* ---------- Official Footer ---------- */
 .site-footer {
-  margin-top: 56px; padding: 20px 16px; border-top: 1px solid var(--line);
-  text-align: center; font-size: 13.5px; color: var(--muted);
+  margin-top: 56px; padding: 22px 16px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  font-size: 13.5px; color: var(--muted);
 }
-.site-footer strong { color: var(--ink); }
+.footer-brand strong { color: var(--ink); }
+.footer-links { display: flex; align-items: center; gap: 10px; }
+.footer-ico-btn {
+  width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink-2); display: grid; place-items: center;
+  text-decoration: none; transition: all 0.16s ease;
+}
+.footer-ico-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
 
 .player .stage { padding: 14px 18px; }
 .lab-canvas-wrap {
@@ -677,19 +713,130 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
 .cmd-item:hover, .cmd-item.selected { background: var(--accent-soft); color: var(--accent); }
 .cmd-item-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
 
+/* ---------- Top Nav Additions, Kinetic Hero, ATP Cards, Evaluation & Labs ---------- */
+.nav-back-sac {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--accent) !important;
+}
+.nav-mod-pills { display: inline-flex; align-items: center; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 10px; border: 1px solid var(--line); }
+.nav-mod-pill { padding: 4px 8px !important; font-size: 12.5px !important; border-radius: 7px !important; }
+
+.hero-grid-bg {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.32;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at 60% 40%, #000 30%, transparent 80%);
+  animation: heroPan 22s linear infinite;
+}
+@keyframes heroPan { from { background-position: 0 0; } to { background-position: 38px 38px; } }
+.hero-kinetic-ring {
+  position: absolute; border-radius: 50%; border: 1px dashed rgba(56, 189, 248, 0.35); pointer-events: none;
+}
+.hero-kinetic-ring.ring-1 { width: 340px; height: 340px; right: -80px; top: -90px; animation: heroSpin 32s linear infinite; }
+.hero-kinetic-ring.ring-2 { width: 220px; height: 220px; right: 40px; bottom: -80px; border-color: rgba(129, 140, 248, 0.35); animation: heroSpin 22s linear infinite reverse; }
+@keyframes heroSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ATP-Style Module Cards */
+.mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 30px; }
+.mod-card {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mod-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22); }
+.mod-card-head { display: flex; align-items: flex-start; gap: 14px; }
+.mod-num-badge {
+  width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+  background: var(--accent-soft); border: 1px solid var(--line-strong); color: var(--accent);
+  font-family: var(--font-display); font-weight: 800; font-size: 18px;
+  display: grid; place-items: center;
+}
+.mod-card-head h3 { font-size: 18.5px; margin: 2px 0 4px; color: var(--ink); }
+.mod-desc { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.mod-sub-list { display: flex; flex-direction: column; gap: 8px; }
+.mod-sub-row {
+  display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 11px;
+  background: var(--bg); border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+  transition: all 0.16s ease;
+}
+.mod-sub-row:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateX(2px); }
+.mod-sub-ico {
+  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+  background: var(--surface-2); color: var(--accent); display: grid; place-items: center;
+}
+.mod-sub-meta { flex: 1; min-width: 0; }
+.mod-sub-meta b { display: block; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mod-sub-meta small { display: block; font-size: 11.5px; color: var(--muted); font-family: var(--font-mono); }
+.mod-sub-arrow { color: var(--muted); font-weight: 700; font-size: 14px; }
+.mod-card-foot {
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+}
+.mod-prog-wrap { flex: 1; display: flex; align-items: center; gap: 10px; }
+.mod-prog-track { flex: 1; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; max-width: 120px; }
+.mod-prog-track i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s ease; }
+.mod-prog-txt { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+
+/* Syllabus & Marks Distribution */
+.eval-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+.eval-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+}
+.eval-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 16px; }
+.eval-ico {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.eval-rows { display: flex; flex-direction: column; gap: 12px; }
+.eval-lbl { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--ink-2); margin-bottom: 5px; }
+.eval-lbl strong { color: var(--ink); font-family: var(--font-mono); }
+.eval-bar { height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.eval-bar i { display: block; height: 100%; width: var(--w, 50%); border-radius: 99px; background: linear-gradient(90deg, #0EA5E9, #38BDF8); }
+.co-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.co-pill { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 12px; line-height: 1.35; }
+.co-pill b { color: var(--accent); font-family: var(--font-mono); margin-right: 5px; }
+
+/* Mech Interactive Labs Hub */
+.labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.lab-hub-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 8px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.lab-hub-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
+.lab-hub-top { display: flex; justify-content: space-between; align-items: center; }
+.lab-hub-badge { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.lab-hub-arrow { color: var(--muted); font-weight: 700; }
+.lab-hub-card h3 { font-size: 16px; margin: 0; }
+.lab-hub-card p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+
+/* Compact & Aligned Block Diagrams */
+.bd-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; gap: 8px !important; }
+.bd-node { padding: 9px 10px !important; border-radius: 10px !important; font-size: 13px !important; display: flex; flex-direction: column; justify-content: center; }
+
 @media (max-width: 900px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
-  .rail-edge-btn, .nav-right .nav-link, .nav-brand .brand-meta { display: none; }
+  .rail-edge-btn, .nav-brand .brand-meta { display: none; }
+  .atlas-nav { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  .nav-right { width: 100%; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .nav-right::-webkit-scrollbar { display: none; }
+  .nav-link, .nav-mod-pill { white-space: nowrap; flex-shrink: 0; }
   .nav-menu-trigger { display: grid; }
   .rail-home-mobile { display: flex; }
-  .rail-backdrop.open { display: block; position: fixed; inset: 60px 0 0 0; z-index: 48; background: rgba(6, 11, 25, 0.55); }
-  .rail { position: fixed; z-index: 50; top: 60px; left: 0; bottom: 0; width: min(310px, 85vw); transform: translateX(-105%); }
+  .rail-backdrop.open { display: block; position: fixed; inset: 0; z-index: 48; background: rgba(6, 11, 25, 0.55); }
+  .rail { position: fixed; z-index: 50; top: 0; left: 0; bottom: 0; height: 100vh; width: min(310px, 85vw); transform: translateX(-105%); }
   .rail.open { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+  .mods, .eval-grid, .co-list { grid-template-columns: 1fr; }
   .pyq-sol-grid { grid-template-columns: 1fr; }
+  main { padding: 16px 12px 60px; }
 }
 @media (max-width: 600px) {
-  .hero-parallax { padding: 24px 18px; }
+  .hero-parallax { padding: 22px 16px; }
   .nav-search-trigger span.search-label, .nav-search-trigger kbd { display: none; }
+  .qp-shell { padding: 14px; }
+  .site-footer { flex-direction: column; text-align: center; }
 }
 
 </style>
@@ -698,7 +845,9 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
 
 <header class="atlas-nav">
   <div class="nav-left">
-    <button class="nav-icon-btn nav-menu-trigger" id="menu-btn" title="Open navigation" aria-label="Open navigation">☰</button>
+    <button class="nav-icon-btn nav-menu-trigger" id="menu-btn" title="Open navigation" aria-label="Open navigation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
     <a class="nav-brand" href="#home">
       <img class="brand-ksu theme-dark-only" src="assets/ksucet-dark.png" alt="KSU CET">
       <img class="brand-ksu theme-light-only" src="assets/ksucet-light.png" alt="KSU CET">
@@ -707,19 +856,29 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
       <img class="brand-logo theme-light-only" src="assets/logo-light.png" alt="SAC Learn">
       <div class="brand-meta">
         <span class="brand-name">GCEST103 · Mechanics</span>
-        <span class="brand-sub">KTU 2024 Scheme · Interactive Atlas</span>
+        <span class="brand-sub">KTU 2024 Scheme</span>
       </div>
     </a>
   </div>
-  <div class="nav-right">
+  <nav class="nav-right" aria-label="Primary navigation">
+    <a class="nav-link nav-back-sac" href="https://saclearn.ksucet.in/" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to SAC
+    </a>
     <a class="nav-link" href="#home">Overview</a>
+    <div class="nav-mod-pills">
+      <a class="nav-link nav-mod-pill" href="#t-1-1">Mod 1</a>
+      <a class="nav-link nav-mod-pill" href="#t-2-1">Mod 2</a>
+      <a class="nav-link nav-mod-pill" href="#t-3-1">Mod 3</a>
+      <a class="nav-link nav-mod-pill" href="#t-4-1">Mod 4</a>
+    </div>
     <a class="nav-link" href="#mindmap">Mind Map</a>
-    <a class="nav-link" href="#cheatsheet">Cheat Sheet</a>
-    <a class="nav-link" href="#pyq-bank">Solved PYQs</a>
+    <a class="nav-link" href="#mech-labs">Mech Labs</a>
+    <a class="nav-link" href="#pyq-bank">PYQs</a>
+    <a class="nav-link" href="#quiz-portal">Quiz</a>
+    <a class="nav-link" href="#cheatsheet">Formula Sheet</a>
     <a class="nav-link" href="#flashcards">Flashcards</a>
-    <a class="nav-link" href="#mock-test">Model Paper</a>
-    <a class="nav-link" href="#quiz-portal">MCQ Portal</a>
-    <button class="nav-search-trigger" id="nav-search-btn" title="Search syllabus, formulas & PYQs (Ctrl+K)">
+    <button class="nav-search-trigger" id="nav-search-btn" title="Search syllabus, formulas &amp; PYQs (Ctrl+K)">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <span class="search-label">Search</span>
       <kbd>Ctrl+K</kbd>
@@ -728,7 +887,7 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
       <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
-  </div>
+  </nav>
 </header>
 
 <div class="shell" id="shell">
@@ -743,18 +902,50 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
       <small id="prog-text">0 / 19 topics completed</small>
     </div>
     <div class="rail-actions">
-      <a class="rail-action-item rail-home-mobile" href="#home"><span class="rail-action-ico">🏠</span><span class="rail-action-txt">Overview</span></a>
-      <a class="rail-action-item" href="#mindmap"><span class="rail-action-ico">🧠</span><span class="rail-action-txt">Interactive Mind Map</span></a>
-      <a class="rail-action-item" href="#cheatsheet"><span class="rail-action-ico">📐</span><span class="rail-action-txt">Formula Cheat Sheet</span></a>
-      <a class="rail-action-item" href="#pyq-bank"><span class="rail-action-ico">📝</span><span class="rail-action-txt">Solved PYQs (2024–26)</span></a>
-      <a class="rail-action-item" href="#flashcards"><span class="rail-action-ico">🃏</span><span class="rail-action-txt">Swirl Flashcards (48)</span></a>
-      <a class="rail-action-item" href="#mock-test"><span class="rail-action-ico">📄</span><span class="rail-action-txt">Model Paper (60M)</span></a>
-      <a class="rail-action-item" href="#quiz-portal"><span class="rail-action-ico">⏱️</span><span class="rail-action-txt">MCQ Quiz Portal (1-by-1)</span></a>
+      <a class="rail-action-item rail-home-mobile" href="#home">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        <span class="rail-action-txt">Overview</span>
+      </a>
+      <a class="rail-action-item" href="https://saclearn.ksucet.in/" target="_blank" rel="noopener">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
+        <span class="rail-action-txt">Back to SAC Learn</span>
+      </a>
+      <a class="rail-action-item" href="#mindmap">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><line x1="9.5" y1="10.2" x2="5.6" y2="7.2"/><line x1="14.5" y1="10.2" x2="18.4" y2="7.2"/><line x1="9.5" y1="13.8" x2="5.6" y2="16.8"/><line x1="14.5" y1="13.8" x2="18.4" y2="16.8"/></svg></span>
+        <span class="rail-action-txt">Mind Map</span>
+      </a>
+      <a class="rail-action-item" href="#mech-labs">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l4 8a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 15l4-8V3z"/><line x1="7" y1="13" x2="17" y2="13"/></svg></span>
+        <span class="rail-action-txt">Mech Interactive Labs</span>
+      </a>
+      <a class="rail-action-item" href="#cheatsheet">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span class="rail-action-txt">Formula Sheet</span>
+      </a>
+      <a class="rail-action-item" href="#pyq-bank">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <span class="rail-action-txt">Solved PYQs (2024–26)</span>
+      </a>
+      <a class="rail-action-item" href="#flashcards">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/></svg></span>
+        <span class="rail-action-txt">Flashcards (48)</span>
+      </a>
+      <a class="rail-action-item" href="#mock-test">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <span class="rail-action-txt">Model Paper (60M)</span>
+      </a>
+      <a class="rail-action-item" href="#quiz-portal">
+        <span class="rail-action-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="rail-action-txt">MCQ Quiz Portal</span>
+      </a>
     </div>
     <div class="rail-divider"></div>
     <nav class="rail-accordion" id="rail-accordion"></nav>
     <div class="rail-divider"></div>
-    <button class="btn sync-btn" id="open-sync-btn">☁️ Backup / Sync Progress</button>
+    <button class="btn sync-btn" id="open-sync-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      Backup &amp; Sync Progress
+    </button>
   </aside>
 
   <button class="rail-edge-btn" id="rail-edge-btn" title="Toggle sidebar (Ctrl+B)" aria-label="Toggle sidebar">
@@ -768,43 +959,95 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
       <!-- HOME OVERVIEW -->
       <section class="home show" id="home">
         <div class="hero-parallax" id="hero-parallax">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="hero-kinetic-ring ring-1" aria-hidden="true"></div>
+          <div class="hero-kinetic-ring ring-2" aria-hidden="true"></div>
           <div class="hero-orb orb-1" data-depth="0.18"></div>
           <div class="hero-orb orb-2" data-depth="0.32"></div>
           <div class="hero-orb orb-3" data-depth="0.12"></div>
           <div class="hero-inner" data-depth="0.06">
-            <div class="eyebrow">KTU 2024 SCHEME · GROUP C · GCEST103</div>
-            <h1>Engineering Mechanics<br><span class="hero-grad">Interactive Visual Atlas</span></h1>
-            <p class="lede">Master Statics, Friction, Centroids, Moments of Inertia, Rectilinear &amp; Curvilinear Dynamics, Projectiles, and Rigid-Body Rotation — with <strong>19 subdivided topics</strong>, <strong>numeric-input physics labs</strong>, <strong>colorful block diagrams</strong>, <strong>48 swirl flashcards</strong>, and <strong>every 2024–2026 PYQ solved step-by-step</strong>.</p>
+            <div class="eyebrow">KTU 2024 SCHEME · GCEST103</div>
+            <h1>Engineering Mechanics<br><span class="hero-grad">Course Hub</span></h1>
+            <p class="lede">Master Statics, Friction, Centroids, Moments of Inertia, Rectilinear &amp; Curvilinear Dynamics, Projectiles, and Rigid-Body Rotation — with <strong>19 structured topics</strong>, <strong>interactive physics labs</strong>, <strong>48 flashcards</strong>, and <strong>every 2024–2026 university PYQ solved step-by-step</strong>.</p>
             <div class="hero-cta-row">
               <a class="btn pri" href="#t-1-1">Start Module 1 →</a>
-              <a class="btn" href="#pyq-bank">📝 Browse Solved PYQs</a>
-              <a class="btn" href="#flashcards">🃏 Swirl Flashcards</a>
-              <a class="btn" href="#cheatsheet">📐 Formula Sheet</a>
+              <a class="btn" href="#mech-labs">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l4 8a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 15l4-8V3z"/></svg>
+                Mech Labs
+              </a>
+              <a class="btn" href="#pyq-bank">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Solved PYQs
+              </a>
+              <a class="btn" href="#cheatsheet">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Formula Sheet
+              </a>
+              <a class="btn" href="#quiz-portal">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                MCQ Quiz
+              </a>
             </div>
-          </div>
-        </div>
-
-        <div class="how">
-          <div class="how-card">
-            <b>1. Colorful Block Diagrams</b>
-            <p>Every subtopic opens with an interactive visual taxonomy or force-flow block diagram so you see the big picture before equations.</p>
-          </div>
-          <div class="how-card">
-            <b>2. Direct Numeric Physics Labs</b>
-            <p>Enter exact forces, angles, masses, and coefficients directly in number boxes (no fussy sliders) and step through the live FBD &amp; animation.</p>
-          </div>
-          <div class="how-card">
-            <b>3. Challenge &amp; Focus Modes</b>
-            <p>Toggle <code>💡 Challenge</code> inside any stepper to predict the next value before revealing it, or hit <code>⛶ Focus</code> for full-screen labs.</p>
-          </div>
-          <div class="how-card">
-            <b>4. Complete 2024–26 PYQ Bank</b>
-            <p>Every May 2026, Dec 2025, May 2025, and Dec 2024 university question is solved in full with custom SVG free-body diagrams.</p>
           </div>
         </div>
 
         <h2 class="home-sec-title">Course Modules &amp; Subtopics</h2>
         <div class="mods" id="home-mods"></div>
+
+        <h2 class="home-sec-title">Syllabus, Marks Distribution &amp; Course Outcomes</h2>
+        <div class="eval-grid">
+          <div class="eval-card">
+            <div class="eval-head">
+              <span class="eval-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </span>
+              <strong>Internal Evaluation · 40 Marks</strong>
+            </div>
+            <div class="eval-rows">
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Attendance</span><strong>5</strong></div>
+                <div class="eval-bar"><i style="--w:33%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Assignment &amp; Continuous Assessment</span><strong>5</strong></div>
+                <div class="eval-bar"><i style="--w:33%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Internal Series Exam 1 (Modules 1 &amp; 2)</span><strong>15</strong></div>
+                <div class="eval-bar"><i style="--w:100%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Internal Series Exam 2 (Modules 3 &amp; 4)</span><strong>15</strong></div>
+                <div class="eval-bar"><i style="--w:100%"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eval-card">
+            <div class="eval-head">
+              <span class="eval-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <strong>End Semester Exam · 60 Marks (Total 100)</strong>
+            </div>
+            <div class="eval-rows">
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Part A — 8 Short Questions (8 × 3M)</span><strong>24</strong></div>
+                <div class="eval-bar"><i style="--w:67%"></i></div>
+              </div>
+              <div class="eval-row">
+                <div class="eval-lbl"><span>Part B — 4 Analytical Problems (4 × 9M)</span><strong>36</strong></div>
+                <div class="eval-bar"><i style="--w:100%"></i></div>
+              </div>
+            </div>
+            <div class="co-list">
+              <div class="co-pill"><b>CO1</b><span>Apply 2D/3D statics &amp; equilibrium to beams &amp; frames</span></div>
+              <div class="co-pill"><b>CO2</b><span>Analyze friction, centroids &amp; area/mass MOI</span></div>
+              <div class="co-pill"><b>CO3</b><span>Solve rectilinear kinematics &amp; D'Alembert kinetics</span></div>
+              <div class="co-pill"><b>CO4</b><span>Model curvilinear, projectile &amp; rigid-body rotation</span></div>
+            </div>
+          </div>
+        </div>
       </section>
 
 <!-- MODULE 1: STATICS & BEAMS (6 SUBTOPICS) -->
@@ -817,7 +1060,7 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Interactive Block Diagram: Taxonomy of Engineering Mechanics</div><span class="bd-sub">Click any block to inspect</span></div>
+    <div class="bd-head"><div class="bd-title">Interactive Block Diagram: Taxonomy of Engineering Mechanics</div><span class="bd-sub">Click any block to inspect</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Statics:</strong> Bodies at rest or moving with constant velocity (a = 0). Governed by ΣF = 0 and ΣM = 0. Focus of Modules 1 &amp; 2."><b>Statics</b><span>ΣF = 0, ΣM = 0 (a = 0)</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Kinematics:</strong> Geometry of motion (s, v, a, θ, ω, α) without considering the forces or masses causing it."><b>Kinematics</b><span>Motion geometry (s, v, a)</span></button>
@@ -830,7 +1073,7 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
   <div class="idea"><b>Core Intuition</b>A <b>rigid body</b> does not deform under load. Because internal distances never change, only the <em>magnitude, direction, and line of action</em> of a force matter for external equilibrium.</div>
 
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Fundamental Laws &amp; Force Systems</div><span class="sd-badge">PPTX Deck · Module 1</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Fundamental Laws &amp; Force Systems</div><span class="sd-badge">PPTX Deck · Module 1</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -954,7 +1197,7 @@ details.reveal summary { cursor: pointer; font-weight: 700; }
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: 2D Force Composition Workflow</div><span class="bd-sub">Click a stage</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: 2D Force Composition Workflow</div><span class="bd-sub">Click a stage</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Step 1 — Resolve:</strong> Project every force Fᵢ onto orthogonal axes: Fₓ = F cos θ, Fᵧ = F sin θ (measure θ from +x CCW)."><b>1. Orthogonal Resolution</b><span>F<sub>x</sub> = F cosθ, F<sub>y</sub> = F sinθ</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Step 2 — Sum Components:</strong> Compute algebraic sums ΣFₓ and ΣFᵧ keeping signs (+right/+up, −left/−down)."><b>2. Algebraic Sum</b><span>ΣF<sub>x</sub> &amp; ΣF<sub>y</sub></span></button>
@@ -971,7 +1214,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: 2D Force Systems, Resolution &amp; Resultant</div><span class="sd-badge">PPTX Deck · Subtopic 1.2</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: 2D Force Systems, Resolution &amp; Resultant</div><span class="sd-badge">PPTX Deck · Subtopic 1.2</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1052,7 +1295,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Moment vs Couple vs Force–Couple System</div><span class="bd-sub">Click to compare</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Moment vs Couple vs Force–Couple System</div><span class="bd-sub">Click to compare</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Moment of a Force:</strong> M₀ = F × d⊥ (depends on reference point O). Positive CCW, negative CW."><b>Moment M<sub>0</sub> = F·d</b><span>Point-dependent turning effect</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Couple:</strong> Two equal, opposite, parallel non-collinear forces. Net force ΣF = 0; pure moment M = F·d is a <em>free vector</em> (same about ANY point)."><b>Pure Couple</b><span>ΣF = 0, free moment M = F·d</span></button>
@@ -1064,7 +1307,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Moments, Couples &amp; Varignon's Theorem</div><span class="sd-badge">PPTX Deck · Subtopic 1.3</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Moments, Couples &amp; Varignon's Theorem</div><span class="sd-badge">PPTX Deck · Subtopic 1.3</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1141,7 +1384,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: 3D Vector Force &amp; Moment Pipeline</div><span class="bd-sub">Click each step</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: 3D Vector Force &amp; Moment Pipeline</div><span class="bd-sub">Click each step</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Position Vector:</strong> AB = (x₂−x₁)i + (y₂−y₁)j + (z₂−z₁)k. Length |AB| = <span class="sqrt"><span class="rad">√</span><span class="radicand">Δx²+Δy²+Δz²</span></span>."><b>Position Vector AB</b><span>Δx i + Δy j + Δz k</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>2. Unit Vector &amp; Force:</strong> û = <span class="frac"><span class="num">AB</span><span class="den">|AB|</span></span> = cosθ<sub>x</sub> i + cosθ<sub>y</sub> j + cosθ<sub>z</sub> k. Then F = |F| · û."><b>Force Vector F</b><span>F = |F| · û</span></button>
@@ -1152,7 +1395,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: 3D Force Vectors &amp; Space Trusses</div><span class="sd-badge">PPTX Deck · Subtopic 1.4</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: 3D Force Vectors &amp; Space Trusses</div><span class="sd-badge">PPTX Deck · Subtopic 1.4</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1230,7 +1473,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Equilibrium Solver &amp; Lami's Theorem</div><span class="bd-sub">Click a node</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Equilibrium Solver &amp; Lami's Theorem</div><span class="bd-sub">Click a node</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Free Body Diagram (FBD):</strong> Sketch the isolated body, remove supports, and draw all active loads + unknown reactions (normal, tension, hinge Rₓ/Rᵧ)."><b>1. Draw FBD</b><span>Isolate body &amp; replace supports</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Lami's Theorem:</strong> If 3 coplanar concurrent forces are in equilibrium: F₁/sinα = F₂/sinβ = F₃/sinγ."><b>2. Lami's Theorem</b><span><span class="frac"><span class="num">F<sub>1</sub></span><span class="den">sinα</span></span> = <span class="frac"><span class="num">F<sub>2</sub></span><span class="den">sinβ</span></span> = <span class="frac"><span class="num">F<sub>3</sub></span><span class="den">sinγ</span></span></span></button>
@@ -1241,7 +1484,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: FBD, Lami's Theorem &amp; Contact Spheres</div><span class="sd-badge">PPTX Deck · Subtopic 1.5</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: FBD, Lami's Theorem &amp; Contact Spheres</div><span class="sd-badge">PPTX Deck · Subtopic 1.5</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1317,7 +1560,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Beam Support Types &amp; Unknowns</div><span class="bd-sub">Click support type</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Beam Support Types &amp; Unknowns</div><span class="bd-sub">Click support type</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Roller Support (1 Unknown):</strong> Reaction R_B acts perpendicular to the rolling surface. Allows rotation &amp; horizontal translation."><b>Roller Support</b><span>1 reaction (⊥ surface)</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Hinge / Pin Support (2 Unknowns):</strong> Resists horizontal (H_A) and vertical (V_A) translation, allows free rotation (M_A = 0)."><b>Hinge / Pin</b><span>2 reactions (H<sub>A</sub>, V<sub>A</sub>)</span></button>
@@ -1329,7 +1572,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Beams, Supports &amp; UDL Reactions</div><span class="sd-badge">PPTX Deck · Subtopic 1.6</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Beams, Supports &amp; UDL Reactions</div><span class="sd-badge">PPTX Deck · Subtopic 1.6</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1406,7 +1649,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Friction Regimes &amp; Cone of Friction</div><span class="bd-sub">Click regime</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Friction Regimes &amp; Cone of Friction</div><span class="bd-sub">Click regime</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Static (No Motion):</strong> Applied P &lt; μ_s N. Friction F = P (self-adjusting, NOT μ_s N!)."><b>Static Equilibrium</b><span>F = P &lt; μ<sub>s</sub> N</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>2. Impending Motion:</strong> Body is on the verge of slipping: F = F_max = μ_s N. Resultant R makes Angle of Friction φ = tan⁻¹(μ_s) with normal N."><b>Impending Slip</b><span>F = μ<sub>s</sub> N, φ = tan⁻¹(μ<sub>s</sub>)</span></button>
@@ -1419,7 +1662,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   <div class="trap"><b>Classic Trap</b>Never blindly set F = μ<sub>s</sub> N unless motion is <em>impending</em>! If W sinθ &lt; μ<sub>s</sub> W cosθ with no extra push, F is simply W sinθ.</div>
 
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Dry Friction &amp; Angle of Repose</div><span class="sd-badge">PPTX Deck · Module 2</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Dry Friction &amp; Angle of Repose</div><span class="sd-badge">PPTX Deck · Module 2</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1505,7 +1748,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Ladder Equilibrium Strategy</div><span class="bd-sub">Click a step</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Ladder Equilibrium Strategy</div><span class="bd-sub">Click a step</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>At Floor (A):</strong> Normal R_A acts upward. As ladder tends to slip outward, friction F_A = μ_A R_A acts INWARD toward the wall."><b>Floor Contact A</b><span>R<sub>A</sub> ↑, F<sub>A</sub> → wall</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>At Wall (B):</strong> Normal R_B acts horizontally away from wall. As top slips downward, friction F_B = μ_B R_B acts UPWARD (0 if smooth)."><b>Wall Contact B</b><span>R<sub>B</sub> →, F<sub>B</sub> ↑</span></button>
@@ -1516,7 +1759,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Ladder &amp; Wedge Friction</div><span class="sd-badge">PPTX Deck · Subtopic 2.2</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Ladder &amp; Wedge Friction</div><span class="sd-badge">PPTX Deck · Subtopic 2.2</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1594,7 +1837,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Standard Centroids &amp; Tabular Method</div><span class="bd-sub">Click shape</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Standard Centroids &amp; Tabular Method</div><span class="bd-sub">Click shape</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Rectangle (b×h):</strong> Area = bh, x̄ = <span class="frac"><span class="num">b</span><span class="den">2</span></span>, ȳ = <span class="frac"><span class="num">h</span><span class="den">2</span></span> from bottom-left corner."><b>Rectangle</b><span>A = bh, (<span class="frac"><span class="num">b</span><span class="den">2</span></span>, <span class="frac"><span class="num">h</span><span class="den">2</span></span>)</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Triangle (b×h):</strong> Area = ½bh, ȳ = <span class="frac"><span class="num">h</span><span class="den">3</span></span> from base (2<span class="frac"><span class="num">h</span><span class="den">3</span></span> from apex)."><b>Triangle</b><span>A = ½bh, ȳ = <span class="frac"><span class="num">h</span><span class="den">3</span></span></span></button>
@@ -1606,7 +1849,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Centroids of Composite &amp; Cut-Out Areas</div><span class="sd-badge">PPTX Deck · Subtopic 2.3</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Centroids of Composite &amp; Cut-Out Areas</div><span class="sd-badge">PPTX Deck · Subtopic 2.3</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1679,7 +1922,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: MOI Formula Vault</div><span class="bd-sub">Click theorem/shape</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: MOI Formula Vault</div><span class="bd-sub">Click theorem/shape</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Rectangle:</strong> I_Gxx = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">3</span></span>. Triangle: I<sub>Gxx</sub> = <span class="frac"><span class="num">bh³</span><span class="den">36</span></span>, I<sub>base</sub> = <span class="frac"><span class="num">bh³</span><span class="den">12</span></span>."><b>Rect &amp; Triangle</b><span><span class="frac"><span class="num">bh³</span><span class="den">12</span></span> &amp; <span class="frac"><span class="num">bh³</span><span class="den">36</span></span></span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Circle &amp; Semicircle:</strong> Circle I_G = <span class="frac"><span class="num">πd⁴</span><span class="den">64</span></span>, J = <span class="frac"><span class="num">πd⁴</span><span class="den">32</span></span>. Semicircle I<sub>base</sub> = <span class="frac"><span class="num">πR⁴</span><span class="den">8</span></span>, I<sub>G</sub> = 0.11 R⁴."><b>Circle &amp; Semi</b><span><span class="frac"><span class="num">πd⁴</span><span class="den">64</span></span>, 0.11R⁴</span></button>
@@ -1691,7 +1934,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Area Moment of Inertia &amp; Axis Theorems</div><span class="sd-badge">PPTX Deck · Subtopic 2.4</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Area Moment of Inertia &amp; Axis Theorems</div><span class="sd-badge">PPTX Deck · Subtopic 2.4</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1767,7 +2010,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Mass MOI of Standard Rigid Bodies</div><span class="bd-sub">Click body</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Mass MOI of Standard Rigid Bodies</div><span class="bd-sub">Click body</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Thin Ring / Hoop:</strong> All mass at radius R ⇒ I = mR² (highest inertia, slowest to roll!)."><b>Thin Ring</b><span>I = mR²</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Solid Disc / Cylinder:</strong> About central axis: I = ½mR² (k = <span class="frac"><span class="num">R</span><span class="den">√2</span></span>)."><b>Solid Disc</b><span>I = ½ mR²</span></button>
@@ -1779,7 +2022,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Mass Moment of Inertia</div><span class="sd-badge">PPTX Deck · Subtopic 2.5</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Mass Moment of Inertia</div><span class="sd-badge">PPTX Deck · Subtopic 2.5</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1854,7 +2097,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Calculus Chain of Kinematics</div><span class="bd-sub">Click a quantity</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Calculus Chain of Kinematics</div><span class="bd-sub">Click a quantity</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Displacement s(t):</strong> Integrate velocity v(t) dt. Area under the v–t curve gives Δs."><b>Displacement s(t)</b><span>s = ∫ v dt (Area of v–t)</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Velocity v(t):</strong> Rate of change v = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span> (slope of s–t). Also v = u + ∫ a dt."><b>Velocity v = <span class="frac"><span class="num">ds</span><span class="den">dt</span></span></b><span>Slope of s–t</span></button>
@@ -1866,7 +2109,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Rectilinear Kinematics &amp; Variable Acceleration</div><span class="sd-badge">PPTX Deck · Subtopic 3.1</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Rectilinear Kinematics &amp; Variable Acceleration</div><span class="sd-badge">PPTX Deck · Subtopic 3.1</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -1942,7 +2185,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Kinetics Solution Sequence</div><span class="bd-sub">Click step</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Kinetics Solution Sequence</div><span class="bd-sub">Click step</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>1. Normal Reaction N:</strong> Sum forces perpendicular to surface: ΣF_⊥ = 0 ⇒ N = mg cosθ − P sinα."><b>1. Find Normal N</b><span>ΣF<sub>⊥</sub> = 0</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>2. Kinetic Friction F_k:</strong> Always opposes velocity: F_k = μ_k N."><b>2. Friction F<sub>k</sub> = μ<sub>k</sub> N</b><span>Opposes motion</span></button>
@@ -1953,7 +2196,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Kinetics — Horizontal &amp; Inclined Surfaces</div><span class="sd-badge">PPTX Deck · Subtopic 3.2</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Kinetics — Horizontal &amp; Inclined Surfaces</div><span class="sd-badge">PPTX Deck · Subtopic 3.2</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -2031,7 +2274,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Elevator Apparent Weight Cases</div><span class="bd-sub">Click lift state</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Elevator Apparent Weight Cases</div><span class="bd-sub">Click lift state</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Accelerating Upward (+a ↑):</strong> Inertia force ma acts DOWNWARD ⇒ Tension/Reaction R = m(g + a) (feels heavier!)."><b>Upward Accel (a ↑)</b><span>R = m(g + a)</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Accelerating Downward (a ↓):</strong> Inertia force ma acts UPWARD ⇒ R = m(g − a) (feels lighter!)."><b>Downward Accel (a ↓)</b><span>R = m(g − a)</span></button>
@@ -2043,7 +2286,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: D'Alembert's Principle &amp; Lift Motion</div><span class="sd-badge">PPTX Deck · Subtopic 3.3</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: D'Alembert's Principle &amp; Lift Motion</div><span class="sd-badge">PPTX Deck · Subtopic 3.3</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -2117,7 +2360,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Connected-Body Configurations</div><span class="bd-sub">Click system</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Connected-Body Configurations</div><span class="bd-sub">Click system</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Atwood Machine (m<sub>1</sub> &gt; m<sub>2</sub>):</strong> a = <span class='frac'><span class='num'>(m<sub>1</sub> − m<sub>2</sub>)g</span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span>, Tension T = <span class='frac'><span class='num'>2m<sub>1</sub>m<sub>2</sub>g</span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span>."><b>Atwood Pulley</b><span>a = <span class="frac"><span class="num">(m<sub>1</sub> − m<sub>2</sub>)g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span></span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Horizontal Table + Hanging Mass:</strong> m<sub>1</sub> on table (friction μ), m<sub>2</sub> hanging: a = <span class='frac'><span class='num'>(m<sub>2</sub> − μm<sub>1</sub>)g</span><span class='den'>m<sub>1</sub> + m<sub>2</sub></span></span>."><b>Table + Hanging</b><span>a = <span class="frac"><span class="num">(m<sub>2</sub> − μm<sub>1</sub>)g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span></span></button>
@@ -2129,7 +2372,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </div>
 
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Multi-Pulley &amp; Inclined Connected Systems</div><span class="sd-badge">PPTX Deck · Module 3</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Multi-Pulley &amp; Inclined Connected Systems</div><span class="sd-badge">PPTX Deck · Module 3</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -2249,7 +2492,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Curvilinear Acceleration Decomposition</div><span class="bd-sub">Click component</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Curvilinear Acceleration Decomposition</div><span class="bd-sub">Click component</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Tangential Acceleration a_t:</strong> Acts along the tangent to the path: a_t = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span>. Zero if speed is constant!"><b>Tangential a<sub>t</sub> = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span></b><span>Changes speed</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Normal (Centripetal) Acceleration a_n:</strong> Always points inward toward center of curvature: a_n = <span class="frac"><span class="num">v²</span><span class="den">ρ</span></span>. Never zero on a curve!"><b>Normal a<sub>n</sub> = <span class="frac"><span class="num">v²</span><span class="den">ρ</span></span></b><span>Changes direction</span></button>
@@ -2261,7 +2504,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Curvilinear Translation &amp; n–t Components</div><span class="sd-badge">PPTX Deck · Subtopic 4.1</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Curvilinear Translation &amp; n–t Components</div><span class="sd-badge">PPTX Deck · Subtopic 4.1</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -2338,7 +2581,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Projectile Motion Master Equations</div><span class="bd-sub">Click formula block</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Projectile Motion Master Equations</div><span class="bd-sub">Click formula block</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Time of Flight (Level):</strong> T = <span class="frac"><span class="num">2u sinα</span><span class="den">g</span></span>. Peak time is T/2 = <span class="frac"><span class="num">u sinα</span><span class="den">g</span></span>."><b>Time of Flight T</b><span>T = <span class="frac"><span class="num">2u sinα</span><span class="den">g</span></span></span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Maximum Height H:</strong> H_max = <span class="frac"><span class="num">u² sin²α</span><span class="den">2g</span></span>. Occurs where v<sub>y</sub> = 0."><b>Max Height H<sub>max</sub></b><span><span class="frac"><span class="num">u² sin²α</span><span class="den">2g</span></span></span></button>
@@ -2349,7 +2592,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </div>
 
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: All 5 Projectile Motion Varieties</div><span class="sd-badge">PPTX Deck · Module 4</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: All 5 Projectile Motion Varieties</div><span class="sd-badge">PPTX Deck · Module 4</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -2476,7 +2719,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Linear ↔ Angular Analogy</div><span class="bd-sub">Click pair</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Linear ↔ Angular Analogy</div><span class="bd-sub">Click pair</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Displacement:</strong> s ↔ θ (radians). 1 revolution = 2π rad. Rim arc s = r·θ."><b>θ (rad) ↔ s = rθ</b><span>1 rev = 2π rad</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Velocity:</strong> v ↔ ω (rad/s). ω = <span class="frac"><span class="num">2πN</span><span class="den">60</span></span> (where N is RPM). Rim speed v = r·ω."><b>ω = <span class="frac"><span class="num">2πN</span><span class="den">60</span></span> ↔ v = rω</b><span>RPM to rad/s</span></button>
@@ -2487,7 +2730,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Kinematics of Fixed-Axis Rotation</div><span class="sd-badge">PPTX Deck · Subtopic 4.3</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Kinematics of Fixed-Axis Rotation</div><span class="sd-badge">PPTX Deck · Subtopic 4.3</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -2561,7 +2804,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </header>
 
   <div class="bd-wrap">
-    <div class="bd-head"><div class="bd-title">🎨 Block Diagram: Rotational Kinetics &amp; Coupled Hoist</div><span class="bd-sub">Click concept</span></div>
+    <div class="bd-head"><div class="bd-title">Block Diagram: Rotational Kinetics &amp; Coupled Hoist</div><span class="bd-sub">Click concept</span></div>
     <div class="bd-grid">
       <button type="button" class="bd-node bd-c1 on" data-detail="<strong>Rotational 2nd Law:</strong> Net Torque τ = I·α (where I = m k² for flywheel or ½mR² for solid drum)."><b>Torque τ = I·α</b><span>Rotational Newton II</span></button>
       <button type="button" class="bd-node bd-c2" data-detail="<strong>Hoisting Drum + Hanging Load m₂:</strong> Drum equation: τ_drive − T·R = I_drum·α. Load equation: T − m₂g = m₂·a with a = R·α."><b>Hoisting Drum</b><span>τ − TR = Iα, a = Rα</span></button>
@@ -2572,7 +2815,7 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
 
   
   <div class="slide-deck">
-    <div class="sd-bar"><div class="sd-title">📊 Lecture Slides: Rotational Kinetics, Torque &amp; Hoisting Drums</div><span class="sd-badge">PPTX Deck · Subtopic 4.4</span></div>
+    <div class="sd-bar"><div class="sd-title">Lecture Slides: Rotational Kinetics, Torque &amp; Hoisting Drums</div><span class="sd-badge">PPTX Deck · Subtopic 4.4</span></div>
     <div class="sd-viewport">
       <div class="sd-slide on">
         <div class="sd-text">
@@ -2639,11 +2882,11 @@ Rectangular Method: ΣF<sub>x</sub> = Σ F<sub>i</sub> cos θ<sub>i</sub>,   ΣF
   </div>
 </section>
 
-<!-- FORMULA CHEAT SHEET -->
-<section class="topic" id="cheatsheet" data-mod="0" data-title="Formula Cheat Sheet">
+<!-- FORMULA SHEET -->
+<section class="topic" id="cheatsheet" data-mod="0" data-title="Formula Sheet">
   <header>
     <div class="eyebrow">Quick Reference · GCEST103</div>
-    <h1>Formula &amp; Theorem Cheat Sheet</h1>
+    <h1>Formula &amp; Theorem Sheet</h1>
     <p class="lede">Every essential KTU 2024 Engineering Mechanics equation, centroid formula, MOI theorem, and dynamics relation in one filterable vault.</p>
   </header>
 
@@ -2668,7 +2911,7 @@ d⊥ = <span class="frac"><span class="num">|ΣM<sub>0</sub>|</span><span class=
 F = |F| û,   l² + m² + n² = 1
 M<sub>0</sub> = r × F  (3×3 determinant)</div></div>
     <div class="card cs-card" data-mod="1"><h4>Equilibrium &amp; Lami's Theorem</h4><div class="big-math">ΣF<sub>x</sub> = 0,  ΣF<sub>y</sub> = 0,  ΣM<sub>0</sub> = 0
-F<sub>1</sub> / sinα = F<sub>2</sub> / sinβ = F<sub>3</sub> / sinγ</div></div>
+<span class="frac"><span class="num">F<sub>1</sub></span><span class="den">sinα</span></span> = <span class="frac"><span class="num">F<sub>2</sub></span><span class="den">sinβ</span></span> = <span class="frac"><span class="num">F<sub>3</sub></span><span class="den">sinγ</span></span></div></div>
 
     <div class="card cs-card" data-mod="2"><h4>Coulomb Friction &amp; Repose</h4><div class="big-math">F<sub>max</sub> = μ<sub>s</sub> N,   F<sub>k</sub> = μ<sub>k</sub> N
 Angle of Friction φ = tan⁻¹(μ<sub>s</sub>)
@@ -2690,9 +2933,9 @@ v² = u² + 2as,  s<sub>n</sub> = u + a(n − ½)</div></div>
     <div class="card cs-card" data-mod="3"><h4>D'Alembert's Principle &amp; Lifts</h4><div class="big-math">ΣF − ma = 0
 Lift Up (+a): R = m(g + a)
 Lift Down (−a): R = m(g − a)</div></div>
-    <div class="card cs-card" data-mod="3"><h4>Connected Bodies &amp; Atwood</h4><div class="big-math">Atwood: a = (m<sub>1</sub>−m<sub>2</sub>)g / (m<sub>1</sub>+m<sub>2</sub>)
-T = 2m<sub>1</sub>m<sub>2</sub>g / (m<sub>1</sub>+m<sub>2</sub>)
-Table+Hanging: a = (m<sub>2</sub> − μm<sub>1</sub>)g / (m<sub>1</sub>+m<sub>2</sub>)</div></div>
+    <div class="card cs-card" data-mod="3"><h4>Connected Bodies &amp; Atwood</h4><div class="big-math">Atwood: a = <span class="frac"><span class="num">(m<sub>1</sub> − m<sub>2</sub>)g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span>
+T = <span class="frac"><span class="num">2m<sub>1</sub>m<sub>2</sub>g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span>
+Table+Hanging: a = <span class="frac"><span class="num">(m<sub>2</sub> − μm<sub>1</sub>)g</span><span class="den">m<sub>1</sub> + m<sub>2</sub></span></span></div></div>
 
     <div class="card cs-card" data-mod="4"><h4>Curvilinear n–t Components</h4><div class="big-math">a<sub>t</sub> = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span>,   a<sub>n</sub> = <span class="frac"><span class="num">v²</span><span class="den">ρ</span></span>
 |a| = <span class="sqrt"><span class="rad">√</span><span class="radicand">a<sub>t</sub>² + a<sub>n</sub>²</span></span>
@@ -2706,12 +2949,132 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
   </div>
 </section>
 
-<!-- INTERACTIVE COLORFUL MIND MAP -->
-<section class="topic" id="mindmap" data-mod="0" data-title="Interactive Mind Map">
+<!-- MECH INTERACTIVE LABS HUB -->
+<section class="topic" id="mech-labs" data-mod="0" data-title="Mech Interactive Labs">
+  <header>
+    <div class="eyebrow">Hands-On Physics Simulations · GCEST103</div>
+    <h1>Mechanics Interactive Labs</h1>
+    <p class="lede">Explore every interactive Engineering Mechanics simulation across all 4 modules. Enter exact forces, angles, masses, coefficients, and velocities to visualize free-body diagrams and step-by-step solutions.</p>
+  </header>
+
+  <div class="cs-filter-bar">
+    <div class="cs-pills" id="labs-pills">
+      <button type="button" class="cs-pill on" data-mod="all">All Labs (19)</button>
+      <button type="button" class="cs-pill" data-mod="1">Module 1 (6)</button>
+      <button type="button" class="cs-pill" data-mod="2">Module 2 (5)</button>
+      <button type="button" class="cs-pill" data-mod="3">Module 3 (4)</button>
+      <button type="button" class="cs-pill" data-mod="4">Module 4 (4)</button>
+    </div>
+  </div>
+
+  <div class="labs-grid" id="labs-grid">
+    <a class="lab-hub-card" data-mod="1" href="#t-1-1">
+      <div class="lab-hub-top"><span class="lab-hub-badge">1.1 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Force Resolution &amp; Parallelogram Law</h3>
+      <p>Adjust P, Q, and included angle θ to compute resultant magnitude R and inclination α with live vector polygon.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="1" href="#t-1-2">
+      <div class="lab-hub-top"><span class="lab-hub-badge">1.2 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Varignon's Moment &amp; Coplanar Resultant</h3>
+      <p>Input concurrent/non-concurrent forces and coordinates to locate the resultant line of action and perpendicular arm.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="1" href="#t-1-3">
+      <div class="lab-hub-top"><span class="lab-hub-badge">1.3 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>3D Cartesian Force &amp; Direction Cosines</h3>
+      <p>Enter 3D endpoints and force magnitude to compute unit vector û, direction cosines (l, m, n), and spatial moment.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="1" href="#t-1-4">
+      <div class="lab-hub-top"><span class="lab-hub-badge">1.4 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Lami's Theorem &amp; Concurrent Equilibrium</h3>
+      <p>Solve three concurrent forces in equilibrium (cables, spheres, rollers) with dynamic FBD angle visualization.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="1" href="#t-1-5">
+      <div class="lab-hub-top"><span class="lab-hub-badge">1.5 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Beam Reactions (Point, UDL &amp; UVL)</h3>
+      <p>Configure span length, point loads, and UDL intensities to solve support reactions R<sub>A</sub> and R<sub>B</sub>.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="1" href="#t-1-6">
+      <div class="lab-hub-top"><span class="lab-hub-badge">1.6 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Truss Analysis &amp; Method of Joints</h3>
+      <p>Compute support reactions and axial member forces (tension vs compression) in simple pin-jointed trusses.</p>
+    </a>
+
+    <a class="lab-hub-card" data-mod="2" href="#t-2-1">
+      <div class="lab-hub-top"><span class="lab-hub-badge">2.1 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Inclined Plane &amp; Block Friction</h3>
+      <p>Test impending motion up or down an incline by varying block weight, slope angle α, and friction coefficient μ.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="2" href="#t-2-2">
+      <div class="lab-hub-top"><span class="lab-hub-badge">2.2 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Ladder &amp; Wedge Friction Equilibrium</h3>
+      <p>Analyze ladder slip thresholds with wall/floor friction coefficients μ<sub>w</sub> and μ<sub>f</sub> and live reaction vectors.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="2" href="#t-2-3">
+      <div class="lab-hub-top"><span class="lab-hub-badge">2.3 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Composite Area Centroid Calculator</h3>
+      <p>Locate (x̄, ȳ) of T-sections, I-sections, L-sections, and cutouts using tabular area-moment summation.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="2" href="#t-2-4">
+      <div class="lab-hub-top"><span class="lab-hub-badge">2.4 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Area Moment of Inertia &amp; Parallel Axis</h3>
+      <p>Compute centroidal I<sub>xx</sub>, I<sub>yy</sub>, and radius of gyration k for composite sections using I<sub>G</sub> + Ad².</p>
+    </a>
+    <a class="lab-hub-card" data-mod="2" href="#t-2-5">
+      <div class="lab-hub-top"><span class="lab-hub-badge">2.5 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Mass Moment of Inertia Simulator</h3>
+      <p>Calculate rotational inertia I = ∫r² dm for cylinders, discs, rings, and spheres about centroidal and offset axes.</p>
+    </a>
+
+    <a class="lab-hub-card" data-mod="3" href="#t-3-1">
+      <div class="lab-hub-top"><span class="lab-hub-badge">3.1 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Rectilinear Motion &amp; Variable Acceleration</h3>
+      <p>Visualize s–t, v–t, and a–t curves for uniform and polynomial acceleration equations.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="3" href="#t-3-2">
+      <div class="lab-hub-top"><span class="lab-hub-badge">3.2 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Relative Velocity &amp; River-Boat Crossing</h3>
+      <p>Determine resultant track, drift, and crossing time from boat speed, river current, and heading angle.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="3" href="#t-3-3">
+      <div class="lab-hub-top"><span class="lab-hub-badge">3.3 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>D'Alembert's Principle &amp; Lift Tension</h3>
+      <p>Compute apparent weight and cable tension in accelerating elevators using dynamic equilibrium ΣF − ma = 0.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="3" href="#t-3-4">
+      <div class="lab-hub-top"><span class="lab-hub-badge">3.4 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Connected Bodies &amp; Atwood Pulley</h3>
+      <p>Vary connected masses m<sub>1</sub>, m<sub>2</sub>, incline angle, and μ to compute system acceleration a and string tension T.</p>
+    </a>
+
+    <a class="lab-hub-card" data-mod="4" href="#t-4-1">
+      <div class="lab-hub-top"><span class="lab-hub-badge">4.1 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Curvilinear n–t &amp; Banking of Roads</h3>
+      <p>Simulate normal acceleration v²/ρ, flat-curve skid limits, and ideal banking angles on curved tracks.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="4" href="#t-4-2">
+      <div class="lab-hub-top"><span class="lab-hub-badge">4.2 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Projectile Trajectory Simulator</h3>
+      <p>Adjust launch speed u and angle α to plot parabolic path, time of flight T, max height H, and horizontal range R.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="4" href="#t-4-3">
+      <div class="lab-hub-top"><span class="lab-hub-badge">4.3 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Rigid Body Rotation &amp; Flywheel Dynamics</h3>
+      <p>Compute angular acceleration α = τ/I, angular displacement θ, and kinetic energy ½Iω² for rotating drums.</p>
+    </a>
+    <a class="lab-hub-card" data-mod="4" href="#t-4-4">
+      <div class="lab-hub-top"><span class="lab-hub-badge">4.4 · Lab</span><span class="lab-hub-arrow">→</span></div>
+      <h3>Work-Energy, Impulse &amp; Rolling Motion</h3>
+      <p>Analyze rolling cylinders/spheres on inclines, spring compression, and impact restitution coefficient e.</p>
+    </a>
+  </div>
+</section>
+
+<!-- INTERACTIVE MIND MAP -->
+<section class="topic" id="mindmap" data-mod="0" data-title="Mind Map">
   <header>
     <div class="eyebrow">Visual Roadmap · All 4 Modules</div>
-    <h1>GCEST103 Interactive Mind Map</h1>
-    <p class="lede">Switch between Modules 1–4, zoom in/out, and click any colorful branch node to inspect key formulas, exam points, and jump directly to the lesson.</p>
+    <h1>GCEST103 Mind Map</h1>
+    <p class="lede">Switch between Modules 1–4 and click any branch node to inspect key formulas, exam points, and jump directly to the lesson.</p>
   </header>
 
   <div class="mm-toolbar">
@@ -2722,27 +3085,27 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
       <button type="button" class="cs-pill" data-mm="4">Module 4 · Rotation</button>
     </div>
     <div class="mm-zoom">
-      <button type="button" class="btn" id="mm-zout">−</button>
+      <button type="button" class="btn" id="mm-zout" aria-label="Scale down">−</button>
       <span class="cnt" id="mm-zval" style="min-width:48px;text-align:center;font-family:var(--font-mono);font-size:13px;">100%</span>
-      <button type="button" class="btn" id="mm-zin">+</button>
+      <button type="button" class="btn" id="mm-zin" aria-label="Scale up">+</button>
       <button type="button" class="btn" id="mm-zrst">Reset View</button>
     </div>
   </div>
 
   <div class="mm-layout">
-    <div class="mm-canvas-box">
+    <div class="mm-canvas-box" id="mm-canvas-box">
       <div class="mm-stage" id="mm-stage"></div>
     </div>
     <aside class="mm-inspector" id="mm-inspector"></aside>
   </div>
 </section>
 
-<!-- COMPLETE SOLVED PYQ ARCHIVE (ALL UPLOADED PAPERS, DEDUPLICATED, MODULE-WISE 2x4 GRIDS) -->
+<!-- COMPLETE SOLVED PYQ ARCHIVE (ALL UPLOADED PAPERS, DEDUPLICATED) -->
 <section class="topic" id="pyq-bank" data-mod="0" data-title="Solved PYQs (All Papers)">
   <header>
-    <div class="eyebrow">KTU &amp; CET University Archive · GCEST103 · 2 × 4 Grids</div>
+    <div class="eyebrow">KTU &amp; CET University Archive · GCEST103</div>
     <h1>Complete Solved PYQ Bank (2024–2026)</h1>
-    <p class="lede">Every unique question from the KTU Model Paper, KTU Dec 2024, KTU Dec 2025, CET Nov 2024, CET Dec 2024, CET Oct 2025, and CET Nov 2025 papers — subdivided by Module in 2-column × 4-row grids, with step-by-step solutions, stacked fractions, full-overline roots, and SVG diagrams.</p>
+    <p class="lede">Every unique question from the KTU Model Paper, KTU Dec 2024, KTU Dec 2025, CET Nov 2024, CET Dec 2024, CET Oct 2025, and CET Nov 2025 papers — subdivided by Module with step-by-step solutions, stacked fractions, full-overline roots, and SVG diagrams.</p>
   </header>
 
   <div class="cs-filter-bar">
@@ -3039,12 +3402,12 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
   </div>
 </section>
 
-<!-- SWIRL FLASHCARDS (48 CARDS) -->
-<section class="topic" id="flashcards" data-mod="0" data-title="Swirl Flashcards (48)">
+<!-- FLASHCARDS (48 CARDS) -->
+<section class="topic" id="flashcards" data-mod="0" data-title="Flashcards (48)">
   <header>
     <div class="eyebrow">Active Recall · 48 Cards</div>
-    <h1>Swirl 3D Flashcards</h1>
-    <p class="lede">Master definitions, sign conventions, and formulas across all 4 modules. Click any card or press <code>Space</code> to trigger the 3D swirl flip.</p>
+    <h1>3D Flashcards</h1>
+    <p class="lede">Master definitions, sign conventions, and formulas across all 4 modules. Click any card or press <code>Space</code> to flip.</p>
   </header>
 
   <div class="fc-controls">
@@ -3055,14 +3418,14 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
       <button type="button" class="cs-pill" data-mod="3">Module 3 (12)</button>
       <button type="button" class="cs-pill" data-mod="4">Module 4 (12)</button>
     </div>
-    <button type="button" class="btn" id="fc-shuffle">🔀 Shuffle Deck</button>
+    <button type="button" class="btn" id="fc-shuffle">Shuffle Deck</button>
   </div>
 
   <div class="fc-stage" id="fc-stage"></div>
 
   <div class="fc-nav">
     <button type="button" class="btn" id="fc-prev">◀ Previous</button>
-    <button type="button" class="btn pri" id="fc-flip">↻ Swirl Flip (Space)</button>
+    <button type="button" class="btn pri" id="fc-flip">↻ Flip Card (Space)</button>
     <button type="button" class="btn" id="fc-next">Next ▶</button>
   </div>
 </section>
@@ -3081,7 +3444,7 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
         <strong style="font-size:17px;">KTU 2024 Model Paper (60 Marks)</strong>
         <div style="font-size:14px;color:var(--muted);">Expand each question below to reveal its marking scheme &amp; step-by-step solution.</div>
       </div>
-      <a class="btn pri" href="#quiz-portal">⏱️ Open 1-by-1 MCQ Quiz Portal →</a>
+      <a class="btn pri" href="#quiz-portal">Open MCQ Quiz Portal →</a>
     </div>
   </div>
 
@@ -3104,18 +3467,18 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
   </div>
 </section>
 
-<!-- DEDICATED SINGLE-QUESTION-PER-PAGE MCQ QUIZ PORTAL -->
+<!-- DEDICATED MCQ QUIZ PORTAL -->
 <section class="topic" id="quiz-portal" data-mod="0" data-title="MCQ Quiz Portal">
   <header>
-    <div class="eyebrow">Interactive Assessment Portal · 1 Question Per Page</div>
+    <div class="eyebrow">Interactive Assessment Portal</div>
     <h1>GCEST103 Timed MCQ Portal</h1>
-    <p class="lede">Answer one question at a time. Selecting an option highlights <b style="color:var(--green)">Green</b> for correct or <b style="color:var(--red)">Red</b> for wrong with instant explanation.</p>
+    <p class="lede">Select an option to check your answer immediately with a step-by-step explanation.</p>
   </header>
   <div class="qp-shell" id="qp-shell">
     <div class="qp-top">
       <div><span class="eyebrow" id="qp-counter">Question 1 of 12</span></div>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
-        <div class="mt-timer">⏱️ <strong id="mt-timer-val">20:00</strong></div>
+        <div class="mt-timer"><strong id="mt-timer-val">20:00</strong></div>
         <div class="mt-score-disp">Score: <strong id="mt-score-val">0</strong> / <span id="qp-total">12</span></div>
         <a class="btn" href="#mock-test">← Model Paper</a>
       </div>
@@ -3132,7 +3495,23 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
 
 
       <footer class="site-footer">
-        <strong>Student Assist Cell (SAC)</strong> — An initiative of <strong>KSU CET Unit</strong> · Built by <strong>Aashish David Abraham (CS Batch 2030)</strong>
+        <div class="footer-brand">
+          <strong>Student Assist Cell (SAC)</strong> — An initiative of <strong>KSU CET Unit</strong> · Built by <strong>Aashish David Abraham</strong>
+        </div>
+        <div class="footer-links" aria-label="Contact and social links">
+          <a class="footer-ico-btn" href="http://www.youtube.com/@STUDENTASSISTCELLCET" target="_blank" rel="noopener" title="SAC YouTube Channel" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+          <a class="footer-ico-btn" href="https://www.instagram.com/aashish.david_?gwpx=MWNiYXNnNGk1eTFoaA==" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="footer-ico-btn" href="mailto:aashishdavidabraham@gmail.com" title="Email: aashishdavidabraham@gmail.com" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+          <a class="footer-ico-btn" href="https://www.linkedin.com/in/aashish-david-abraham" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
       </footer>
     </div><!-- /.page -->
   </main>
@@ -3141,7 +3520,9 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
 <dialog class="cmd-dialog" id="search-dialog">
   <div class="cmd-box">
     <div class="cmd-input-wrap">
-      <span class="cmd-icon">🔍</span>
+      <span class="cmd-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
       <input type="text" id="cmd-input" placeholder="Search topics, formulas, PYQs, flashcards..." autocomplete="off">
       <kbd id="cmd-esc">ESC</kbd>
     </div>
@@ -3152,7 +3533,7 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
 <dialog class="sync-modal" id="sync-dialog">
   <div class="sync-modal-box">
     <div class="sync-modal-head">
-      <h3>☁️ Backup &amp; Sync Progress</h3>
+      <h3>Backup &amp; Sync Progress</h3>
       <button class="btn" id="close-sync-btn" aria-label="Close">✕</button>
     </div>
     <div class="sync-modal-body">
@@ -3167,8 +3548,15 @@ Hoist: τ − m<sub>L</sub> g R = (I<sub>d</sub> + m<sub>L</sub> R²) α</div></
       <div class="sync-sec">
         <label>Export / Import JSON Backup</label>
         <div class="sync-btn-row">
-          <button class="btn" id="export-json-btn">⬇ Download JSON</button>
-          <label class="btn file-btn">⬆ Import JSON<input type="file" id="import-json-input" accept=".json" hidden></label>
+          <button class="btn" id="export-json-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download JSON
+          </button>
+          <label class="btn file-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import JSON
+            <input type="file" id="import-json-input" accept=".json" hidden>
+          </label>
           <button class="btn" id="reset-prog-btn" style="color:var(--red);border-color:var(--red);">Reset Progress</button>
         </div>
       </div>
@@ -3218,7 +3606,8 @@ function makePlayer(host, render, onBeforeAction) {
   const rng = document.createElement("input");
   rng.type = "range"; rng.min = 0; rng.max = 0; rng.value = 0;
   const cnt = document.createElement("span"); cnt.className = "cnt";
-  const bChal = mkBtn("💡 Challenge", "Hide solution until you predict it");
+  const bChal = mkBtn("Challenge", "Hide solution until you predict it");
+  bChal.innerHTML = `<svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-2px;margin-right:4px'><path d='M9 18h6'/><path d='M10 22h4'/><path d='M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z'/></svg>Challenge`;
   bChal.classList.add("btn-challenge");
 
   ctrl.append(bFirst, bPrev, bNext, bLast, bPlay, rng, cnt, bChal);
@@ -3307,10 +3696,11 @@ function initWidget(el) {
   const top = $(".bench-top", el);
   if (top && !$(".bench-focus-btn", top)) {
     const fb = document.createElement("button");
-    fb.type = "button"; fb.className = "bench-focus-btn"; fb.textContent = "⛶ Focus";
+    const focusIco = `<svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-1px;margin-right:4px'><polyline points='15 3 21 3 21 9'/><polyline points='9 21 3 21 3 15'/><line x1='21' y1='3' x2='14' y2='10'/><line x1='3' y1='21' x2='10' y2='14'/></svg>`;
+    fb.type = "button"; fb.className = "bench-focus-btn"; fb.innerHTML = focusIco + "Focus";
     fb.onclick = () => {
       const on = el.classList.toggle("focus-mode");
-      fb.textContent = on ? "✕ Exit Focus" : "⛶ Focus";
+      fb.innerHTML = on ? "✕ Exit Focus" : (focusIco + "Focus");
     };
     top.appendChild(fb);
   }
@@ -3521,6 +3911,14 @@ function buildNav() {
   acc.innerHTML = "";
   homeMods.innerHTML = "";
 
+  const MOD_DESC = {
+    "1": "Force resolution, Varignon moments, 3D vectors, Lami equilibrium & beam reactions",
+    "2": "Coulomb & ladder friction, composite centroids, area & mass moments of inertia",
+    "3": "Rectilinear kinematics, Newton's 2nd law, D'Alembert lifts & pulley systems",
+    "4": "Curvilinear n-t motion, banking, projectile varieties & rigid-body rotation"
+  };
+  const SUB_ICO = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`;
+
   Object.entries(grouped).forEach(([m, list]) => {
     const grp = document.createElement("div");
     grp.className = "rail-mod-group open";
@@ -3539,16 +3937,34 @@ function buildNav() {
     acc.appendChild(grp);
 
     const card = document.createElement("div");
-    card.className = "mod";
+    card.className = "mod-card";
     card.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="eyebrow">Module ${m}</span>
-        <span class="mprog" data-mprog="${m}">0/${list.length}</span>
+      <div class="mod-card-head">
+        <div class="mod-num-badge">${m}</div>
+        <div>
+          <span class="eyebrow">Module ${m} · ${list.length} Topics</span>
+          <h3>${MOD_TITLES[m].replace(/^Module \d+: /, "")}</h3>
+          <p class="mod-desc">${MOD_DESC[m] || ""}</p>
+        </div>
       </div>
-      <h3>${MOD_TITLES[m].replace(/^Module \d+: /, "")}</h3>
-      <ol>
-        ${list.map(t => `<li><a href="#${t.id}"><span class="tick" data-tick="${t.id}"></span><span>${t.dataset.title || $("h1", t)?.textContent}</span></a></li>`).join("")}
-      </ol>`;
+      <div class="mod-sub-list">
+        ${list.map(t => `
+          <a class="mod-sub-row" href="#${t.id}">
+            <span class="mod-sub-ico">${SUB_ICO}</span>
+            <span class="mod-sub-meta">
+              <b>${t.dataset.title || $("h1", t)?.textContent}</b>
+              <small>Notes · Block Diagram · Interactive Lab · MCQ</small>
+            </span>
+            <span class="mod-sub-arrow">→</span>
+          </a>`).join("")}
+      </div>
+      <div class="mod-card-foot">
+        <div class="mod-prog-wrap">
+          <div class="mod-prog-track"><i data-mprogbar="${m}" style="width:0%"></i></div>
+          <span class="mod-prog-txt" data-mprog="${m}">0/${list.length}</span>
+        </div>
+        <a class="btn" href="#${list[0]?.id || "home"}">Slides</a>
+      </div>`;
     homeMods.appendChild(card);
   });
 
@@ -3599,18 +4015,21 @@ function paintProgress() {
   ["1", "2", "3", "4"].forEach(m => {
     const mTopics = all.filter(t => t.dataset.mod === m);
     const mDone = mTopics.filter(t => doneSet.has(t.id)).length;
+    const mpct = mTopics.length ? Math.round((mDone / mTopics.length) * 100) : 0;
     $$(`[data-mprog="${m}"]`).forEach(el => el.textContent = `${mDone}/${mTopics.length}`);
+    $$(`[data-mprogbar="${m}"]`).forEach(el => el.style.width = mpct + "%");
   });
 }
 
 function route() {
-  let hash = (location.hash || "#home").slice(1);
-  if (!hash) hash = "home";
+  let hash = (location.hash || "").replace(/^#/, "").trim();
+  const validEl = hash ? document.getElementById(hash) : null;
+  const target = (validEl && (validEl.id === "home" || validEl.classList.contains("topic"))) ? validEl : $("#home");
+  if (!target) return;
 
   $$(".home, .topic").forEach(s => s.classList.remove("show"));
   $$(".rail-mod-topics a, .nav-link, .rail-action-item").forEach(a => a.classList.remove("on"));
 
-  const target = document.getElementById(hash) || $("#home");
   target.classList.add("show");
   const activeId = target.id;
 
@@ -3871,7 +4290,7 @@ function wireFlashcards() {
         <div class="fc-face fc-front">
           <div class="fc-tag">Module ${c.m} · ${c.tag} · Card ${idx + 1}/${list.length}</div>
           <div class="fc-q">${c.q}</div>
-          <div class="fc-hint">Click card or press Space for 3D Swirl Flip ↻</div>
+          <div class="fc-hint">Click card or press Space to flip ↻</div>
         </div>
         <div class="fc-face fc-back">
           <div class="fc-tag" style="color:var(--green)">Answer &amp; Key Formula</div>
@@ -3931,46 +4350,46 @@ function wireMindMap() {
   if (!stage || !insp) return;
   const DATA = {
     "1": {
-      hub: "Module 1: Statics &amp; Beams", sub: "6 Subtopics · CO1, CO2, CO3",
+      hub: "Module 1: Statics &amp; Beams", sub: "6 Topics · CO1",
       nodes: [
-        { cls: "mm-b-blue", id: "t-1-1", title: "1.1 Rigid Body &amp; Laws", leaves: ["Transmissibility", "Newton I–III"], formula: "W = mg,  F_A = F_B along line of action", tip: "Transmissibility holds only for external reactions on rigid bodies." },
-        { cls: "mm-b-green", id: "t-1-2", title: "1.2 2D Force Systems", leaves: ["Parallelogram Law", "ΣFx, ΣFy"], formula: "R = √(P² + Q² + 2PQ cosθ)", tip: "Always check signs of ΣFx and ΣFy to place R in the right quadrant." },
-        { cls: "mm-b-amber", id: "t-1-3", title: "1.3 Moments &amp; Couples", leaves: ["Varignon's Theorem", "Free Vector"], formula: "M₀ = xF_y − yF_x,  d = |ΣM₀|/R", tip: "A pure couple has ΣF = 0 and same moment about every point." },
-        { cls: "mm-b-violet", id: "t-1-4", title: "1.4 3D Forces &amp; Moments", leaves: ["Unit Vector û", "r × F"], formula: "F = |F| û,  M₀ = r × F", tip: "Direction cosines satisfy l² + m² + n² = 1." },
-        { cls: "mm-b-rose", id: "t-1-5", title: "1.5 Equilibrium &amp; Lami", leaves: ["FBD", "Contact Spheres"], formula: "F₁/sinα = F₂/sinβ = F₃/sinγ", tip: "For stacked spheres, isolate the top sphere first." },
-        { cls: "mm-b-teal", id: "t-1-6", title: "1.6 Beam Reactions", leaves: ["Hinge/Roller", "UDL = w·L"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_A = 0", tip: "Roller reaction is always perpendicular to the rolling surface." }
+        { color: "#38BDF8", x: 22, y: 26, lx: 15, ly: 10, id: "t-1-1", title: "1.1 Rigid Body &amp; Laws", sub: "Transmissibility · Newton", leaves: ["F_A = F_B along line"], formula: "W = mg,  F_A = F_B along line of action", tip: "Transmissibility holds only for external reactions on rigid bodies." },
+        { color: "#A78BFA", x: 78, y: 26, lx: 84, ly: 10, id: "t-1-2", title: "1.2 2D Force Systems", sub: "Parallelogram · ΣFx, ΣFy", leaves: ["R = √(P²+Q²+2PQcosθ)"], formula: "R = √(P² + Q² + 2PQ cosθ)", tip: "Always check signs of ΣFx and ΣFy to place R in the right quadrant." },
+        { color: "#22C55E", x: 16, y: 52, lx: 14, ly: 39, id: "t-1-3", title: "1.3 Moments &amp; Couples", sub: "Varignon · Free Vector", leaves: ["M₀ = xFy − yFx"], formula: "M₀ = xF_y − yF_x,  d = |ΣM₀|/R", tip: "A pure couple has ΣF = 0 and same moment about every point." },
+        { color: "#F59E0B", x: 84, y: 52, lx: 86, ly: 39, id: "t-1-4", title: "1.4 3D Forces &amp; Moments", sub: "Unit Vector û · r × F", leaves: ["l² + m² + n² = 1"], formula: "F = |F| û,  M₀ = r × F", tip: "Direction cosines satisfy l² + m² + n² = 1." },
+        { color: "#F43F5E", x: 24, y: 78, lx: 16, ly: 91, id: "t-1-5", title: "1.5 Equilibrium &amp; Lami", sub: "FBD · Contact Spheres", leaves: ["F₁/sinα = F₂/sinβ"], formula: "F₁/sinα = F₂/sinβ = F₃/sinγ", tip: "For stacked spheres, isolate the top sphere first." },
+        { color: "#14B8A6", x: 76, y: 78, lx: 84, ly: 91, id: "t-1-6", title: "1.6 Beam Reactions", sub: "Hinge/Roller · UDL", leaves: ["ΣFx=0, ΣFy=0, ΣM=0"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_A = 0", tip: "Roller reaction is always perpendicular to the rolling surface." }
       ]
     },
     "2": {
-      hub: "Module 2: Friction, Centroids &amp; MOI", sub: "5 Subtopics · CO2, CO4",
+      hub: "Module 2: Friction &amp; MOI", sub: "5 Topics · CO2",
       nodes: [
-        { cls: "mm-b-amber", id: "t-2-1", title: "2.1 Coulomb Friction", leaves: ["Angle of Repose", "F_max = μ_s N"], formula: "α = φ = tan⁻¹(μ_s)", tip: "Use F = μ_s N ONLY when motion is impending." },
-        { cls: "mm-b-rose", id: "t-2-2", title: "2.2 Wedge &amp; Ladder", leaves: ["Smooth/Rough Wall", "Two-Body FBD"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_B = 0", tip: "Floor friction opposes outward slip (points toward wall)." },
-        { cls: "mm-b-green", id: "t-2-3", title: "2.3 Composite Centroids", leaves: ["Cut-Outs (−A)", "4R/(3π)"], formula: "x̄ = Σaᵢxᵢ / Σaᵢ,  ȳ = Σaᵢyᵢ / Σaᵢ", tip: "Assign negative area to holes and cut-outs." },
-        { cls: "mm-b-blue", id: "t-2-4", title: "2.4 Area MOI &amp; Theorems", leaves: ["Parallel Axis", "Polar J_z"], formula: "I_AB = I_G + A d²,  k = √(I/A)", tip: "I_base = bh³/3 (rect), bh³/12 (triangle)." },
-        { cls: "mm-b-violet", id: "t-2-5", title: "2.5 Mass MOI", leaves: ["Disc ½mR²", "Ring mR²"], formula: "I = m k²,  a = g sinθ / (1 + c)", tip: "Solid sphere rolls fastest down an incline (c = 0.4)." }
+        { color: "#F59E0B", x: 22, y: 24, lx: 16, ly: 10, id: "t-2-1", title: "2.1 Coulomb Friction", sub: "Angle of Repose · μ_s N", leaves: ["α = φ = tan⁻¹(μ_s)"], formula: "α = φ = tan⁻¹(μ_s)", tip: "Use F = μ_s N ONLY when motion is impending." },
+        { color: "#F43F5E", x: 78, y: 24, lx: 84, ly: 10, id: "t-2-2", title: "2.2 Wedge &amp; Ladder", sub: "Smooth/Rough Wall", leaves: ["ΣFx=0, ΣFy=0, ΣM_B=0"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_B = 0", tip: "Floor friction opposes outward slip (points toward wall)." },
+        { color: "#22C55E", x: 18, y: 60, lx: 16, ly: 86, id: "t-2-3", title: "2.3 Composite Centroids", sub: "Cut-Outs (−A) · 4R/3π", leaves: ["x̄ = Σaᵢxᵢ / Σaᵢ"], formula: "x̄ = Σaᵢxᵢ / Σaᵢ,  ȳ = Σaᵢyᵢ / Σaᵢ", tip: "Assign negative area to holes and cut-outs." },
+        { color: "#38BDF8", x: 50, y: 82, lx: 50, ly: 94, id: "t-2-4", title: "2.4 Area MOI", sub: "Parallel Axis · J_z", leaves: ["I_AB = I_G + A d²"], formula: "I_AB = I_G + A d²,  k = √(I/A)", tip: "I_base = bh³/3 (rect), bh³/12 (triangle)." },
+        { color: "#A78BFA", x: 82, y: 60, lx: 84, ly: 86, id: "t-2-5", title: "2.5 Mass MOI", sub: "Disc ½mR² · Ring mR²", leaves: ["I = m k²"], formula: "I = m k²,  a = g sinθ / (1 + c)", tip: "Solid sphere rolls fastest down an incline (c = 0.4)." }
       ]
     },
     "3": {
-      hub: "Module 3: Rectilinear &amp; Connected Dynamics", sub: "4 Subtopics · CO3, CO4, CO5",
+      hub: "Module 3: Dynamics", sub: "4 Topics · CO3",
       nodes: [
-        { cls: "mm-b-blue", id: "t-3-1", title: "3.1 Kinematics &amp; Curves", leaves: ["SUVAT", "Variable a(t)"], formula: "v = ds/dt,  a = dv/dt = v(dv/ds)", tip: "Area under v–t curve equals displacement Δs." },
-        { cls: "mm-b-green", id: "t-3-2", title: "3.2 Newton's 2nd Law", leaves: ["Rough Incline", "Braking"], formula: "ΣF = m a,  F_k = μ_k N", tip: "Skidding stopping distance s = u² / (2μg)." },
-        { cls: "mm-b-amber", id: "t-3-3", title: "3.3 D'Alembert &amp; Lifts", leaves: ["Inertia −ma", "Apparent Weight"], formula: "R = m(g ± a)", tip: "Inertia force ma always acts opposite to acceleration." },
-        { cls: "mm-b-rose", id: "t-3-4", title: "3.4 Pulleys &amp; Connected", leaves: ["Atwood", "2-Pulley &amp; 3-Pulley"], formula: "a₁ = a₂/2 (2:1),  a₁ = a₂/3 (3:1)", tip: "Draw separate FBDs and write string-length constraint first." }
+        { color: "#38BDF8", x: 23, y: 26, lx: 17, ly: 11, id: "t-3-1", title: "3.1 Kinematics &amp; Curves", sub: "SUVAT · Variable a(t)", leaves: ["v = ds/dt, a = dv/dt"], formula: "v = ds/dt,  a = dv/dt = v(dv/ds)", tip: "Area under v–t curve equals displacement Δs." },
+        { color: "#22C55E", x: 77, y: 26, lx: 83, ly: 11, id: "t-3-2", title: "3.2 Newton's 2nd Law", sub: "Rough Incline · Braking", leaves: ["ΣF = m a, F_k = μ_k N"], formula: "ΣF = m a,  F_k = μ_k N", tip: "Skidding stopping distance s = u² / (2μg)." },
+        { color: "#F59E0B", x: 23, y: 74, lx: 17, ly: 89, id: "t-3-3", title: "3.3 D'Alembert &amp; Lifts", sub: "Inertia −ma · Weight", leaves: ["R = m(g ± a)"], formula: "R = m(g ± a)", tip: "Inertia force ma always acts opposite to acceleration." },
+        { color: "#F43F5E", x: 77, y: 74, lx: 83, ly: 89, id: "t-3-4", title: "3.4 Pulleys &amp; Connected", sub: "Atwood · 2-Pulley", leaves: ["a₁ = a₂/2 (2:1)"], formula: "a₁ = a₂/2 (2:1),  a₁ = a₂/3 (3:1)", tip: "Draw separate FBDs and write string-length constraint first." }
       ]
     },
     "4": {
-      hub: "Module 4: Curvilinear, Projectiles &amp; Rotation", sub: "4 Subtopics · CO4, CO5",
+      hub: "Module 4: Rotation", sub: "4 Topics · CO4",
       nodes: [
-        { cls: "mm-b-teal", id: "t-4-1", title: "4.1 Curvilinear n–t", leaves: ["a_t = dv/dt", "a_n = v²/ρ"], formula: "|a| = √(a_t² + a_n²),  v_max = √(μgρ)", tip: "Normal acceleration is never zero on a curved path." },
-        { cls: "mm-b-blue", id: "t-4-2", title: "4.2 Projectile Varieties", leaves: ["Level / Cliff", "Wall &amp; Incline"], formula: "y = x tanα − g x² / (2u² cos²α)", tip: "Complementary angles α and (90° − α) give equal range." },
-        { cls: "mm-b-violet", id: "t-4-3", title: "4.3 Rotation Kinematics", leaves: ["ω = 2πN/60", "3-Stage Shafts"], formula: "v = rω,  a_t = rα,  1 rev = 2π rad", tip: "Convert RPM to rad/s before using angular SUVAT." },
-        { cls: "mm-b-rose", id: "t-4-4", title: "4.4 Torque &amp; Hoisting", leaves: ["τ = I α", "Heavy Pulley"], formula: "τ − m_L g R = (I_d + m_L R²) α", tip: "For a pulley with mass, tensions T_A and T_B are unequal." }
+        { color: "#14B8A6", x: 23, y: 26, lx: 17, ly: 11, id: "t-4-1", title: "4.1 Curvilinear n–t", sub: "a_t = dv/dt · a_n = v²/ρ", leaves: ["v_max = √(μgρ)"], formula: "|a| = √(a_t² + a_n²),  v_max = √(μgρ)", tip: "Normal acceleration is never zero on a curved path." },
+        { color: "#38BDF8", x: 77, y: 26, lx: 83, ly: 11, id: "t-4-2", title: "4.2 Projectile Varieties", sub: "Level / Cliff / Incline", leaves: ["R = u² sin2α / g"], formula: "y = x tanα − g x² / (2u² cos²α)", tip: "Complementary angles α and (90° − α) give equal range." },
+        { color: "#A78BFA", x: 23, y: 74, lx: 17, ly: 89, id: "t-4-3", title: "4.3 Rotation Kinematics", sub: "ω = 2πN/60 · 3-Stage", leaves: ["v = rω, a_t = rα"], formula: "v = rω,  a_t = rα,  1 rev = 2π rad", tip: "Convert RPM to rad/s before using angular SUVAT." },
+        { color: "#F43F5E", x: 77, y: 74, lx: 83, ly: 89, id: "t-4-4", title: "4.4 Torque &amp; Hoisting", sub: "τ = I α · Heavy Pulley", leaves: ["T_A ≠ T_B with mass"], formula: "τ − m_L g R = (I_d + m_L R²) α", tip: "For a pulley with mass, tensions T_A and T_B are unequal." }
       ]
     }
   };
-  let curMod = "1", zoom = 1;
+  let zoom = 1;
   function showInsp(node) {
     insp.innerHTML = `
       <span class="eyebrow">Node Inspector</span>
@@ -3980,19 +4399,29 @@ function wireMindMap() {
       <a class="btn pri" href="#${node.id}" style="width:100%;justify-content:center;margin-top:10px;">Jump to Lesson →</a>`;
   }
   function renderMod(m) {
-    curMod = m;
     const d = DATA[m];
+    const cx = 500, cy = 312.5;
+    const svgCurves = d.nodes.map(n => {
+      const bx = n.x * 10, by = n.y * 6.25;
+      const mx = (cx + bx) / 2, my = cy;
+      const lx = n.lx * 10, ly = n.ly * 6.25;
+      return `
+        <path class="mm-curve" stroke="${n.color}" d="M ${cx} ${cy} Q ${mx} ${by}, ${bx} ${by}" />
+        <path class="mm-sub-curve" stroke="${n.color}" d="M ${bx} ${by} L ${lx} ${ly}" />`;
+    }).join("");
+
     stage.innerHTML = `
-      <div class="mm-hub"><b>${d.hub}</b><span>${d.sub}</span></div>
-      <div class="mm-branches">
-        ${d.nodes.map((n, i) => `
-          <div class="mm-branch ${n.cls}${i === 0 ? " on" : ""}" data-ni="${i}">
-            <div class="mm-branch-title">${n.title}</div>
-            <div class="mm-leaf-row">${n.leaves.map(l => `<span class="mm-leaf">${l}</span>`).join("")}</div>
-          </div>`).join("")}
-      </div>`;
-    $$(".mm-branch", stage).forEach(el => el.onclick = () => {
-      $$(".mm-branch", stage).forEach(x => x.classList.remove("on"));
+      <svg class="mm-svg" viewBox="0 0 1000 625" preserveAspectRatio="none">${svgCurves}</svg>
+      <div class="mm-node-hub"><b>${d.hub}</b><span>${d.sub}</span></div>
+      ${d.nodes.map((n, i) => `
+        <div class="mm-node-branch${i === 0 ? " on" : ""}" data-ni="${i}" style="left:${n.x}%;top:${n.y}%;--bc:${n.color};">
+          <b>${n.title}</b>
+          <span>${n.sub}</span>
+        </div>
+        <div class="mm-node-leaf" style="left:${n.lx}%;top:${n.ly}%;--bc:${n.color};">${n.leaves[0]}</div>`).join("")}`;
+
+    $$(".mm-node-branch", stage).forEach(el => el.onclick = () => {
+      $$(".mm-node-branch", stage).forEach(x => x.classList.remove("on"));
       el.classList.add("on");
       showInsp(d.nodes[+el.dataset.ni]);
     });
@@ -4002,11 +4431,23 @@ function wireMindMap() {
     $$("#mm-mod-pills .cs-pill").forEach(x => x.classList.remove("on")); p.classList.add("on");
     renderMod(p.dataset.mm);
   });
-  const setZ = z => { zoom = Math.max(0.65, Math.min(1.3, z)); stage.style.transform = `scale(${zoom})`; $("#mm-zval").textContent = Math.round(zoom * 100) + "%"; };
+  const setZ = z => { zoom = Math.max(0.75, Math.min(1.25, z)); stage.style.transform = `scale(${zoom})`; $("#mm-zval").textContent = Math.round(zoom * 100) + "%"; };
   $("#mm-zin")?.addEventListener("click", () => setZ(zoom + 0.1));
   $("#mm-zout")?.addEventListener("click", () => setZ(zoom - 0.1));
   $("#mm-zrst")?.addEventListener("click", () => setZ(1));
   renderMod("1");
+}
+
+function wireMechLabs() {
+  const pills = $$("#labs-pills .cs-pill");
+  if (!pills.length) return;
+  pills.forEach(p => p.onclick = () => {
+    pills.forEach(x => x.classList.remove("on")); p.classList.add("on");
+    const mod = p.dataset.mod;
+    $$(".lab-hub-card").forEach(c => {
+      c.style.display = (mod === "all" || c.dataset.mod === mod) ? "" : "none";
+    });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -4022,6 +4463,7 @@ document.addEventListener("DOMContentLoaded", () => {
   wireCheatSheet();
   wireMockTest();
   wireMindMap();
+  wireMechLabs();
   wireFlashcards();
   wirePyqBank();
   paintProgress();

@@ -11,6 +11,7 @@ $parts = @(
   "$src\content\m3.html",
   "$src\content\m4.html",
   "$src\content\cheatsheet.html",
+  "$src\content\mech-labs.html",
   "$src\content\mindmap.html",
   "$src\content\pyqs.html",
   "$src\content\flashcards.html",

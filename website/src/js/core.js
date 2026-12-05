@@ -37,7 +37,8 @@ function makePlayer(host, render, onBeforeAction) {
   const rng = document.createElement("input");
   rng.type = "range"; rng.min = 0; rng.max = 0; rng.value = 0;
   const cnt = document.createElement("span"); cnt.className = "cnt";
-  const bChal = mkBtn("💡 Challenge", "Hide solution until you predict it");
+  const bChal = mkBtn("Challenge", "Hide solution until you predict it");
+  bChal.innerHTML = `<svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-2px;margin-right:4px'><path d='M9 18h6'/><path d='M10 22h4'/><path d='M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z'/></svg>Challenge`;
   bChal.classList.add("btn-challenge");
 
   ctrl.append(bFirst, bPrev, bNext, bLast, bPlay, rng, cnt, bChal);
@@ -126,10 +127,11 @@ function initWidget(el) {
   const top = $(".bench-top", el);
   if (top && !$(".bench-focus-btn", top)) {
     const fb = document.createElement("button");
-    fb.type = "button"; fb.className = "bench-focus-btn"; fb.textContent = "⛶ Focus";
+    const focusIco = `<svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-1px;margin-right:4px'><polyline points='15 3 21 3 21 9'/><polyline points='9 21 3 21 3 15'/><line x1='21' y1='3' x2='14' y2='10'/><line x1='3' y1='21' x2='10' y2='14'/></svg>`;
+    fb.type = "button"; fb.className = "bench-focus-btn"; fb.innerHTML = focusIco + "Focus";
     fb.onclick = () => {
       const on = el.classList.toggle("focus-mode");
-      fb.textContent = on ? "✕ Exit Focus" : "⛶ Focus";
+      fb.innerHTML = on ? "✕ Exit Focus" : (focusIco + "Focus");
     };
     top.appendChild(fb);
   }
@@ -340,6 +342,14 @@ function buildNav() {
   acc.innerHTML = "";
   homeMods.innerHTML = "";
 
+  const MOD_DESC = {
+    "1": "Force resolution, Varignon moments, 3D vectors, Lami equilibrium & beam reactions",
+    "2": "Coulomb & ladder friction, composite centroids, area & mass moments of inertia",
+    "3": "Rectilinear kinematics, Newton's 2nd law, D'Alembert lifts & pulley systems",
+    "4": "Curvilinear n-t motion, banking, projectile varieties & rigid-body rotation"
+  };
+  const SUB_ICO = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`;
+
   Object.entries(grouped).forEach(([m, list]) => {
     const grp = document.createElement("div");
     grp.className = "rail-mod-group open";
@@ -358,16 +368,34 @@ function buildNav() {
     acc.appendChild(grp);
 
     const card = document.createElement("div");
-    card.className = "mod";
+    card.className = "mod-card";
     card.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="eyebrow">Module ${m}</span>
-        <span class="mprog" data-mprog="${m}">0/${list.length}</span>
+      <div class="mod-card-head">
+        <div class="mod-num-badge">${m}</div>
+        <div>
+          <span class="eyebrow">Module ${m} · ${list.length} Topics</span>
+          <h3>${MOD_TITLES[m].replace(/^Module \d+: /, "")}</h3>
+          <p class="mod-desc">${MOD_DESC[m] || ""}</p>
+        </div>
       </div>
-      <h3>${MOD_TITLES[m].replace(/^Module \d+: /, "")}</h3>
-      <ol>
-        ${list.map(t => `<li><a href="#${t.id}"><span class="tick" data-tick="${t.id}"></span><span>${t.dataset.title || $("h1", t)?.textContent}</span></a></li>`).join("")}
-      </ol>`;
+      <div class="mod-sub-list">
+        ${list.map(t => `
+          <a class="mod-sub-row" href="#${t.id}">
+            <span class="mod-sub-ico">${SUB_ICO}</span>
+            <span class="mod-sub-meta">
+              <b>${t.dataset.title || $("h1", t)?.textContent}</b>
+              <small>Notes · Block Diagram · Interactive Lab · MCQ</small>
+            </span>
+            <span class="mod-sub-arrow">→</span>
+          </a>`).join("")}
+      </div>
+      <div class="mod-card-foot">
+        <div class="mod-prog-wrap">
+          <div class="mod-prog-track"><i data-mprogbar="${m}" style="width:0%"></i></div>
+          <span class="mod-prog-txt" data-mprog="${m}">0/${list.length}</span>
+        </div>
+        <a class="btn" href="#${list[0]?.id || "home"}">Slides</a>
+      </div>`;
     homeMods.appendChild(card);
   });
 
@@ -418,18 +446,21 @@ function paintProgress() {
   ["1", "2", "3", "4"].forEach(m => {
     const mTopics = all.filter(t => t.dataset.mod === m);
     const mDone = mTopics.filter(t => doneSet.has(t.id)).length;
+    const mpct = mTopics.length ? Math.round((mDone / mTopics.length) * 100) : 0;
     $$(`[data-mprog="${m}"]`).forEach(el => el.textContent = `${mDone}/${mTopics.length}`);
+    $$(`[data-mprogbar="${m}"]`).forEach(el => el.style.width = mpct + "%");
   });
 }
 
 function route() {
-  let hash = (location.hash || "#home").slice(1);
-  if (!hash) hash = "home";
+  let hash = (location.hash || "").replace(/^#/, "").trim();
+  const validEl = hash ? document.getElementById(hash) : null;
+  const target = (validEl && (validEl.id === "home" || validEl.classList.contains("topic"))) ? validEl : $("#home");
+  if (!target) return;
 
   $$(".home, .topic").forEach(s => s.classList.remove("show"));
   $$(".rail-mod-topics a, .nav-link, .rail-action-item").forEach(a => a.classList.remove("on"));
 
-  const target = document.getElementById(hash) || $("#home");
   target.classList.add("show");
   const activeId = target.id;
 
@@ -690,7 +721,7 @@ function wireFlashcards() {
         <div class="fc-face fc-front">
           <div class="fc-tag">Module ${c.m} · ${c.tag} · Card ${idx + 1}/${list.length}</div>
           <div class="fc-q">${c.q}</div>
-          <div class="fc-hint">Click card or press Space for 3D Swirl Flip ↻</div>
+          <div class="fc-hint">Click card or press Space to flip ↻</div>
         </div>
         <div class="fc-face fc-back">
           <div class="fc-tag" style="color:var(--green)">Answer &amp; Key Formula</div>
@@ -750,46 +781,46 @@ function wireMindMap() {
   if (!stage || !insp) return;
   const DATA = {
     "1": {
-      hub: "Module 1: Statics &amp; Beams", sub: "6 Subtopics · CO1, CO2, CO3",
+      hub: "Module 1: Statics &amp; Beams", sub: "6 Topics · CO1",
       nodes: [
-        { cls: "mm-b-blue", id: "t-1-1", title: "1.1 Rigid Body &amp; Laws", leaves: ["Transmissibility", "Newton I–III"], formula: "W = mg,  F_A = F_B along line of action", tip: "Transmissibility holds only for external reactions on rigid bodies." },
-        { cls: "mm-b-green", id: "t-1-2", title: "1.2 2D Force Systems", leaves: ["Parallelogram Law", "ΣFx, ΣFy"], formula: "R = √(P² + Q² + 2PQ cosθ)", tip: "Always check signs of ΣFx and ΣFy to place R in the right quadrant." },
-        { cls: "mm-b-amber", id: "t-1-3", title: "1.3 Moments &amp; Couples", leaves: ["Varignon's Theorem", "Free Vector"], formula: "M₀ = xF_y − yF_x,  d = |ΣM₀|/R", tip: "A pure couple has ΣF = 0 and same moment about every point." },
-        { cls: "mm-b-violet", id: "t-1-4", title: "1.4 3D Forces &amp; Moments", leaves: ["Unit Vector û", "r × F"], formula: "F = |F| û,  M₀ = r × F", tip: "Direction cosines satisfy l² + m² + n² = 1." },
-        { cls: "mm-b-rose", id: "t-1-5", title: "1.5 Equilibrium &amp; Lami", leaves: ["FBD", "Contact Spheres"], formula: "F₁/sinα = F₂/sinβ = F₃/sinγ", tip: "For stacked spheres, isolate the top sphere first." },
-        { cls: "mm-b-teal", id: "t-1-6", title: "1.6 Beam Reactions", leaves: ["Hinge/Roller", "UDL = w·L"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_A = 0", tip: "Roller reaction is always perpendicular to the rolling surface." }
+        { color: "#38BDF8", x: 22, y: 26, lx: 15, ly: 10, id: "t-1-1", title: "1.1 Rigid Body &amp; Laws", sub: "Transmissibility · Newton", leaves: ["F_A = F_B along line"], formula: "W = mg,  F_A = F_B along line of action", tip: "Transmissibility holds only for external reactions on rigid bodies." },
+        { color: "#A78BFA", x: 78, y: 26, lx: 84, ly: 10, id: "t-1-2", title: "1.2 2D Force Systems", sub: "Parallelogram · ΣFx, ΣFy", leaves: ["R = √(P²+Q²+2PQcosθ)"], formula: "R = √(P² + Q² + 2PQ cosθ)", tip: "Always check signs of ΣFx and ΣFy to place R in the right quadrant." },
+        { color: "#22C55E", x: 16, y: 52, lx: 14, ly: 39, id: "t-1-3", title: "1.3 Moments &amp; Couples", sub: "Varignon · Free Vector", leaves: ["M₀ = xFy − yFx"], formula: "M₀ = xF_y − yF_x,  d = |ΣM₀|/R", tip: "A pure couple has ΣF = 0 and same moment about every point." },
+        { color: "#F59E0B", x: 84, y: 52, lx: 86, ly: 39, id: "t-1-4", title: "1.4 3D Forces &amp; Moments", sub: "Unit Vector û · r × F", leaves: ["l² + m² + n² = 1"], formula: "F = |F| û,  M₀ = r × F", tip: "Direction cosines satisfy l² + m² + n² = 1." },
+        { color: "#F43F5E", x: 24, y: 78, lx: 16, ly: 91, id: "t-1-5", title: "1.5 Equilibrium &amp; Lami", sub: "FBD · Contact Spheres", leaves: ["F₁/sinα = F₂/sinβ"], formula: "F₁/sinα = F₂/sinβ = F₃/sinγ", tip: "For stacked spheres, isolate the top sphere first." },
+        { color: "#14B8A6", x: 76, y: 78, lx: 84, ly: 91, id: "t-1-6", title: "1.6 Beam Reactions", sub: "Hinge/Roller · UDL", leaves: ["ΣFx=0, ΣFy=0, ΣM=0"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_A = 0", tip: "Roller reaction is always perpendicular to the rolling surface." }
       ]
     },
     "2": {
-      hub: "Module 2: Friction, Centroids &amp; MOI", sub: "5 Subtopics · CO2, CO4",
+      hub: "Module 2: Friction &amp; MOI", sub: "5 Topics · CO2",
       nodes: [
-        { cls: "mm-b-amber", id: "t-2-1", title: "2.1 Coulomb Friction", leaves: ["Angle of Repose", "F_max = μ_s N"], formula: "α = φ = tan⁻¹(μ_s)", tip: "Use F = μ_s N ONLY when motion is impending." },
-        { cls: "mm-b-rose", id: "t-2-2", title: "2.2 Wedge &amp; Ladder", leaves: ["Smooth/Rough Wall", "Two-Body FBD"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_B = 0", tip: "Floor friction opposes outward slip (points toward wall)." },
-        { cls: "mm-b-green", id: "t-2-3", title: "2.3 Composite Centroids", leaves: ["Cut-Outs (−A)", "4R/(3π)"], formula: "x̄ = Σaᵢxᵢ / Σaᵢ,  ȳ = Σaᵢyᵢ / Σaᵢ", tip: "Assign negative area to holes and cut-outs." },
-        { cls: "mm-b-blue", id: "t-2-4", title: "2.4 Area MOI &amp; Theorems", leaves: ["Parallel Axis", "Polar J_z"], formula: "I_AB = I_G + A d²,  k = √(I/A)", tip: "I_base = bh³/3 (rect), bh³/12 (triangle)." },
-        { cls: "mm-b-violet", id: "t-2-5", title: "2.5 Mass MOI", leaves: ["Disc ½mR²", "Ring mR²"], formula: "I = m k²,  a = g sinθ / (1 + c)", tip: "Solid sphere rolls fastest down an incline (c = 0.4)." }
+        { color: "#F59E0B", x: 22, y: 24, lx: 16, ly: 10, id: "t-2-1", title: "2.1 Coulomb Friction", sub: "Angle of Repose · μ_s N", leaves: ["α = φ = tan⁻¹(μ_s)"], formula: "α = φ = tan⁻¹(μ_s)", tip: "Use F = μ_s N ONLY when motion is impending." },
+        { color: "#F43F5E", x: 78, y: 24, lx: 84, ly: 10, id: "t-2-2", title: "2.2 Wedge &amp; Ladder", sub: "Smooth/Rough Wall", leaves: ["ΣFx=0, ΣFy=0, ΣM_B=0"], formula: "ΣFx = 0,  ΣFy = 0,  ΣM_B = 0", tip: "Floor friction opposes outward slip (points toward wall)." },
+        { color: "#22C55E", x: 18, y: 60, lx: 16, ly: 86, id: "t-2-3", title: "2.3 Composite Centroids", sub: "Cut-Outs (−A) · 4R/3π", leaves: ["x̄ = Σaᵢxᵢ / Σaᵢ"], formula: "x̄ = Σaᵢxᵢ / Σaᵢ,  ȳ = Σaᵢyᵢ / Σaᵢ", tip: "Assign negative area to holes and cut-outs." },
+        { color: "#38BDF8", x: 50, y: 82, lx: 50, ly: 94, id: "t-2-4", title: "2.4 Area MOI", sub: "Parallel Axis · J_z", leaves: ["I_AB = I_G + A d²"], formula: "I_AB = I_G + A d²,  k = √(I/A)", tip: "I_base = bh³/3 (rect), bh³/12 (triangle)." },
+        { color: "#A78BFA", x: 82, y: 60, lx: 84, ly: 86, id: "t-2-5", title: "2.5 Mass MOI", sub: "Disc ½mR² · Ring mR²", leaves: ["I = m k²"], formula: "I = m k²,  a = g sinθ / (1 + c)", tip: "Solid sphere rolls fastest down an incline (c = 0.4)." }
       ]
     },
     "3": {
-      hub: "Module 3: Rectilinear &amp; Connected Dynamics", sub: "4 Subtopics · CO3, CO4, CO5",
+      hub: "Module 3: Dynamics", sub: "4 Topics · CO3",
       nodes: [
-        { cls: "mm-b-blue", id: "t-3-1", title: "3.1 Kinematics &amp; Curves", leaves: ["SUVAT", "Variable a(t)"], formula: "v = ds/dt,  a = dv/dt = v(dv/ds)", tip: "Area under v–t curve equals displacement Δs." },
-        { cls: "mm-b-green", id: "t-3-2", title: "3.2 Newton's 2nd Law", leaves: ["Rough Incline", "Braking"], formula: "ΣF = m a,  F_k = μ_k N", tip: "Skidding stopping distance s = u² / (2μg)." },
-        { cls: "mm-b-amber", id: "t-3-3", title: "3.3 D'Alembert &amp; Lifts", leaves: ["Inertia −ma", "Apparent Weight"], formula: "R = m(g ± a)", tip: "Inertia force ma always acts opposite to acceleration." },
-        { cls: "mm-b-rose", id: "t-3-4", title: "3.4 Pulleys &amp; Connected", leaves: ["Atwood", "2-Pulley &amp; 3-Pulley"], formula: "a₁ = a₂/2 (2:1),  a₁ = a₂/3 (3:1)", tip: "Draw separate FBDs and write string-length constraint first." }
+        { color: "#38BDF8", x: 23, y: 26, lx: 17, ly: 11, id: "t-3-1", title: "3.1 Kinematics &amp; Curves", sub: "SUVAT · Variable a(t)", leaves: ["v = ds/dt, a = dv/dt"], formula: "v = ds/dt,  a = dv/dt = v(dv/ds)", tip: "Area under v–t curve equals displacement Δs." },
+        { color: "#22C55E", x: 77, y: 26, lx: 83, ly: 11, id: "t-3-2", title: "3.2 Newton's 2nd Law", sub: "Rough Incline · Braking", leaves: ["ΣF = m a, F_k = μ_k N"], formula: "ΣF = m a,  F_k = μ_k N", tip: "Skidding stopping distance s = u² / (2μg)." },
+        { color: "#F59E0B", x: 23, y: 74, lx: 17, ly: 89, id: "t-3-3", title: "3.3 D'Alembert &amp; Lifts", sub: "Inertia −ma · Weight", leaves: ["R = m(g ± a)"], formula: "R = m(g ± a)", tip: "Inertia force ma always acts opposite to acceleration." },
+        { color: "#F43F5E", x: 77, y: 74, lx: 83, ly: 89, id: "t-3-4", title: "3.4 Pulleys &amp; Connected", sub: "Atwood · 2-Pulley", leaves: ["a₁ = a₂/2 (2:1)"], formula: "a₁ = a₂/2 (2:1),  a₁ = a₂/3 (3:1)", tip: "Draw separate FBDs and write string-length constraint first." }
       ]
     },
     "4": {
-      hub: "Module 4: Curvilinear, Projectiles &amp; Rotation", sub: "4 Subtopics · CO4, CO5",
+      hub: "Module 4: Rotation", sub: "4 Topics · CO4",
       nodes: [
-        { cls: "mm-b-teal", id: "t-4-1", title: "4.1 Curvilinear n–t", leaves: ["a_t = dv/dt", "a_n = v²/ρ"], formula: "|a| = √(a_t² + a_n²),  v_max = √(μgρ)", tip: "Normal acceleration is never zero on a curved path." },
-        { cls: "mm-b-blue", id: "t-4-2", title: "4.2 Projectile Varieties", leaves: ["Level / Cliff", "Wall &amp; Incline"], formula: "y = x tanα − g x² / (2u² cos²α)", tip: "Complementary angles α and (90° − α) give equal range." },
-        { cls: "mm-b-violet", id: "t-4-3", title: "4.3 Rotation Kinematics", leaves: ["ω = 2πN/60", "3-Stage Shafts"], formula: "v = rω,  a_t = rα,  1 rev = 2π rad", tip: "Convert RPM to rad/s before using angular SUVAT." },
-        { cls: "mm-b-rose", id: "t-4-4", title: "4.4 Torque &amp; Hoisting", leaves: ["τ = I α", "Heavy Pulley"], formula: "τ − m_L g R = (I_d + m_L R²) α", tip: "For a pulley with mass, tensions T_A and T_B are unequal." }
+        { color: "#14B8A6", x: 23, y: 26, lx: 17, ly: 11, id: "t-4-1", title: "4.1 Curvilinear n–t", sub: "a_t = dv/dt · a_n = v²/ρ", leaves: ["v_max = √(μgρ)"], formula: "|a| = √(a_t² + a_n²),  v_max = √(μgρ)", tip: "Normal acceleration is never zero on a curved path." },
+        { color: "#38BDF8", x: 77, y: 26, lx: 83, ly: 11, id: "t-4-2", title: "4.2 Projectile Varieties", sub: "Level / Cliff / Incline", leaves: ["R = u² sin2α / g"], formula: "y = x tanα − g x² / (2u² cos²α)", tip: "Complementary angles α and (90° − α) give equal range." },
+        { color: "#A78BFA", x: 23, y: 74, lx: 17, ly: 89, id: "t-4-3", title: "4.3 Rotation Kinematics", sub: "ω = 2πN/60 · 3-Stage", leaves: ["v = rω, a_t = rα"], formula: "v = rω,  a_t = rα,  1 rev = 2π rad", tip: "Convert RPM to rad/s before using angular SUVAT." },
+        { color: "#F43F5E", x: 77, y: 74, lx: 83, ly: 89, id: "t-4-4", title: "4.4 Torque &amp; Hoisting", sub: "τ = I α · Heavy Pulley", leaves: ["T_A ≠ T_B with mass"], formula: "τ − m_L g R = (I_d + m_L R²) α", tip: "For a pulley with mass, tensions T_A and T_B are unequal." }
       ]
     }
   };
-  let curMod = "1", zoom = 1;
+  let zoom = 1;
   function showInsp(node) {
     insp.innerHTML = `
       <span class="eyebrow">Node Inspector</span>
@@ -799,19 +830,29 @@ function wireMindMap() {
       <a class="btn pri" href="#${node.id}" style="width:100%;justify-content:center;margin-top:10px;">Jump to Lesson →</a>`;
   }
   function renderMod(m) {
-    curMod = m;
     const d = DATA[m];
+    const cx = 500, cy = 312.5;
+    const svgCurves = d.nodes.map(n => {
+      const bx = n.x * 10, by = n.y * 6.25;
+      const mx = (cx + bx) / 2, my = cy;
+      const lx = n.lx * 10, ly = n.ly * 6.25;
+      return `
+        <path class="mm-curve" stroke="${n.color}" d="M ${cx} ${cy} Q ${mx} ${by}, ${bx} ${by}" />
+        <path class="mm-sub-curve" stroke="${n.color}" d="M ${bx} ${by} L ${lx} ${ly}" />`;
+    }).join("");
+
     stage.innerHTML = `
-      <div class="mm-hub"><b>${d.hub}</b><span>${d.sub}</span></div>
-      <div class="mm-branches">
-        ${d.nodes.map((n, i) => `
-          <div class="mm-branch ${n.cls}${i === 0 ? " on" : ""}" data-ni="${i}">
-            <div class="mm-branch-title">${n.title}</div>
-            <div class="mm-leaf-row">${n.leaves.map(l => `<span class="mm-leaf">${l}</span>`).join("")}</div>
-          </div>`).join("")}
-      </div>`;
-    $$(".mm-branch", stage).forEach(el => el.onclick = () => {
-      $$(".mm-branch", stage).forEach(x => x.classList.remove("on"));
+      <svg class="mm-svg" viewBox="0 0 1000 625" preserveAspectRatio="none">${svgCurves}</svg>
+      <div class="mm-node-hub"><b>${d.hub}</b><span>${d.sub}</span></div>
+      ${d.nodes.map((n, i) => `
+        <div class="mm-node-branch${i === 0 ? " on" : ""}" data-ni="${i}" style="left:${n.x}%;top:${n.y}%;--bc:${n.color};">
+          <b>${n.title}</b>
+          <span>${n.sub}</span>
+        </div>
+        <div class="mm-node-leaf" style="left:${n.lx}%;top:${n.ly}%;--bc:${n.color};">${n.leaves[0]}</div>`).join("")}`;
+
+    $$(".mm-node-branch", stage).forEach(el => el.onclick = () => {
+      $$(".mm-node-branch", stage).forEach(x => x.classList.remove("on"));
       el.classList.add("on");
       showInsp(d.nodes[+el.dataset.ni]);
     });
@@ -821,11 +862,23 @@ function wireMindMap() {
     $$("#mm-mod-pills .cs-pill").forEach(x => x.classList.remove("on")); p.classList.add("on");
     renderMod(p.dataset.mm);
   });
-  const setZ = z => { zoom = Math.max(0.65, Math.min(1.3, z)); stage.style.transform = `scale(${zoom})`; $("#mm-zval").textContent = Math.round(zoom * 100) + "%"; };
+  const setZ = z => { zoom = Math.max(0.75, Math.min(1.25, z)); stage.style.transform = `scale(${zoom})`; $("#mm-zval").textContent = Math.round(zoom * 100) + "%"; };
   $("#mm-zin")?.addEventListener("click", () => setZ(zoom + 0.1));
   $("#mm-zout")?.addEventListener("click", () => setZ(zoom - 0.1));
   $("#mm-zrst")?.addEventListener("click", () => setZ(1));
   renderMod("1");
+}
+
+function wireMechLabs() {
+  const pills = $$("#labs-pills .cs-pill");
+  if (!pills.length) return;
+  pills.forEach(p => p.onclick = () => {
+    pills.forEach(x => x.classList.remove("on")); p.classList.add("on");
+    const mod = p.dataset.mod;
+    $$(".lab-hub-card").forEach(c => {
+      c.style.display = (mod === "all" || c.dataset.mod === mod) ? "" : "none";
+    });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -841,6 +894,7 @@ document.addEventListener("DOMContentLoaded", () => {
   wireCheatSheet();
   wireMockTest();
   wireMindMap();
+  wireMechLabs();
   wireFlashcards();
   wirePyqBank();
   paintProgress();
